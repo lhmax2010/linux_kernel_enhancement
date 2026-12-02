@@ -1,6 +1,6 @@
 # TASK_LEDGER（公开版）
 
-- 版本：L-2026-12-02j（取代 i），Claude PM。历史任务 1–29 的详细结论以 `docs/STATUS.md` 和各报告为准，本表只做索引。
+- 版本：L-2026-12-02k（取代 j），Claude PM。历史任务 1–29 的详细结论以 `docs/STATUS.md` 和各报告为准，本表只做索引。
 - 内部采集任务（产品内核相关）只在 `vendor_local/pm/TASK_LEDGER.md` 登记。
 
 | 任务 | 目的 | 状态 | 报告/证据 | 身份 | 未闭合 |
@@ -20,8 +20,9 @@
 | 30 | PM 备份落地；内核内存账本 v0；配置审计（GCC/LLVM）与 THUMB2 可选性；产品模拟覆盖度盘点 | **完成，PM 验收通过** | docs/30；commits 5141e0bf、deb49f76；内部 vendor_local/task30/ | 76214f3f（仓库），0fac5de6，b11f669e | — |
 | 31 | r3 落地；体积矩阵方案与脚本；账本 v1；板上采集脚本 | **完成，验收通过** | docs/31；commits e549f49b、454b5bda | 0fac5de6 | — |
 | 31b v2 | 公开评审入库 + 29 勘误 + 构建方法验证 | **A、R 完成**（eec1bf57、ea35c534）；B 因空间不足停止 | `docs/pm/tasks/T31b_codex.md` | 0fac5de6；固定快照 | — |
-| **31b 续 v2.1** | 逐格空间门槛的构建验证 + Kimi 脱敏副本 + 产品型配置解析 + **旧构建根清理（用户已授权删除）** | **待执行**（删除与构建需 tmux 认证） | `docs/pm/tasks/T31b_cont_codex.md`（v2.1；r8 在 r7 前置缺失处正确停止，改为 r6→r7→r9 落地） | 0fac5de6 | — |
+| **31b 续 v2.1** | 逐格空间门槛的构建验证 + Kimi 脱敏副本 + 产品型配置解析 + **旧构建根清理（用户已授权删除）** | **A、K、S、C 完成并验收**（r6/r7/r9 落地，main b33da668；删除 7 个 scratch 根）；B 因固定快照 404 停止，由 31b 续2 接续 | `docs/pm/tasks/T31b_cont_codex.md`（v2.1；r8 在 r7 前置缺失处正确停止，改为 r6→r7→r9 落地） | 0fac5de6 | — |
+| **31b 续2** | r10、r11 落地；P0 r2 重解析；快照来源裁决；B2–B4 构建方法验证 | **待执行**（构建需 tmux 认证） | `docs/pm/tasks/T31b_cont2_codex.md` | 0fac5de6 | — |
 | 31c（候选） | 产品型基线体积矩阵构建 | 待 31b 续 | — | — | — |
-| **32 v4** | 产品板只读内核内存快照 + 12 条评审引证核对；增加运行配置/机型信息与内核栈换算 | **待执行**（需产品板 IP；无需 sudo） | `docs/pm/tasks/T32_codex.md`（v4，随 r10） | 0fac5de6；产品板（测量板型，非目标机型） | — |
+| **32 v4.1** | 产品板只读内核内存快照 + 12 条评审引证核对；增加运行配置/机型信息与内核栈换算 | **待执行**（需产品板 IP；无需 sudo） | `docs/pm/tasks/T32_codex.md`（v4.1） | 0fac5de6；产品板（测量板型，非目标机型） | — |
 | 33（候选） | 产品模拟第二批移植与配置对齐 | 待 NS-3、T32 | — | — | — |
 | v5 外评 | Kimi、Claude Code、Codex 三份评审 | 完成并已裁决（ADJ-v5-r1）；公开版待 31b R 入库 | `docs/pm/prompts/design_v5_review_prompt.md` | 76214f3f | — |
