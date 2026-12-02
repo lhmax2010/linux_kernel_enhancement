@@ -1,6 +1,6 @@
 # TASK_LEDGER（公开版）
 
-- 版本：L-2026-12-02f（取代 e），Claude PM。历史任务 1–29 的详细结论以 `docs/STATUS.md` 和各报告为准，本表只做索引。
+- 版本：L-2026-12-02g（取代 f），Claude PM。历史任务 1–29 的详细结论以 `docs/STATUS.md` 和各报告为准，本表只做索引。
 - 内部采集任务（产品内核相关）只在 `vendor_local/pm/TASK_LEDGER.md` 登记。
 
 | 任务 | 目的 | 状态 | 报告/证据 | 身份 | 未闭合 |
@@ -19,8 +19,9 @@
 | 29 | v5 阶段 0a 只读盘点（15 项） | 完成 | docs/29 | 0fac5de6/94d346c3 | 运行时 Home 元数据等 |
 | 30 | PM 备份落地；内核内存账本 v0；配置审计（GCC/LLVM）与 THUMB2 可选性；产品模拟覆盖度盘点 | **完成，PM 验收通过** | docs/30；commits 5141e0bf、deb49f76；内部 vendor_local/task30/ | 76214f3f（仓库），0fac5de6，b11f669e | — |
 | 31 | r3 落地；体积矩阵方案与脚本；账本 v1；板上采集脚本 | **完成，验收通过** | docs/31；commits e549f49b、454b5bda | 0fac5de6 | — |
-| **31b v2** | 公开评审入库 + 29 勘误 + 构建方法验证（LLVM0 完整/最小/复用 + GCC0） | **待执行**（需用户 tmux 认证；v1 未下发已作废） | `docs/pm/tasks/T31b_codex.md` | 0fac5de6；固定快照 | — |
-| 31c（候选） | 产品型基线体积矩阵 | 待 NS-3 与 31b | — | — | — |
+| 31b v2 | 公开评审入库 + 29 勘误 + 构建方法验证 | **A、R 完成**（eec1bf57、ea35c534）；B 因空间不足停止 | `docs/pm/tasks/T31b_codex.md` | 0fac5de6；固定快照 | — |
+| **31b 续** | 逐格空间门槛的构建验证 + Kimi 脱敏副本 + 产品型配置解析 | **待执行**（构建需 tmux 认证） | `docs/pm/tasks/T31b_cont_codex.md` | 0fac5de6 | — |
+| 31c（候选） | 产品型基线体积矩阵构建 | 待 31b 续 | — | — | — |
 | **32** | 产品板只读内核内存快照 + 12 条评审引证核对 | **待执行**（需产品板 IP；无需 sudo） | `docs/pm/tasks/T32_codex.md` | 0fac5de6；产品板 | — |
 | 33（候选） | 产品模拟第二批移植与配置对齐 | 待 NS-3、T32 | — | — | — |
 | v5 外评 | Kimi、Claude Code、Codex 三份评审 | 完成并已裁决（ADJ-v5-r1）；公开版待 31b R 入库 | `docs/pm/prompts/design_v5_review_prompt.md` | 76214f3f | — |
