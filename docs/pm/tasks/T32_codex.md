@@ -1,7 +1,7 @@
 # 任务32（Codex）：产品板只读内核内存快照 + 评审引证核对
 
-- 版本：T32 **v3**，2026-12-02 13:00Z（取代 v2/v1。v2：§0 机型说明、P2 运行配置与机型信息、P4 第 6、7 项。v3：P4 第 2 项改为按已知的内部口径公式逐项计算；P2 增加 PID/栈扩展/保护值读取；P4 增加第 8 项）。下发人：Claude PM。本任务单可公开；产品数据只进 `vendor_local/task32/`。
-- 输入包：r9。PM 记录的落地由任务 31b 续的 A 部分统一完成（r6 → r7 → r9）；本任务 A 部分只确认已落地。
+- 版本：T32 **v4**，2026-12-02 13:25Z（取代 v3。v4：P4 第 2 项按内部口径的 vmalloc 算法从 vmallocinfo 精确复现，并给出原口径与修正口径；P4 增加第 9 项零页合并状态；输入包 r10。之前：v3 v2：§0 机型说明、P2 运行配置与机型信息、P4 第 6、7 项。v3：P4 第 2 项改为按已知的内部口径公式逐项计算；P2 增加 PID/栈扩展/保护值读取；P4 增加第 8 项）。下发人：Claude PM。本任务单可公开；产品数据只进 `vendor_local/task32/`。
+- 输入包：r10（r9 之后的下一版，累积内容）。r6 → r7 → r9 由任务 31b 续 A 落地；r10 在本任务 A 部分按 `MANIFEST_r10.md` 落地（预期旧 SHA 为 r9 版本）。
 - 产品板地址：`<PRODUCT_IP:PORT>`（用户在下发 Prompt 中给出）。
 - 本任务**不需要 sudo**，与 31b 的构建可以并行（本任务只读板子和源码，不占构建资源）。
 
@@ -27,7 +27,7 @@
 
 ### A. 确认 PM 记录
 
-确认 r9 已由任务 31b 续 A 落地（`docs/pm/tasks/T32_codex.md` 为 v3）；未落地则先做 31b 续 A。
+确认 r9 已落地后，按 `MANIFEST_r10.md` 落地 r10，提交 `docs: PM records r10 (task 32 v4)`，推送并核对。
 
 ### P. 产品板快照
 
@@ -37,13 +37,19 @@
 - P3（可选，需用户在场）：若用户在板上启动 4K 视频播放并告知，播放稳定 2 分钟后按 P1 再采 1 轮，标注“播放中”。用户不启动则跳过。
 - P4：分析（宿主侧，内部输出）：
   1. 用 `tools/kmem_ledger/kmem_ledger.py` 计算各定义（K-A、K-C、K-C_plus_reserved 等，同启动门槛照旧）。
-  2. 按内部记录 `vendor_local/pm/analysis/NS4_keycode_analysis_20261202.md` §1 的口径公式，用同一份 /proc/meminfo 逐项计算（7 项分别列出，单位 KB），并给出：(a) 合计与内部参考值的差；(b) “内核结构类”（前 4 项）与“页缓存类”（后 2 项）各自的小计；(c) 公式中的 vmalloc 项先用 `VmallocUsed` 近似，再用 vmallocinfo 扣除 ioremap 与 vmap 类调用者交叉核对，两者差异写明；(d) 公式的“其他”项。数值只写内部报告。
+  2. 按内部记录 `vendor_local/pm/analysis/NS4_keycode_analysis_20261202.md` §1 的口径公式，并按 `vendor_local/pm/analysis/NS5_NS6_analysis_20261202.md` §2 修正其中的 vmalloc 项，用同一轮的 /proc/meminfo 与 /proc/vmallocinfo 逐项计算（单位 KB）：
+     - (a) vmalloc 项按内部算法精确复现：vmallocinfo 每行的 size 是虚拟跨度（含 guard 页）。全部行求和，减去 ioremap 与 vmap 标志的行，得到“原口径 vmalloc 项”。同时分列：线程栈区域合计（按调用者识别）、guard 页合计（行数 × 4KB，VM_NO_GUARD 除外）、vm_map_ram 合计、模块区域合计。
+     - (b) 给出原口径合计，以及修正口径合计（扣除线程栈的虚拟重复与 guard 页，vm_map_ram 单列），并分别算出与内部参考值的差。
+     - (c) “内核结构类”（前 4 项）与“页缓存类”（后 2 项）各自的小计，以及公式的“其他”项。
+     - (d) 读取 `/proc/sys/` 下 vmallocinfo 开关类 sysctl 的当前值（只读，不修改），写明 /proc/meminfo 是否带有产品的 vmalloc 明细行；如果带有，与 (a) 交叉核对。
+     数值只写内部报告。
   3. zone 布局：各 zone 的 present/managed/free/cma 页；HighMem 中非 CMA 的 managed 与已用；VmallocUsed 与 HighMem 非 CMA 已用的对比，判断 vmalloc/模块页是否已落在低端（标“推断”，写明依据）。
   4. SoC 模块拆分：/proc/modules 大小（按页取整）、vmallocinfo 中调用者带 `[模块名]` 的 pages 合计（ioremap 剔除）、模块私有 slab cache、dma_buf 按 exporter；四类合计与模块总数对照。
   5. zram：disksize、实际使用、固定元数据估算（槽数 × 每槽表项大小，表项大小从 SR 源码结构推算并标“估算”）；vmallocinfo 中 zram/zstd/zcomp 相关调用者的页数。
   6. 内核栈：KernelStack、线程总数、平均每线程栈大小；运行配置中小栈相关选项的值；/proc/meminfo 中的按需扩展栈计数行（若存在）与 dmesg 中栈扩展行数；若为小栈配置，估算“扩展过的线程比例”（平均栈 − 4KB）/ 4KB，并给出“同一负载在 8KB 栈配置下会多用多少”（线程数 × 8KB − KernelStack，标“估算”）。
   7. 启动日志中的各类 hash table 大小与 percpu 大小，作为“小规模内核数据结构”类选项的现状记录（只记录，不推算）；pid_max、当前最大 PID、线程总数。
   8. `/proc/zoneinfo` 各 zone 的 `protection:` 行，与内部记录中的保留值核对（是否为固定值，作用在哪个 zone）。
+  9. 零页合并状态（只读）：`/sys/kernel/mm/ksm/` 下全部可读项（含 run、自动阈值类参数、pages_scanned、full_scans、zero 页计数等）；slabinfo 中 rmap_item 类 cache 的对象数与页数；ksmd 线程的累计 CPU 时间（`/proc/<pid>/stat` 第 14、15 列，相隔 60 秒读两次）；当时空闲内存占总内存的百分比。判断 ksmd 是否处于长期运行状态（标“推断”）。
 - 输出：原始文件 `vendor_local/task32/raw/`（含 SHA256SUMS）；分析报告 `vendor_local/task32/product_board_ledger.md`。公开层只在 STATUS 写一句“产品板只读快照完成，详见本地报告”。
 
 ### V. 评审引证核对（SR 0fac5de6，只读，可与 P 并行）
