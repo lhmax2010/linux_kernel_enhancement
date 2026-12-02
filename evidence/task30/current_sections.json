@@ -1,0 +1,590 @@
+{
+  "sr": {
+    "path": "temp/task9/GBS-ROOT-LKO-BASE01/local/BUILD-ROOTS/scratch.armv7l.0/boot/kernel/devel/kernel-devel-arm-rpi4-lko-base01/vmlinux",
+    "bytes": 36255388,
+    "sha256": "4d2ec0da583bf1f337449b992d0abaa2c0971c8de41e1a593f8bfb524cb3e8e0",
+    "sections": [
+      {
+        "name": "NULL",
+        "size": 0,
+        "flags": "0",
+        "category": "other",
+        "source": "sr_current_readelf.txt:5"
+      },
+      {
+        "name": ".head.text",
+        "size": 704,
+        "flags": "AX",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:6"
+      },
+      {
+        "name": ".text",
+        "size": 19870632,
+        "flags": "WAX",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:7"
+      },
+      {
+        "name": ".rodata",
+        "size": 5161197,
+        "flags": "WAMS",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:8"
+      },
+      {
+        "name": ".rodata1",
+        "size": 0,
+        "flags": "WA",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:9"
+      },
+      {
+        "name": ".pci_fixup",
+        "size": 11024,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:10"
+      },
+      {
+        "name": ".builtin_fw",
+        "size": 0,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:11"
+      },
+      {
+        "name": "__ksymtab",
+        "size": 78564,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:12"
+      },
+      {
+        "name": "__ksymtab_gpl",
+        "size": 85992,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:13"
+      },
+      {
+        "name": "__kcrctab",
+        "size": 26188,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:14"
+      },
+      {
+        "name": "__kcrctab_gpl",
+        "size": 28664,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:15"
+      },
+      {
+        "name": "__ksymtab_strings",
+        "size": 287458,
+        "flags": "AMS",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:16"
+      },
+      {
+        "name": "__init_rodata",
+        "size": 0,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:17"
+      },
+      {
+        "name": "__param",
+        "size": 7860,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:18"
+      },
+      {
+        "name": "__modver",
+        "size": 792,
+        "flags": "WA",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:19"
+      },
+      {
+        "name": ".notes",
+        "size": 84,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:20"
+      },
+      {
+        "name": ".BTF",
+        "size": 6478374,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:21"
+      },
+      {
+        "name": ".BTF_ids",
+        "size": 1876,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:22"
+      },
+      {
+        "name": "__ex_table",
+        "size": 1736,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:23"
+      },
+      {
+        "name": ".ARM.unwind_idx",
+        "size": 516176,
+        "flags": "AL",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:24"
+      },
+      {
+        "name": ".ARM.unwind_tab",
+        "size": 523164,
+        "flags": "A",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:25"
+      },
+      {
+        "name": ".vectors",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:26"
+      },
+      {
+        "name": ".vectors.bhb.loop8",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:27"
+      },
+      {
+        "name": ".vectors.bhb.bpiall",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:28"
+      },
+      {
+        "name": ".stubs",
+        "size": 848,
+        "flags": "AX",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:29"
+      },
+      {
+        "name": ".init.text",
+        "size": 345228,
+        "flags": "AX",
+        "category": "released",
+        "source": "sr_current_readelf.txt:30"
+      },
+      {
+        "name": ".exit.text",
+        "size": 20368,
+        "flags": "AX",
+        "category": "released",
+        "source": "sr_current_readelf.txt:31"
+      },
+      {
+        "name": ".init.proc.info",
+        "size": 572,
+        "flags": "A",
+        "category": "released",
+        "source": "sr_current_readelf.txt:32"
+      },
+      {
+        "name": ".init.arch.info",
+        "size": 448,
+        "flags": "A",
+        "category": "released",
+        "source": "sr_current_readelf.txt:33"
+      },
+      {
+        "name": ".init.tagtable",
+        "size": 16,
+        "flags": "A",
+        "category": "released",
+        "source": "sr_current_readelf.txt:34"
+      },
+      {
+        "name": ".init.smpalt",
+        "size": 138944,
+        "flags": "A",
+        "category": "released",
+        "source": "sr_current_readelf.txt:35"
+      },
+      {
+        "name": ".init.pv_table",
+        "size": 1376,
+        "flags": "A",
+        "category": "released",
+        "source": "sr_current_readelf.txt:36"
+      },
+      {
+        "name": ".init.data",
+        "size": 347612,
+        "flags": "WA",
+        "category": "released",
+        "source": "sr_current_readelf.txt:37"
+      },
+      {
+        "name": ".data..percpu",
+        "size": 46092,
+        "flags": "WA",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:38"
+      },
+      {
+        "name": ".data",
+        "size": 1874160,
+        "flags": "WA",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:39"
+      },
+      {
+        "name": "__bug_table",
+        "size": 38220,
+        "flags": "WA",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:40"
+      },
+      {
+        "name": ".sbss",
+        "size": 0,
+        "flags": "WA",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:41"
+      },
+      {
+        "name": ".bss",
+        "size": 589392,
+        "flags": "WA",
+        "category": "resident",
+        "source": "sr_current_readelf.txt:42"
+      },
+      {
+        "name": ".ARM.attributes",
+        "size": 26,
+        "flags": "0",
+        "category": "other",
+        "source": "sr_current_readelf.txt:43"
+      },
+      {
+        "name": ".gnu_debuglink",
+        "size": 20,
+        "flags": "0",
+        "category": "other",
+        "source": "sr_current_readelf.txt:44"
+      },
+      {
+        "name": ".shstrtab",
+        "size": 454,
+        "flags": "0",
+        "category": "other",
+        "source": "sr_current_readelf.txt:45"
+      }
+    ]
+  },
+  "b": {
+    "path": "temp/task12/GBS-ROOT-LKO-VBASE01/local/BUILD-ROOTS/scratch.armv7l.0/boot/kernel/devel/kernel-devel-arm-rpi4-lko-vbase01/vmlinux",
+    "bytes": 36259092,
+    "sha256": "19ad288065a0030813542ad6d901c8256dfda7037ecbcb8fcdc5b5d4897284aa",
+    "sections": [
+      {
+        "name": "NULL",
+        "size": 0,
+        "flags": "0",
+        "category": "other",
+        "source": "b_current_readelf.txt:5"
+      },
+      {
+        "name": ".head.text",
+        "size": 704,
+        "flags": "AX",
+        "category": "resident",
+        "source": "b_current_readelf.txt:6"
+      },
+      {
+        "name": ".text",
+        "size": 19901424,
+        "flags": "WAX",
+        "category": "resident",
+        "source": "b_current_readelf.txt:7"
+      },
+      {
+        "name": ".rodata",
+        "size": 5169713,
+        "flags": "WAMS",
+        "category": "resident",
+        "source": "b_current_readelf.txt:8"
+      },
+      {
+        "name": ".rodata1",
+        "size": 0,
+        "flags": "WA",
+        "category": "resident",
+        "source": "b_current_readelf.txt:9"
+      },
+      {
+        "name": ".pci_fixup",
+        "size": 11024,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:10"
+      },
+      {
+        "name": ".builtin_fw",
+        "size": 0,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:11"
+      },
+      {
+        "name": "__ksymtab",
+        "size": 78564,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:12"
+      },
+      {
+        "name": "__ksymtab_gpl",
+        "size": 86016,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:13"
+      },
+      {
+        "name": "__kcrctab",
+        "size": 26188,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:14"
+      },
+      {
+        "name": "__kcrctab_gpl",
+        "size": 28672,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:15"
+      },
+      {
+        "name": "__ksymtab_strings",
+        "size": 287490,
+        "flags": "AMS",
+        "category": "resident",
+        "source": "b_current_readelf.txt:16"
+      },
+      {
+        "name": "__init_rodata",
+        "size": 0,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:17"
+      },
+      {
+        "name": "__param",
+        "size": 7860,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:18"
+      },
+      {
+        "name": "__modver",
+        "size": 792,
+        "flags": "WA",
+        "category": "resident",
+        "source": "b_current_readelf.txt:19"
+      },
+      {
+        "name": ".notes",
+        "size": 84,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:20"
+      },
+      {
+        "name": ".BTF",
+        "size": 6489103,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:21"
+      },
+      {
+        "name": ".BTF_ids",
+        "size": 1876,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:22"
+      },
+      {
+        "name": "__ex_table",
+        "size": 1736,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:23"
+      },
+      {
+        "name": ".ARM.unwind_idx",
+        "size": 517184,
+        "flags": "AL",
+        "category": "resident",
+        "source": "b_current_readelf.txt:24"
+      },
+      {
+        "name": ".ARM.unwind_tab",
+        "size": 524352,
+        "flags": "A",
+        "category": "resident",
+        "source": "b_current_readelf.txt:25"
+      },
+      {
+        "name": ".vectors",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident",
+        "source": "b_current_readelf.txt:26"
+      },
+      {
+        "name": ".vectors.bhb.loop8",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident",
+        "source": "b_current_readelf.txt:27"
+      },
+      {
+        "name": ".vectors.bhb.bpiall",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident",
+        "source": "b_current_readelf.txt:28"
+      },
+      {
+        "name": ".stubs",
+        "size": 848,
+        "flags": "AX",
+        "category": "resident",
+        "source": "b_current_readelf.txt:29"
+      },
+      {
+        "name": ".init.text",
+        "size": 346124,
+        "flags": "AX",
+        "category": "released",
+        "source": "b_current_readelf.txt:30"
+      },
+      {
+        "name": ".exit.text",
+        "size": 20436,
+        "flags": "AX",
+        "category": "released",
+        "source": "b_current_readelf.txt:31"
+      },
+      {
+        "name": ".init.proc.info",
+        "size": 572,
+        "flags": "A",
+        "category": "released",
+        "source": "b_current_readelf.txt:32"
+      },
+      {
+        "name": ".init.arch.info",
+        "size": 448,
+        "flags": "A",
+        "category": "released",
+        "source": "b_current_readelf.txt:33"
+      },
+      {
+        "name": ".init.tagtable",
+        "size": 16,
+        "flags": "A",
+        "category": "released",
+        "source": "b_current_readelf.txt:34"
+      },
+      {
+        "name": ".init.smpalt",
+        "size": 139448,
+        "flags": "A",
+        "category": "released",
+        "source": "b_current_readelf.txt:35"
+      },
+      {
+        "name": ".init.pv_table",
+        "size": 1376,
+        "flags": "A",
+        "category": "released",
+        "source": "b_current_readelf.txt:36"
+      },
+      {
+        "name": ".init.data",
+        "size": 347852,
+        "flags": "WA",
+        "category": "released",
+        "source": "b_current_readelf.txt:37"
+      },
+      {
+        "name": ".data..percpu",
+        "size": 46156,
+        "flags": "WA",
+        "category": "resident",
+        "source": "b_current_readelf.txt:38"
+      },
+      {
+        "name": ".data",
+        "size": 1877840,
+        "flags": "WA",
+        "category": "resident",
+        "source": "b_current_readelf.txt:39"
+      },
+      {
+        "name": "__bug_table",
+        "size": 38244,
+        "flags": "WA",
+        "category": "resident",
+        "source": "b_current_readelf.txt:40"
+      },
+      {
+        "name": ".sbss",
+        "size": 0,
+        "flags": "WA",
+        "category": "resident",
+        "source": "b_current_readelf.txt:41"
+      },
+      {
+        "name": ".bss",
+        "size": 593936,
+        "flags": "WA",
+        "category": "resident",
+        "source": "b_current_readelf.txt:42"
+      },
+      {
+        "name": ".ARM.attributes",
+        "size": 26,
+        "flags": "0",
+        "category": "other",
+        "source": "b_current_readelf.txt:43"
+      },
+      {
+        "name": ".gnu_debuglink",
+        "size": 20,
+        "flags": "0",
+        "category": "other",
+        "source": "b_current_readelf.txt:44"
+      },
+      {
+        "name": ".shstrtab",
+        "size": 454,
+        "flags": "0",
+        "category": "other",
+        "source": "b_current_readelf.txt:45"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "linux_head_unchanged": true,
+  "linux_status_unchanged": true,
+  "kimi_unchanged": true,
+  "docs/pm/prompts/design_v5_review_prompt.md": true,
+  "vendor_local/pm/prompts/design_v5_review_internal_addendum.md": true,
+  "placed_22_files_unchanged": true,
+  "ledger_replay_sr_1": true,
+  "ledger_replay_sr_2": true,
+  "ledger_replay_sr_3": true,
+  "ledger_replay_b_1": true,
+  "ledger_replay_b_2": true,
+  "ledger_replay_b_3": true,
+  "size_readelf_gcc": true,
+  "size_readelf_llvm": true,
+  "size_readelf_sr": true,
+  "size_readelf_b": true,
+  "unit_tests_8_passed": true
+}

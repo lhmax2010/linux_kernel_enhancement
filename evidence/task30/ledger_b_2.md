@@ -1,0 +1,33 @@
+# Offline memory ledger
+
+All values are bytes; views overlap.
+
+|Item|Bytes|Sources|Reason / note|
+|---|---:|---|---|
+|Slab|53071872|meminfo.txt:27||
+|SReclaimable|13844480|meminfo.txt:28||
+|SUnreclaim|39227392|meminfo.txt:29||
+|KernelStack|3342336|meminfo.txt:30||
+|PageTables|5316608|meminfo.txt:31||
+|SecPageTables|0|meminfo.txt:32||
+|Percpu|1114112|meminfo.txt:41||
+|VmallocUsed|27131904|meminfo.txt:39|Includes module mappings; may overlap dynamic percpu allocations; not a caller breakdown|
+|Shmem|191561728|meminfo.txt:25|Overlaps GPU/GEM, PSS and Unevictable; do not add those views|
+|Unevictable|184172544|meminfo.txt:13||
+|Mlocked|147456|meminfo.txt:14|Subset/overlap of Unevictable, not additive|
+|module_core|null||modules.txt missing; cannot infer module memory from RPM sizes|
+|zram_pool|700416|zram_mm_stat.txt:1|mem_used_total only; excludes slot metadata and other driver allocations|
+|gpu_bo|253222912|bo_stats.txt:2|V3D allocated BO view; overlaps Shmem/GEM/PSS and possibly CMA; sampled later than meminfo|
+|cma_used|66170880|meminfo.txt:42, meminfo.txt:43|Allocated CMA pages may be borrowed by ordinary allocations; not all driver-owned; overlaps GPU; CmaTotal - CmaFree|
+|driver_cma_gpu_union|null||No deduplicated driver-owned CMA/GPU page union; cannot add CmaUsed to BO bytes|
+|static_image|35689902|elf_sections.txt:6, elf_sections.txt:7, elf_sections.txt:8, elf_sections.txt:9, elf_sections.txt:10, elf_sections.txt:11, elf_sections.txt:12, elf_sections.txt:13, elf_sections.txt:14, elf_sections.txt:15, elf_sections.txt:16, elf_sections.txt:17, elf_sections.txt:18, elf_sections.txt:19, elf_sections.txt:20, elf_sections.txt:21, elf_sections.txt:22, elf_sections.txt:23, elf_sections.txt:24, elf_sections.txt:25, elf_sections.txt:26, elf_sections.txt:27, elf_sections.txt:28, elf_sections.txt:29, elf_sections.txt:38, elf_sections.txt:39, elf_sections.txt:40, elf_sections.txt:41, elf_sections.txt:42|SHF_ALLOC excluding debug/init/exit.text; ELF sum excludes padding and runtime allocations; percpu template included|
+|memblock_reserved|null||No same-boot Memory reserved observation; no cross-boot imputation; Memory: reserved is an aggregate, not disjoint memblock ownership; includes kernel image/reservations|
+|K-A|null|elf_sections.txt:6, elf_sections.txt:7, elf_sections.txt:8, elf_sections.txt:9, elf_sections.txt:10, elf_sections.txt:11, elf_sections.txt:12, elf_sections.txt:13, elf_sections.txt:14, elf_sections.txt:15, elf_sections.txt:16, elf_sections.txt:17, elf_sections.txt:18, elf_sections.txt:19, elf_sections.txt:20, elf_sections.txt:21, elf_sections.txt:22, elf_sections.txt:23, elf_sections.txt:24, elf_sections.txt:25, elf_sections.txt:26, elf_sections.txt:27, elf_sections.txt:28, elf_sections.txt:29, elf_sections.txt:38, elf_sections.txt:39, elf_sections.txt:40, elf_sections.txt:41, elf_sections.txt:42, meminfo.txt:27, meminfo.txt:30, meminfo.txt:31, meminfo.txt:41, meminfo.txt:39|No same-boot Memory reserved observation; no cross-boot imputation; ; static_image + memblock_reserved + Slab + KernelStack + PageTables + Percpu + VmallocUsed; Requested nominal formula, NOT a disjoint physical total: reserved includes image; percpu/template and vmalloc overlap. SecPageTables reported separately.|
+|K-B|null|elf_sections.txt:6, elf_sections.txt:7, elf_sections.txt:8, elf_sections.txt:9, elf_sections.txt:10, elf_sections.txt:11, elf_sections.txt:12, elf_sections.txt:13, elf_sections.txt:14, elf_sections.txt:15, elf_sections.txt:16, elf_sections.txt:17, elf_sections.txt:18, elf_sections.txt:19, elf_sections.txt:20, elf_sections.txt:21, elf_sections.txt:22, elf_sections.txt:23, elf_sections.txt:24, elf_sections.txt:25, elf_sections.txt:26, elf_sections.txt:27, elf_sections.txt:28, elf_sections.txt:29, elf_sections.txt:38, elf_sections.txt:39, elf_sections.txt:40, elf_sections.txt:41, elf_sections.txt:42, meminfo.txt:27, meminfo.txt:30, meminfo.txt:31, meminfo.txt:41, meminfo.txt:39, zram_mm_stat.txt:1|No same-boot Memory reserved observation; no cross-boot imputation; No deduplicated driver-owned CMA/GPU page union; cannot add CmaUsed to BO bytes; ; K-A + zram_pool + driver_cma_gpu_union; Retains K-A overlap; union unavailable unless ownership and overlap are measured|
+|K-C|172412928|meminfo.txt:1, meminfo.txt:2, meminfo.txt:11, meminfo.txt:12, meminfo.txt:23, meminfo.txt:25|MemTotal - MemFree - Active(file) - Inactive(file) - AnonPages - Shmem; Residual inside managed RAM, not kernel attribution; excludes reservations outside MemTotal; negative values are preserved|
+|Used|516546560|meminfo.txt:1, meminfo.txt:3|MemTotal - MemAvailable (capacity estimate)|
+
+Sequential reads are not atomic.
+Do not sum categories to close Used.
+Missing, unreadable and unmeasured are null, not zero.
+K-A/K-B nominal formulas need overlap reconciliation before use as physical memory totals.

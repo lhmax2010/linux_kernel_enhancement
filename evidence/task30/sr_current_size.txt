@@ -1,0 +1,44 @@
+/home/linhao/Toolchain/development/linux_kernel_optimization/temp/task9/GBS-ROOT-LKO-BASE01/local/BUILD-ROOTS/scratch.armv7l.0/boot/kernel/devel/kernel-devel-arm-rpi4-lko-base01/vmlinux  :
+section                   size         addr
+.head.text                 704   3221258240
+.text                 19870632   3223322624
+.rodata                5161197   3244294144
+.rodata1                     0   3249455341
+.pci_fixup               11024   3249455344
+.builtin_fw                  0   3249466368
+__ksymtab                78564   3249466368
+__ksymtab_gpl            85992   3249544932
+__kcrctab                26188   3249630924
+__kcrctab_gpl            28664   3249657112
+__ksymtab_strings       287458   3249685776
+__init_rodata                0   3249973234
+__param                   7860   3249973236
+__modver                   792   3249981096
+.notes                      84   3249981888
+.BTF                   6478374   3249981972
+.BTF_ids                  1876   3256460348
+__ex_table                1736   3256463360
+.ARM.unwind_idx         516176   3256465096
+.ARM.unwind_tab         523164   3256981272
+.vectors                    32   4294901760
+.vectors.bhb.loop8          32   4294901760
+.vectors.bhb.bpiall         32   4294901760
+.stubs                     848   4294905856
+.init.text              345228   3258975168
+.exit.text               20368   3259320396
+.init.proc.info            572   3259340764
+.init.arch.info            448   3259341336
+.init.tagtable              16   3259341784
+.init.smpalt            138944   3259341800
+.init.pv_table            1376   3259480744
+.init.data              347612   3259486208
+.data..percpu            46092   3259834368
+.data                  1874160   3261071360
+__bug_table              38220   3262945520
+.sbss                        0   3262983740
+.bss                    589392   3262983744
+.ARM.attributes             26            0
+.gnu_debuglink              20            0
+Total                 36483903
+
+

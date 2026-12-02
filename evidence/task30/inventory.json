@@ -1,0 +1,464 @@
+[
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "meminfo",
+    "path": "evidence/task30/snapshots/sr_1/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "vmstat",
+    "path": "evidence/task30/snapshots/sr_1/vmstat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "zram mm_stat",
+    "path": "evidence/task30/snapshots/sr_1/zram_mm_stat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "GPU/V3D",
+    "path": "evidence/task30/snapshots/sr_1/bo_stats.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "CMA",
+    "path": "evidence/task30/snapshots/sr_1/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "vmallocinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "slabinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "modules",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "zoneinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "buddyinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 1,
+    "category": "same-boot Memory:",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "meminfo",
+    "path": "evidence/task30/snapshots/sr_2/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "vmstat",
+    "path": "evidence/task30/snapshots/sr_2/vmstat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "zram mm_stat",
+    "path": "evidence/task30/snapshots/sr_2/zram_mm_stat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "GPU/V3D",
+    "path": "evidence/task30/snapshots/sr_2/bo_stats.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "CMA",
+    "path": "evidence/task30/snapshots/sr_2/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "vmallocinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "slabinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "modules",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "zoneinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "buddyinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 2,
+    "category": "same-boot Memory:",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "meminfo",
+    "path": "evidence/task30/snapshots/sr_3/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "vmstat",
+    "path": "evidence/task30/snapshots/sr_3/vmstat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "zram mm_stat",
+    "path": "evidence/task30/snapshots/sr_3/zram_mm_stat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "GPU/V3D",
+    "path": "evidence/task30/snapshots/sr_3/bo_stats.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "CMA",
+    "path": "evidence/task30/snapshots/sr_3/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "vmallocinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "slabinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "modules",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "zoneinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "buddyinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "sr",
+    "round": 3,
+    "category": "same-boot Memory:",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "meminfo",
+    "path": "evidence/task30/snapshots/b_1/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "vmstat",
+    "path": "evidence/task30/snapshots/b_1/vmstat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "zram mm_stat",
+    "path": "evidence/task30/snapshots/b_1/zram_mm_stat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "GPU/V3D",
+    "path": "evidence/task30/snapshots/b_1/bo_stats.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "CMA",
+    "path": "evidence/task30/snapshots/b_1/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "vmallocinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "slabinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "modules",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "zoneinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "buddyinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 1,
+    "category": "same-boot Memory:",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "meminfo",
+    "path": "evidence/task30/snapshots/b_2/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "vmstat",
+    "path": "evidence/task30/snapshots/b_2/vmstat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "zram mm_stat",
+    "path": "evidence/task30/snapshots/b_2/zram_mm_stat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "GPU/V3D",
+    "path": "evidence/task30/snapshots/b_2/bo_stats.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "CMA",
+    "path": "evidence/task30/snapshots/b_2/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "vmallocinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "slabinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "modules",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "zoneinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "buddyinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 2,
+    "category": "same-boot Memory:",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "meminfo",
+    "path": "evidence/task30/snapshots/b_3/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "vmstat",
+    "path": "evidence/task30/snapshots/b_3/vmstat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "zram mm_stat",
+    "path": "evidence/task30/snapshots/b_3/zram_mm_stat.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "GPU/V3D",
+    "path": "evidence/task30/snapshots/b_3/bo_stats.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "CMA",
+    "path": "evidence/task30/snapshots/b_3/meminfo.txt",
+    "reason": null
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "vmallocinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "slabinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "modules",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "zoneinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "buddyinfo",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  },
+  {
+    "baseline": "b",
+    "round": 3,
+    "category": "same-boot Memory:",
+    "path": null,
+    "reason": "首快照原始输出无此项；未借用其他启动或历史快照"
+  }
+]

@@ -1,0 +1,50 @@
+There are 41 section headers, starting at offset 0x2293eac:
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .head.text        PROGBITS        c0008000 008000 0002c0 00  AX  0   0  4
+  [ 2] .text             PROGBITS        c0200000 010000 12fabf0 00 WAX  0   0 64
+  [ 3] .rodata           PROGBITS        c1600000 1310000 4ee231 00 WAMS  0   0 4096
+  [ 4] .rodata1          PROGBITS        c1aee231 17fe231 000000 00  WA  0   0  1
+  [ 5] .pci_fixup        PROGBITS        c1aee234 17fe234 002b10 00   A  0   0  4
+  [ 6] .builtin_fw       PROGBITS        c1af0d48 1800d48 000000 00   A  0   0  8
+  [ 7] __ksymtab         PROGBITS        c1af0d48 1800d48 0132e4 00   A  0   0  4
+  [ 8] __ksymtab_gpl     PROGBITS        c1b0402c 181402c 015000 00   A  0   0  4
+  [ 9] __kcrctab         PROGBITS        c1b1902c 182902c 00664c 00   A  0   0  4
+  [10] __kcrctab_gpl     PROGBITS        c1b1f678 182f678 007000 00   A  0   0  4
+  [11] __ksymtab_strings PROGBITS        c1b26678 1836678 046302 01 AMS  0   0  1
+  [12] __init_rodata     PROGBITS        c1b6c97a 187c97a 000000 00   A  0   0  1
+  [13] __param           PROGBITS        c1b6c97c 187c97c 001eb4 00   A  0   0  4
+  [14] __modver          PROGBITS        c1b6e830 187e830 000318 00  WA  0   0  4
+  [15] .notes            NOTE            c1b6eb48 187eb48 000054 00   A  0   0  4
+  [16] .BTF              PROGBITS        c1b6eb9c 187eb9c 63040f 00   A  0   0  1
+  [17] .BTF_ids          PROGBITS        c219efac 1eaefac 000754 00   A  0   0  1
+  [18] __ex_table        PROGBITS        c21a0000 1eb0000 0006c8 00   A  0   0  8
+  [19] .ARM.unwind_idx   ARM_EXIDX       c21a06c8 1eb06c8 07e440 00  AL  1   0  4
+  [20] .ARM.unwind_tab   PROGBITS        c221eb08 1f2eb08 080040 00   A  0   0  4
+  [21] .vectors          PROGBITS        ffff0000 1fb0000 000020 00  AX  0   0  1
+  [22] .vectors.bhb.loop8 PROGBITS        ffff0000 1fc0000 000020 00  AX  0   0  1
+  [23] .vectors.bhb.bpiall PROGBITS        ffff0000 1fd0000 000020 00  AX  0   0  1
+  [24] .stubs            PROGBITS        ffff1000 1fd1000 000350 00  AX  0   0 32
+  [25] .init.text        PROGBITS        c24003c0 1fe03c0 05480c 00  AX  0   0 32
+  [26] .exit.text        PROGBITS        c2454bcc 2034bcc 004fd4 00  AX  0   0  4
+  [27] .init.proc.info   PROGBITS        c2459ba0 2039ba0 00023c 00   A  0   0  1
+  [28] .init.arch.info   PROGBITS        c2459de0 2039de0 0001c0 00   A  0   0  8
+  [29] .init.tagtable    PROGBITS        c2459fa0 2039fa0 000010 00   A  0   0  4
+  [30] .init.smpalt      PROGBITS        c2459fb0 2039fb0 0220b8 00   A  0   0  4
+  [31] .init.pv_table    PROGBITS        c247c068 205c068 000560 00   A  0   0  1
+  [32] .init.data        PROGBITS        c247d000 205d000 054ecc 00  WA  0   0 4096
+  [33] .data..percpu     PROGBITS        c24d2000 20b2000 00b44c 00  WA  0   0 64
+  [34] .data             PROGBITS        c2600000 20c0000 1ca750 00  WA  0   0 4096
+  [35] __bug_table       PROGBITS        c27ca750 228a750 009564 00  WA  0   0  4
+  [36] .sbss             PROGBITS        c27d3cb4 2293cb4 000000 00  WA  0   0  1
+  [37] .bss              NOBITS          c27d3cc0 2293cc0 091010 00  WA  0   0 64
+  [38] .ARM.attributes   ARM_ATTRIBUTES  00000000 2293cb4 00001a 00      0   0  1
+  [39] .gnu_debuglink    PROGBITS        00000000 2293cd0 000014 00      0   0  4
+  [40] .shstrtab         STRTAB          00000000 2293ce4 0001c6 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), y (purecode), p (processor specific)

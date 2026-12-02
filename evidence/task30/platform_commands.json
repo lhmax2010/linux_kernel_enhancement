@@ -1,0 +1,86 @@
+[
+  {
+    "utc": "2026-12-02T08:42:31.323540+00:00",
+    "command": "/usr/bin/bwrap --unshare-user --unshare-pid --uid 0 --gid 0 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TOOLCHAIN-GCC-CODES/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/namespace_home /home --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TOOLCHAIN-GCC-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild /home/abuild --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization /home/linhao/Toolchain/development/linux_kernel_optimization --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --proc /proc --dev /dev --chdir /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --clearenv --setenv HOME /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv TMPDIR /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv LC_ALL C --setenv PYTHONDONTWRITEBYTECODE 1 -- /usr/bin/qemu-arm -L / /usr/bin/readelf -SW /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TOOLCHAIN-GCC-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/build/arm-rpi4/vmlinux",
+    "exit": 0,
+    "output": "evidence/task30/gcc_f240_readelf.txt",
+    "sha256": "400ceea7e24523dca0ae3c64f9c638a8726b3b358996dadadf7473e9598edc7e"
+  },
+  {
+    "utc": "2026-12-02T08:42:31.893489+00:00",
+    "command": "/usr/bin/bwrap --unshare-user --unshare-pid --uid 0 --gid 0 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TOOLCHAIN-GCC-CODES/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/namespace_home /home --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TOOLCHAIN-GCC-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild /home/abuild --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization /home/linhao/Toolchain/development/linux_kernel_optimization --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --proc /proc --dev /dev --chdir /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --clearenv --setenv HOME /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv TMPDIR /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv LC_ALL C --setenv PYTHONDONTWRITEBYTECODE 1 -- /usr/bin/qemu-arm -L / /usr/bin/size -A /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TOOLCHAIN-GCC-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/build/arm-rpi4/vmlinux",
+    "exit": 0,
+    "output": "evidence/task30/gcc_f240_size.txt",
+    "sha256": "f44820284b6d497c2c159a1113406b92bd920242b769989865923fe543c97514"
+  },
+  {
+    "utc": "2026-12-02T08:42:47.368194+00:00",
+    "command": "/usr/bin/bwrap --unshare-user --unshare-pid --uid 0 --gid 0 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/namespace_home /home --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild /home/abuild --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization /home/linhao/Toolchain/development/linux_kernel_optimization --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --proc /proc --dev /dev --chdir /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --clearenv --setenv HOME /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv TMPDIR /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv LC_ALL C --setenv PYTHONDONTWRITEBYTECODE 1 -- /usr/bin/qemu-arm -L / /usr/bin/readelf -SW /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/build/arm-rpi4/vmlinux",
+    "exit": 0,
+    "output": "evidence/task30/llvm_f240_readelf.txt",
+    "sha256": "73de823551c34b88451ef82786c54f9cec00b755f126deee672b7eedd8794bf2"
+  },
+  {
+    "utc": "2026-12-02T08:42:47.921658+00:00",
+    "command": "/usr/bin/bwrap --unshare-user --unshare-pid --uid 0 --gid 0 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/namespace_home /home --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild /home/abuild --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization /home/linhao/Toolchain/development/linux_kernel_optimization --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --proc /proc --dev /dev --chdir /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --clearenv --setenv HOME /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv TMPDIR /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv LC_ALL C --setenv PYTHONDONTWRITEBYTECODE 1 -- /usr/bin/qemu-arm -L / /usr/bin/size -A /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/build/arm-rpi4/vmlinux",
+    "exit": 0,
+    "output": "evidence/task30/llvm_f240_size.txt",
+    "sha256": "c5f7b3652adc32e569a4d0ec69c465f5eee504290f105f289858beeeed48fd66"
+  },
+  {
+    "utc": "2026-12-02T08:43:53.361079+00:00",
+    "command": "/usr/bin/bwrap --unshare-user --unshare-pid --uid 0 --gid 0 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/namespace_home /home --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild /home/abuild --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization /home/linhao/Toolchain/development/linux_kernel_optimization --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --proc /proc --dev /dev --chdir /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --clearenv --setenv HOME /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv TMPDIR /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv LC_ALL C --setenv PYTHONDONTWRITEBYTECODE 1 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/src_sr /home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80 -- /usr/bin/qemu-arm -L / /bin/bash --noprofile --norc /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/thumb_config_only.sh",
+    "exit": 2,
+    "output": "evidence/task30/thumb2_olddefconfig_attempt1.log",
+    "sha256": "75d572be6c8f06140ceb5d1ad8da16691b929db5fc6c6c2edf5cbb1ce0da5ba8"
+  },
+  {
+    "utc": "2026-12-02T08:43:54.242956+00:00",
+    "command": "git -C /home/linhao/Toolchain/development/linux_kernel_optimization/linux-rpi grep -n -A 28 -B 3 'config THUMB2_KERNEL' 0fac5de6 -- arch/arm/Kconfig",
+    "exit": 0,
+    "output": "evidence/task30/thumb2_kconfig.txt",
+    "sha256": "cec4e5e36d6ab5cbf9e9be0b67254703c215ea6b6dc7cd3c07d8ce67318d0264"
+  },
+  {
+    "utc": "2026-12-02T08:46:06.417743+00:00",
+    "command": "/usr/bin/bwrap --unshare-user --unshare-pid --uid 0 --gid 0 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task9/GBS-ROOT-LKO-BASE01/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/namespace_home /home --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task9/GBS-ROOT-LKO-BASE01/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild /home/abuild --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization /home/linhao/Toolchain/development/linux_kernel_optimization --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --proc /proc --dev /dev --chdir /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --clearenv --setenv HOME /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv TMPDIR /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv LC_ALL C --setenv PYTHONDONTWRITEBYTECODE 1 -- /usr/bin/qemu-arm -L / /usr/bin/readelf -SW /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task9/GBS-ROOT-LKO-BASE01/local/BUILD-ROOTS/scratch.armv7l.0/boot/kernel/devel/kernel-devel-arm-rpi4-lko-base01/vmlinux",
+    "exit": 0,
+    "output": "evidence/task30/sr_current_readelf.txt",
+    "sha256": "f9d507a1a3a4f441d3738415d03bce6c1e37d3a54e0551db63f6262ffc50de91"
+  },
+  {
+    "utc": "2026-12-02T08:46:06.501272+00:00",
+    "command": "/usr/bin/bwrap --unshare-user --unshare-pid --uid 0 --gid 0 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task9/GBS-ROOT-LKO-BASE01/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/namespace_home /home --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task9/GBS-ROOT-LKO-BASE01/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild /home/abuild --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization /home/linhao/Toolchain/development/linux_kernel_optimization --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --proc /proc --dev /dev --chdir /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --clearenv --setenv HOME /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv TMPDIR /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv LC_ALL C --setenv PYTHONDONTWRITEBYTECODE 1 -- /usr/bin/qemu-arm -L / /usr/bin/size -A /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task9/GBS-ROOT-LKO-BASE01/local/BUILD-ROOTS/scratch.armv7l.0/boot/kernel/devel/kernel-devel-arm-rpi4-lko-base01/vmlinux",
+    "exit": 0,
+    "output": "evidence/task30/sr_current_size.txt",
+    "sha256": "9ffc4d4285f1907a150865e16c0fd002e46241afabd3828014fcb351f990af32"
+  },
+  {
+    "utc": "2026-12-02T08:46:07.265416+00:00",
+    "command": "/usr/bin/bwrap --unshare-user --unshare-pid --uid 0 --gid 0 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task12/GBS-ROOT-LKO-VBASE01/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/namespace_home /home --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task12/GBS-ROOT-LKO-VBASE01/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild /home/abuild --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization /home/linhao/Toolchain/development/linux_kernel_optimization --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --proc /proc --dev /dev --chdir /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --clearenv --setenv HOME /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv TMPDIR /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv LC_ALL C --setenv PYTHONDONTWRITEBYTECODE 1 -- /usr/bin/qemu-arm -L / /usr/bin/readelf -SW /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task12/GBS-ROOT-LKO-VBASE01/local/BUILD-ROOTS/scratch.armv7l.0/boot/kernel/devel/kernel-devel-arm-rpi4-lko-vbase01/vmlinux",
+    "exit": 0,
+    "output": "evidence/task30/b_current_readelf.txt",
+    "sha256": "e915b1c395b7e2905ba5485f1f8639a0365d78e89b99f0ab5d12c7e3cc593d7c"
+  },
+  {
+    "utc": "2026-12-02T08:46:07.351618+00:00",
+    "command": "/usr/bin/bwrap --unshare-user --unshare-pid --uid 0 --gid 0 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task12/GBS-ROOT-LKO-VBASE01/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/namespace_home /home --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task12/GBS-ROOT-LKO-VBASE01/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild /home/abuild --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization /home/linhao/Toolchain/development/linux_kernel_optimization --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --proc /proc --dev /dev --chdir /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --clearenv --setenv HOME /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv TMPDIR /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv LC_ALL C --setenv PYTHONDONTWRITEBYTECODE 1 -- /usr/bin/qemu-arm -L / /usr/bin/size -A /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task12/GBS-ROOT-LKO-VBASE01/local/BUILD-ROOTS/scratch.armv7l.0/boot/kernel/devel/kernel-devel-arm-rpi4-lko-vbase01/vmlinux",
+    "exit": 0,
+    "output": "evidence/task30/b_current_size.txt",
+    "sha256": "58e68316dbb2f36642410acecf0080abdb8c83e209cbaf41f51f8814c4177e0f"
+  },
+  {
+    "utc": "2026-12-02T08:46:29.994418+00:00",
+    "command": "/usr/bin/bwrap --unshare-user --unshare-pid --uid 0 --gid 0 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/namespace_home /home --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild /home/abuild --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization /home/linhao/Toolchain/development/linux_kernel_optimization --bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --proc /proc --dev /dev --chdir /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --clearenv --setenv HOME /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv TMPDIR /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30 --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv LC_ALL C --setenv PYTHONDONTWRITEBYTECODE 1 --ro-bind /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/src_sr /home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80 -- /usr/bin/qemu-arm -L / /bin/bash --noprofile --norc /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/thumb_config_only.sh",
+    "exit": 0,
+    "output": "evidence/task30/thumb2_olddefconfig.log",
+    "sha256": "ee4129e115dcb866ab751ecf389a893a74ffbb89117a322ca94c59553dacd9ce"
+  },
+  {
+    "utc": "2026-12-02T08:57:35.898585+00:00",
+    "command": "/usr/bin/python3 -m unittest discover -s /home/linhao/Toolchain/development/linux_kernel_optimization/tools/kmem_ledger -v",
+    "exit": 0,
+    "output": "evidence/task30/unit_tests.txt",
+    "sha256": "6fca5e94b9d83bda2372806cfc146bff4a3db4e1884859c3cbe1b338b8e9f56c"
+  }
+]

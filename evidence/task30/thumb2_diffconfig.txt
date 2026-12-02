@@ -1,0 +1,5 @@
+HAVE_OPTPROBES: y -> <absent>
+OABI_COMPAT: n -> <absent>
+OPTPROBES: y -> <absent>
+THUMB2_KERNEL: n -> y
+UNWINDER_FRAME_POINTER: n -> <absent>

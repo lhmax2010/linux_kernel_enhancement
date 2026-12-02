@@ -1,0 +1,516 @@
+{
+  "file_count": 50,
+  "method": "arch/arm text matches (?<!\\w)\\.arm\\b|\\b(?:ARM|THUMB)\\s*\\(, includes comments, not a semantic risk count",
+  "files": [
+    {
+      "file": "arch/arm/boot/compressed/debug.S",
+      "lines": [
+        29,
+        31,
+        33
+      ]
+    },
+    {
+      "file": "arch/arm/boot/compressed/head.S",
+      "lines": [
+        146,
+        147,
+        187,
+        242,
+        243,
+        971,
+        972,
+        973,
+        997,
+        999,
+        1001,
+        1006,
+        1008,
+        1010,
+        1017,
+        1040,
+        1042,
+        1044,
+        1128,
+        1130,
+        1132,
+        1319,
+        1320,
+        1321,
+        1438,
+        1440,
+        1487,
+        1488
+      ]
+    },
+    {
+      "file": "arch/arm/common/mcpm_head.S",
+      "lines": [
+        44,
+        50,
+        51,
+        52
+      ]
+    },
+    {
+      "file": "arch/arm/crypto/aes-neonbs-core.S",
+      "lines": [
+        963
+      ]
+    },
+    {
+      "file": "arch/arm/crypto/sha1-armv4-large.S",
+      "lines": [
+        386,
+        387,
+        388
+      ]
+    },
+    {
+      "file": "arch/arm/include/asm/assembler.h",
+      "lines": [
+        91,
+        92,
+        447,
+        604,
+        621
+      ]
+    },
+    {
+      "file": "arch/arm/include/asm/uaccess.h",
+      "lines": [
+        466,
+        467,
+        468,
+        469
+      ]
+    },
+    {
+      "file": "arch/arm/include/asm/unified.h",
+      "lines": [
+        30,
+        31,
+        43,
+        44
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/debug.S",
+      "lines": [
+        130,
+        132,
+        134,
+        145,
+        147,
+        149
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/entry-armv.S",
+      "lines": [
+        105,
+        106,
+        107,
+        108,
+        164,
+        165,
+        181,
+        182,
+        220,
+        280,
+        281,
+        323,
+        324,
+        325,
+        328,
+        329,
+        330,
+        337,
+        338,
+        339,
+        342,
+        343,
+        344,
+        364,
+        365,
+        387,
+        388,
+        516,
+        517,
+        518,
+        519,
+        603,
+        604,
+        605,
+        662,
+        846,
+        894,
+        895,
+        897,
+        944,
+        945,
+        946,
+        1085,
+        1086,
+        1099,
+        1100,
+        1112,
+        1113
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/entry-common.S",
+      "lines": [
+        178,
+        179,
+        180,
+        181
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/entry-ftrace.S",
+      "lines": [
+        103,
+        104,
+        158,
+        159
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/entry-header.S",
+      "lines": [
+        439,
+        440,
+        441,
+        454,
+        455,
+        456,
+        460,
+        461
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/head-common.S",
+      "lines": [
+        87,
+        88,
+        89,
+        94,
+        95,
+        96,
+        101,
+        102,
+        103
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/head-nommu.S",
+      "lines": [
+        42,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/head.S",
+      "lines": [
+        90,
+        96,
+        97,
+        98,
+        99,
+        110,
+        117,
+        382,
+        384,
+        385,
+        386,
+        387,
+        408,
+        582,
+        583,
+        586,
+        588,
+        589,
+        590
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/hyp-stub.S",
+      "lines": [
+        124
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/iwmmxt.S",
+      "lines": [
+        47
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/relocate_kernel.S",
+      "lines": [
+        66,
+        67
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/sigreturn_codes.S",
+      "lines": [
+        16,
+        40,
+        50
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/sleep.S",
+      "lines": [
+        41,
+        42,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        142,
+        143,
+        150,
+        152,
+        153,
+        154,
+        155,
+        181,
+        182,
+        183,
+        184
+      ]
+    },
+    {
+      "file": "arch/arm/kernel/time.c",
+      "lines": [
+        6
+      ]
+    },
+    {
+      "file": "arch/arm/lib/ashldi3.S",
+      "lines": [
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "file": "arch/arm/lib/ashrdi3.S",
+      "lines": [
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "file": "arch/arm/lib/backtrace.S",
+      "lines": [
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "file": "arch/arm/lib/div64.S",
+      "lines": [
+        180,
+        181,
+        182
+      ]
+    },
+    {
+      "file": "arch/arm/lib/io-writesw-armv4.S",
+      "lines": [
+        75,
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "file": "arch/arm/lib/lshrdi3.S",
+      "lines": [
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "file": "arch/arm/lib/memcmp_rpi.S",
+      "lines": [
+        40
+      ]
+    },
+    {
+      "file": "arch/arm/lib/memcpy_rpi.S",
+      "lines": [
+        43
+      ]
+    },
+    {
+      "file": "arch/arm/lib/memmove_rpi.S",
+      "lines": [
+        43
+      ]
+    },
+    {
+      "file": "arch/arm/lib/memset_rpi.S",
+      "lines": [
+        40
+      ]
+    },
+    {
+      "file": "arch/arm/mach-at91/pm_suspend.S",
+      "lines": [
+        121
+      ]
+    },
+    {
+      "file": "arch/arm/mach-imx/suspend-imx6.S",
+      "lines": [
+        72
+      ]
+    },
+    {
+      "file": "arch/arm/mach-omap2/sleep33xx.S",
+      "lines": [
+        26
+      ]
+    },
+    {
+      "file": "arch/arm/mach-omap2/sleep34xx.S",
+      "lines": [
+        59
+      ]
+    },
+    {
+      "file": "arch/arm/mach-omap2/sleep43xx.S",
+      "lines": [
+        58
+      ]
+    },
+    {
+      "file": "arch/arm/mach-shmobile/headsmp.S",
+      "lines": [
+        26
+      ]
+    },
+    {
+      "file": "arch/arm/mach-socfpga/headsmp.S",
+      "lines": [
+        13
+      ]
+    },
+    {
+      "file": "arch/arm/mach-tegra/reset-handler.S",
+      "lines": [
+        41,
+        138,
+        202
+      ]
+    },
+    {
+      "file": "arch/arm/mach-tegra/sleep-tegra30.S",
+      "lines": [
+        224,
+        225,
+        226
+      ]
+    },
+    {
+      "file": "arch/arm/mach-versatile/Kconfig",
+      "lines": [
+        48,
+        61,
+        126,
+        176,
+        211,
+        218,
+        227
+      ]
+    },
+    {
+      "file": "arch/arm/mach-zynq/headsmp.S",
+      "lines": [
+        10
+      ]
+    },
+    {
+      "file": "arch/arm/mm/alignment.c",
+      "lines": [
+        198,
+        199,
+        200,
+        256,
+        257,
+        258,
+        288,
+        289,
+        290,
+        292,
+        293,
+        294,
+        296,
+        297,
+        298
+      ]
+    },
+    {
+      "file": "arch/arm/mm/proc-v7-2level.S",
+      "lines": [
+        102,
+        103,
+        104
+      ]
+    },
+    {
+      "file": "arch/arm/mm/proc-v7.S",
+      "lines": [
+        60,
+        559
+      ]
+    },
+    {
+      "file": "arch/arm/probes/kprobes/actions-common.c",
+      "lines": [
+        87,
+        88,
+        100,
+        101,
+        104
+      ]
+    },
+    {
+      "file": "arch/arm/probes/kprobes/test-arm.c",
+      "lines": [
+        30,
+        46,
+        1299,
+        1310
+      ]
+    },
+    {
+      "file": "arch/arm/probes/kprobes/test-core.c",
+      "lines": [
+        243,
+        970
+      ]
+    },
+    {
+      "file": "arch/arm/probes/kprobes/test-thumb.c",
+      "lines": [
+        51,
+        143,
+        798
+      ]
+    }
+  ]
+}

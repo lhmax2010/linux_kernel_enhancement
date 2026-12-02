@@ -1,0 +1,34 @@
+{
+  "exit": 0,
+  "host_compilation_disabled": true,
+  "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708",
+  "attempt1": "thumb2_olddefconfig_attempt1.log",
+  "THUMB2_KERNEL": "y",
+  "diff": [
+    {
+      "symbol": "HAVE_OPTPROBES",
+      "before": "y",
+      "after": "<absent>"
+    },
+    {
+      "symbol": "OABI_COMPAT",
+      "before": "n",
+      "after": "<absent>"
+    },
+    {
+      "symbol": "OPTPROBES",
+      "before": "y",
+      "after": "<absent>"
+    },
+    {
+      "symbol": "THUMB2_KERNEL",
+      "before": "n",
+      "after": "y"
+    },
+    {
+      "symbol": "UNWINDER_FRAME_POINTER",
+      "before": "n",
+      "after": "<absent>"
+    }
+  ]
+}

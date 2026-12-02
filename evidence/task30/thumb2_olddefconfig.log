@@ -1,0 +1,17 @@
+Using baseline.config as base
+Merging thumb.fragment
+Value of CONFIG_THUMB2_KERNEL is redefined by fragment thumb.fragment:
+Previous value: # CONFIG_THUMB2_KERNEL is not set
+New value: CONFIG_THUMB2_KERNEL=y
+
+#
+# merged configuration written to /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/thumb2_cfg/.config (needs make)
+#
+make: Entering directory '/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80'
+make[1]: Entering directory '/home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/thumb2_cfg'
+  GEN     Makefile
+#
+# configuration written to .config
+#
+make[1]: Leaving directory '/home/linhao/Toolchain/development/linux_kernel_optimization/temp/task30/thumb2_cfg'
+make: Leaving directory '/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80'

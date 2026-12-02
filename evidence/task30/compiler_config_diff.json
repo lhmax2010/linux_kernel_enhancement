@@ -1,0 +1,162 @@
+[
+  {
+    "symbol": "AS_IS_GNU",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "AS_IS_LLVM",
+    "gcc": "<absent>",
+    "llvm": "y"
+  },
+  {
+    "symbol": "AS_VERSION",
+    "gcc": "24300",
+    "llvm": "220108"
+  },
+  {
+    "symbol": "CC_CAN_LINK",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "CC_HAS_COUNTED_BY",
+    "gcc": "<absent>",
+    "llvm": "y"
+  },
+  {
+    "symbol": "CC_HAS_MIN_FUNCTION_ALIGNMENT",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "CC_HAS_RANDSTRUCT",
+    "gcc": "<absent>",
+    "llvm": "y"
+  },
+  {
+    "symbol": "CC_HAS_ZERO_CALL_USED_REGS",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "CC_HAVE_STACKPROTECTOR_TLS",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "CC_IMPLICIT_FALLTHROUGH",
+    "gcc": "\"-Wimplicit-fallthrough=5\"",
+    "llvm": "\"-Wimplicit-fallthrough\""
+  },
+  {
+    "symbol": "CC_IS_CLANG",
+    "gcc": "<absent>",
+    "llvm": "y"
+  },
+  {
+    "symbol": "CC_IS_GCC",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "CC_NO_ARRAY_BOUNDS",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "CC_NO_STRINGOP_OVERFLOW",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "CC_VERSION_TEXT",
+    "gcc": "\"gcc (Tizen GCC 14.2.0 20240801 4.7) 14.2.0\"",
+    "llvm": "\"clang version 22.1.8\""
+  },
+  {
+    "symbol": "CFI_CLANG",
+    "gcc": "<absent>",
+    "llvm": "n"
+  },
+  {
+    "symbol": "CLANG_VERSION",
+    "gcc": "0",
+    "llvm": "220108"
+  },
+  {
+    "symbol": "CPU_BIG_ENDIAN",
+    "gcc": "n",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "DEBUG_SECTION_MISMATCH",
+    "gcc": "n",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "GCC_VERSION",
+    "gcc": "140200",
+    "llvm": "0"
+  },
+  {
+    "symbol": "HAVE_CFI_ICALL_NORMALIZE_INTEGERS_CLANG",
+    "gcc": "<absent>",
+    "llvm": "y"
+  },
+  {
+    "symbol": "HAVE_KCSAN_COMPILER",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "LD_IS_BFD",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "LD_IS_LLD",
+    "gcc": "<absent>",
+    "llvm": "y"
+  },
+  {
+    "symbol": "LD_VERSION",
+    "gcc": "24300",
+    "llvm": "0"
+  },
+  {
+    "symbol": "LLD_VERSION",
+    "gcc": "0",
+    "llvm": "220108"
+  },
+  {
+    "symbol": "PAHOLE_HAS_BTF_TAG",
+    "gcc": "<absent>",
+    "llvm": "y"
+  },
+  {
+    "symbol": "RANDSTRUCT_FULL",
+    "gcc": "<absent>",
+    "llvm": "n"
+  },
+  {
+    "symbol": "READABLE_ASM",
+    "gcc": "n",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "STACKPROTECTOR_PER_TASK",
+    "gcc": "y",
+    "llvm": "<absent>"
+  },
+  {
+    "symbol": "TOOLS_SUPPORT_RELR",
+    "gcc": "<absent>",
+    "llvm": "y"
+  },
+  {
+    "symbol": "ZERO_CALL_USED_REGS",
+    "gcc": "n",
+    "llvm": "<absent>"
+  }
+]

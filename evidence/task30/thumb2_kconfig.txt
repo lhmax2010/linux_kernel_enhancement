@@ -1,0 +1,32 @@
+0fac5de6:arch/arm/Kconfig-1134-config SCHED_HRTICK
+0fac5de6:arch/arm/Kconfig-1135-	def_bool HIGH_RES_TIMERS
+0fac5de6:arch/arm/Kconfig-1136-
+0fac5de6:arch/arm/Kconfig:1137:config THUMB2_KERNEL
+0fac5de6:arch/arm/Kconfig-1138-	bool "Compile the kernel in Thumb-2 mode" if !CPU_THUMBONLY
+0fac5de6:arch/arm/Kconfig-1139-	depends on (CPU_V7 || CPU_V7M) && !CPU_V6 && !CPU_V6K
+0fac5de6:arch/arm/Kconfig-1140-	default y if CPU_THUMBONLY
+0fac5de6:arch/arm/Kconfig-1141-	select ARM_UNWIND
+0fac5de6:arch/arm/Kconfig-1142-	help
+0fac5de6:arch/arm/Kconfig-1143-	  By enabling this option, the kernel will be compiled in
+0fac5de6:arch/arm/Kconfig-1144-	  Thumb-2 mode.
+0fac5de6:arch/arm/Kconfig-1145-
+0fac5de6:arch/arm/Kconfig-1146-	  If unsure, say N.
+0fac5de6:arch/arm/Kconfig-1147-
+0fac5de6:arch/arm/Kconfig-1148-config ARM_PATCH_IDIV
+0fac5de6:arch/arm/Kconfig-1149-	bool "Runtime patch udiv/sdiv instructions into __aeabi_{u}idiv()"
+0fac5de6:arch/arm/Kconfig-1150-	depends on CPU_32v7
+0fac5de6:arch/arm/Kconfig-1151-	default y
+0fac5de6:arch/arm/Kconfig-1152-	help
+0fac5de6:arch/arm/Kconfig-1153-	  The ARM compiler inserts calls to __aeabi_idiv() and
+0fac5de6:arch/arm/Kconfig-1154-	  __aeabi_uidiv() when it needs to perform division on signed
+0fac5de6:arch/arm/Kconfig-1155-	  and unsigned integers. Some v7 CPUs have support for the sdiv
+0fac5de6:arch/arm/Kconfig-1156-	  and udiv instructions that can be used to implement those
+0fac5de6:arch/arm/Kconfig-1157-	  functions.
+0fac5de6:arch/arm/Kconfig-1158-
+0fac5de6:arch/arm/Kconfig-1159-	  Enabling this option allows the kernel to modify itself to
+0fac5de6:arch/arm/Kconfig-1160-	  replace the first two instructions of these library functions
+0fac5de6:arch/arm/Kconfig-1161-	  with the sdiv or udiv plus "bx lr" instructions when the CPU
+0fac5de6:arch/arm/Kconfig-1162-	  it is running on supports them. Typically this will be faster
+0fac5de6:arch/arm/Kconfig-1163-	  and less power intensive than running the original library
+0fac5de6:arch/arm/Kconfig-1164-	  code to do integer division.
+0fac5de6:arch/arm/Kconfig-1165-

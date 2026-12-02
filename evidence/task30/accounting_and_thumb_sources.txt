@@ -1,0 +1,150 @@
+0fac5de6 mm/mm_init.c:2580
+2580: }
+2581: 
+2582: static void __init mem_init_print_info(void)
+2583: {
+2584: 	unsigned long physpages, codesize, datasize, rosize, bss_size;
+2585: 	unsigned long init_code_size, init_data_size;
+2586: 
+2587: 	physpages = get_num_physpages();
+2588: 	codesize = _etext - _stext;
+2589: 	datasize = _edata - _sdata;
+2590: 	rosize = __end_rodata - __start_rodata;
+2591: 	bss_size = __bss_stop - __bss_start;
+2592: 	init_data_size = __init_end - __init_begin;
+2593: 	init_code_size = _einittext - _sinittext;
+2594: 
+2595: 	/*
+2596: 	 * Detect special cases and adjust section sizes accordingly:
+2597: 	 * 1) .init.* may be embedded into .data sections
+2598: 	 * 2) .init.text.* may be out of [__init_begin, __init_end],
+2599: 	 *    please refer to arch/tile/kernel/vmlinux.lds.S.
+2600: 	 * 3) .rodata.* may be embedded into .text or .data sections.
+2601: 	 */
+2602: #define adj_init_size(start, end, size, pos, adj) \
+2603: 	do { \
+2604: 		if (&start[0] <= &pos[0] && &pos[0] < &end[0] && size > adj) \
+2605: 			size -= adj; \
+2606: 	} while (0)
+2607: 
+2608: 	adj_init_size(__init_begin, __init_end, init_data_size,
+2609: 		     _sinittext, init_code_size);
+2610: 	adj_init_size(_stext, _etext, codesize, _sinittext, init_code_size);
+2611: 	adj_init_size(_sdata, _edata, datasize, __init_begin, init_data_size);
+2612: 	adj_init_size(_stext, _etext, codesize, __start_rodata, rosize);
+2613: 	adj_init_size(_sdata, _edata, datasize, __start_rodata, rosize);
+2614: 
+2615: #undef	adj_init_size
+2616: 
+2617: 	pr_info("Memory: %luK/%luK available (%luK kernel code, %luK rwdata, %luK rodata, %luK init, %luK bss, %luK reserved, %luK cma-reserved"
+2618: #ifdef	CONFIG_HIGHMEM
+2619: 		", %luK highmem"
+2620: #endif
+2621: 		")\n",
+2622: 		K(nr_free_pages()), K(physpages),
+2623: 		codesize / SZ_1K, datasize / SZ_1K, rosize / SZ_1K,
+2624: 		(init_data_size + init_code_size) / SZ_1K, bss_size / SZ_1K,
+2625: 		K(physpages - totalram_pages() - totalcma_pages),
+2626: 		K(totalcma_pages)
+2627: #ifdef	CONFIG_HIGHMEM
+2628: 		, K(totalhigh_pages())
+2629: #endif
+2630: 		);
+2631: }
+
+0fac5de6 arch/arm/Kconfig:120
+120: 	select HAVE_KPROBES if !XIP_KERNEL && !CPU_ENDIAN_BE32 && !CPU_V7M
+121: 	select HAVE_KRETPROBES if HAVE_KPROBES
+122: 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if (LD_VERSION >= 23600 || LD_IS_LLD) && LD_CAN_USE_KEEP_IN_OVERLAY
+123: 	select HAVE_MOD_ARCH_SPECIFIC
+124: 	select HAVE_NMI
+125: 	select HAVE_OPTPROBES if !THUMB2_KERNEL
+126: 	select HAVE_PAGE_SIZE_4KB
+127: 	select HAVE_PCI if MMU
+128: 	select HAVE_PERF_EVENTS
+
+0fac5de6 arch/arm/Kconfig:1137
+1137: config THUMB2_KERNEL
+1138: 	bool "Compile the kernel in Thumb-2 mode" if !CPU_THUMBONLY
+1139: 	depends on (CPU_V7 || CPU_V7M) && !CPU_V6 && !CPU_V6K
+1140: 	default y if CPU_THUMBONLY
+1141: 	select ARM_UNWIND
+1142: 	help
+1143: 	  By enabling this option, the kernel will be compiled in
+1144: 	  Thumb-2 mode.
+1145: 
+1146: 	  If unsure, say N.
+
+0fac5de6 arch/arm/Kconfig:1183
+1183: config OABI_COMPAT
+1184: 	bool "Allow old ABI binaries to run with this kernel (EXPERIMENTAL)"
+1185: 	depends on AEABI && !THUMB2_KERNEL
+1186: 	help
+1187: 	  This option preserves the old syscall interface along with the
+1188: 	  new (ARM EABI) one. It also provides a compatibility layer to
+1189: 	  intercept syscalls that have structure arguments which layout
+1190: 	  in memory differs between the legacy ABI and the new ARM EABI
+
+0fac5de6 arch/arm/Kconfig:1376
+1376: config CC_HAVE_STACKPROTECTOR_TLS
+1377: 	def_bool $(cc-option,-mtp=cp15 -mstack-protector-guard=tls -mstack-protector-guard-offset=0)
+1378: 
+1379: config STACKPROTECTOR_PER_TASK
+1380: 	bool "Use a unique stack canary value for each task"
+1381: 	depends on STACKPROTECTOR && CURRENT_POINTER_IN_TPIDRURO && !XIP_DEFLATED_DATA
+1382: 	depends on GCC_PLUGINS || CC_HAVE_STACKPROTECTOR_TLS
+1383: 	select GCC_PLUGIN_ARM_SSP_PER_TASK if !CC_HAVE_STACKPROTECTOR_TLS
+1384: 	default y
+1385: 	help
+1386: 	  Due to the fact that GCC uses an ordinary symbol reference from
+
+0fac5de6 arch/arm/Kconfig.debug:48
+48: choice
+49: 	prompt "Choose kernel unwinder"
+50: 	default UNWINDER_ARM if AEABI
+51: 	default UNWINDER_FRAME_POINTER if !AEABI
+52: 	help
+53: 	  This determines which method will be used for unwinding kernel stack
+54: 	  traces for panics, oopses, bugs, warnings, perf, /proc/<pid>/stack,
+55: 	  livepatch, lockdep, and more.
+56: 
+57: config UNWINDER_FRAME_POINTER
+58: 	bool "Frame pointer unwinder"
+59: 	depends on !THUMB2_KERNEL
+60: 	select ARCH_WANT_FRAME_POINTERS
+61: 	select FRAME_POINTER
+62: 	help
+63: 	  This option enables the frame pointer unwinder for unwinding
+64: 	  kernel stack traces.
+65: 
+66: config UNWINDER_ARM
+67: 	bool "ARM EABI stack unwinder"
+68: 	depends on AEABI
+69: 	select ARM_UNWIND
+70: 	help
+71: 	  This option enables stack unwinding support in the kernel
+72: 	  using the information automatically generated by the
+73: 	  compiler. The resulting kernel image is slightly bigger but
+74: 	  the performance is not affected. Currently, this feature
+75: 	  only works with EABI compilers.
+76: 
+
+0fac5de6 arch/arm/mm/Kconfig:747
+747: 	default CPU_LITTLE_ENDIAN
+748: 
+749: config CPU_LITTLE_ENDIAN
+750: 	bool "Built little-endian kernel"
+751: 	help
+752: 	  Say Y if you plan on running a kernel in little-endian mode.
+753: 	  This is the default and is used in practically all modern user
+754: 	  space builds.
+755: 
+756: config CPU_BIG_ENDIAN
+757: 	bool "Build big-endian kernel"
+758: 	depends on !LD_IS_LLD
+759: 	help
+760: 	  Say Y if you plan on running a kernel in big-endian mode.
+761: 	  This works on many machines using ARMv6 or newer processors
+762: 	  but requires big-endian user space.
+763: 
+764: 	  The only ARMv5 platform with big-endian support is

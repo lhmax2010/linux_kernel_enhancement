@@ -1,0 +1,13 @@
+test_duplicate_gpu_alias_is_rejected (test_kmem_ledger.LedgerTests.test_duplicate_gpu_alias_is_rejected) ... ok
+test_elf_excludes_init_debug_and_unallocated (test_kmem_ledger.LedgerTests.test_elf_excludes_init_debug_and_unallocated) ... ok
+test_empty_modules_is_known_zero_bad_row_is_not (test_kmem_ledger.LedgerTests.test_empty_modules_is_known_zero_bad_row_is_not) ... ok
+test_missing_field_not_zero (test_kmem_ledger.LedgerTests.test_missing_field_not_zero) ... ok
+test_missing_files (test_kmem_ledger.LedgerTests.test_missing_files) ... ok
+test_normal_and_overlap (test_kmem_ledger.LedgerTests.test_normal_and_overlap) ... ok
+test_repeated_snapshot_rejected (test_kmem_ledger.LedgerTests.test_repeated_snapshot_rejected) ... ok
+test_units_and_unknown_unit (test_kmem_ledger.LedgerTests.test_units_and_unknown_unit) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK

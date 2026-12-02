@@ -1,0 +1,657 @@
+## AS_IS_GNU: init/Kconfig:35
+35: config AS_IS_GNU
+36: 	def_bool $(success,test "$(as-name)" = GNU)
+37: 
+38: config AS_IS_LLVM
+39: 	def_bool $(success,test "$(as-name)" = LLVM)
+40: 
+41: config AS_VERSION
+42: 	int
+43: 	# Use clang version if this is the integrated assembler
+44: 	default CLANG_VERSION if AS_IS_LLVM
+45: 	default $(as-version)
+46: 
+
+## AS_IS_LLVM: init/Kconfig:38
+38: config AS_IS_LLVM
+39: 	def_bool $(success,test "$(as-name)" = LLVM)
+40: 
+41: config AS_VERSION
+42: 	int
+43: 	# Use clang version if this is the integrated assembler
+44: 	default CLANG_VERSION if AS_IS_LLVM
+45: 	default $(as-version)
+46: 
+47: config LD_IS_BFD
+48: 	def_bool $(success,test "$(ld-name)" = BFD)
+49: 
+
+## AS_VERSION: init/Kconfig:41
+41: config AS_VERSION
+42: 	int
+43: 	# Use clang version if this is the integrated assembler
+44: 	default CLANG_VERSION if AS_IS_LLVM
+45: 	default $(as-version)
+46: 
+47: config LD_IS_BFD
+48: 	def_bool $(success,test "$(ld-name)" = BFD)
+49: 
+50: config LD_VERSION
+51: 	int
+52: 	default $(ld-version) if LD_IS_BFD
+
+## CC_CAN_LINK: init/Kconfig:85
+85: config CC_CAN_LINK
+86: 	bool
+87: 	default $(success,$(srctree)/scripts/cc-can-link.sh $(CC) $(CLANG_FLAGS) $(USERCFLAGS) $(USERLDFLAGS) $(m64-flag)) if 64BIT
+88: 	default $(success,$(srctree)/scripts/cc-can-link.sh $(CC) $(CLANG_FLAGS) $(USERCFLAGS) $(USERLDFLAGS) $(m32-flag))
+89: 
+90: config CC_CAN_LINK_STATIC
+91: 	bool
+92: 	default $(success,$(srctree)/scripts/cc-can-link.sh $(CC) $(CLANG_FLAGS) $(USERCFLAGS) $(USERLDFLAGS) $(m64-flag) -static) if 64BIT
+93: 	default $(success,$(srctree)/scripts/cc-can-link.sh $(CC) $(CLANG_FLAGS) $(USERCFLAGS) $(USERLDFLAGS) $(m32-flag) -static)
+94: 
+95: # Fixed in GCC 14, 13.3, 12.4 and 11.5
+96: # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=113921
+
+## CC_HAS_COUNTED_BY: init/Kconfig:126
+126: config CC_HAS_COUNTED_BY
+127: 	# TODO: when gcc 15 is released remove the build test and add
+128: 	# a gcc version check
+129: 	def_bool $(success,echo 'struct flex { int count; int array[] __attribute__((__counted_by__(count))); };' | $(CC) $(CLANG_FLAGS) -x c - -c -o /dev/null -Werror)
+130: 	# clang needs to be at least 19.1.3 to avoid __bdos miscalculations
+131: 	# https://github.com/llvm/llvm-project/pull/110497
+132: 	# https://github.com/llvm/llvm-project/pull/112636
+133: 	depends on !(CC_IS_CLANG && CLANG_VERSION < 190103)
+134: 
+135: config LD_CAN_USE_KEEP_IN_OVERLAY
+136: 	# ld.lld prior to 21.0.0 did not support KEEP within an overlay description
+137: 	# https://github.com/llvm/llvm-project/pull/130661
+
+## CC_HAS_MIN_FUNCTION_ALIGNMENT: arch/Kconfig:1672
+1672: config CC_HAS_MIN_FUNCTION_ALIGNMENT
+1673: 	# Detect availability of the GCC option -fmin-function-alignment which
+1674: 	# guarantees minimal alignment for all functions, unlike
+1675: 	# -falign-functions which the compiler ignores for cold functions.
+1676: 	def_bool $(cc-option, -fmin-function-alignment=8)
+1677: 
+1678: config CC_HAS_SANE_FUNCTION_ALIGNMENT
+1679: 	# Set if the guaranteed alignment with -fmin-function-alignment is
+1680: 	# available or extra care is required in the kernel. Clang provides
+1681: 	# strict alignment always, even with -falign-functions.
+1682: 	def_bool CC_HAS_MIN_FUNCTION_ALIGNMENT || CC_IS_CLANG
+1683: 
+
+## CC_HAS_RANDSTRUCT: security/Kconfig.hardening:305
+305: config CC_HAS_RANDSTRUCT
+306: 	def_bool $(cc-option,-frandomize-layout-seed-file=/dev/null)
+307: 	# Randstruct was first added in Clang 15, but it isn't safe to use until
+308: 	# Clang 16 due to https://github.com/llvm/llvm-project/issues/60349
+309: 	depends on !CC_IS_CLANG || CLANG_VERSION >= 160000
+310: 
+311: choice
+312: 	prompt "Randomize layout of sensitive kernel structures"
+313: 	default RANDSTRUCT_FULL if COMPILE_TEST && (GCC_PLUGINS || CC_HAS_RANDSTRUCT)
+314: 	default RANDSTRUCT_NONE
+315: 	help
+316: 	  If you enable this, the layouts of structures that are entirely
+
+## CC_HAS_ZERO_CALL_USED_REGS: security/Kconfig.hardening:258
+258: config CC_HAS_ZERO_CALL_USED_REGS
+259: 	def_bool $(cc-option,-fzero-call-used-regs=used-gpr)
+260: 	# https://github.com/ClangBuiltLinux/linux/issues/1766
+261: 	# https://github.com/llvm/llvm-project/issues/59242
+262: 	depends on !CC_IS_CLANG || CLANG_VERSION > 150006
+263: 
+264: config ZERO_CALL_USED_REGS
+265: 	bool "Enable register zeroing on function exit"
+266: 	depends on CC_HAS_ZERO_CALL_USED_REGS
+267: 	help
+268: 	  At the end of functions, always zero any caller-used register
+269: 	  contents. This helps ensure that temporary values are not
+
+## CC_HAVE_STACKPROTECTOR_TLS: arch/arm/Kconfig:1376
+1376: config CC_HAVE_STACKPROTECTOR_TLS
+1377: 	def_bool $(cc-option,-mtp=cp15 -mstack-protector-guard=tls -mstack-protector-guard-offset=0)
+1378: 
+1379: config STACKPROTECTOR_PER_TASK
+1380: 	bool "Use a unique stack canary value for each task"
+1381: 	depends on STACKPROTECTOR && CURRENT_POINTER_IN_TPIDRURO && !XIP_DEFLATED_DATA
+1382: 	depends on GCC_PLUGINS || CC_HAVE_STACKPROTECTOR_TLS
+1383: 	select GCC_PLUGIN_ARM_SSP_PER_TASK if !CC_HAVE_STACKPROTECTOR_TLS
+1384: 	default y
+1385: 	help
+1386: 	  Due to the fact that GCC uses an ordinary symbol reference from
+1387: 	  which to load the value of the stack canary, this value can only
+
+## CC_HAVE_STACKPROTECTOR_TLS: arch/riscv/Kconfig:1053
+1053: config CC_HAVE_STACKPROTECTOR_TLS
+1054: 	def_bool $(cc-option,-mstack-protector-guard=tls -mstack-protector-guard-reg=tp -mstack-protector-guard-offset=0)
+1055: 
+1056: config STACKPROTECTOR_PER_TASK
+1057: 	def_bool y
+1058: 	depends on !RANDSTRUCT
+1059: 	depends on STACKPROTECTOR && CC_HAVE_STACKPROTECTOR_TLS
+1060: 
+1061: config PHYS_RAM_BASE_FIXED
+1062: 	bool "Explicitly specified physical RAM address"
+1063: 	depends on NONPORTABLE
+1064: 	default n
+
+## CC_IMPLICIT_FALLTHROUGH: init/Kconfig:908
+908: config CC_IMPLICIT_FALLTHROUGH
+909: 	string
+910: 	default "-Wimplicit-fallthrough=5" if CC_IS_GCC && $(cc-option,-Wimplicit-fallthrough=5)
+911: 	default "-Wimplicit-fallthrough" if CC_IS_CLANG && $(cc-option,-Wunreachable-code-fallthrough)
+912: 
+913: # Currently, disable gcc-10+ array-bounds globally.
+914: # It's still broken in gcc-13, so no upper bound yet.
+915: config GCC10_NO_ARRAY_BOUNDS
+916: 	def_bool y
+917: 
+918: config CC_NO_ARRAY_BOUNDS
+919: 	bool
+
+## CC_IS_CLANG: init/Kconfig:27
+27: config CC_IS_CLANG
+28: 	def_bool $(success,test "$(cc-name)" = Clang)
+29: 
+30: config CLANG_VERSION
+31: 	int
+32: 	default $(cc-version) if CC_IS_CLANG
+33: 	default 0
+34: 
+35: config AS_IS_GNU
+36: 	def_bool $(success,test "$(as-name)" = GNU)
+37: 
+38: config AS_IS_LLVM
+
+## CC_IS_GCC: init/Kconfig:19
+19: config CC_IS_GCC
+20: 	def_bool $(success,test "$(cc-name)" = GCC)
+21: 
+22: config GCC_VERSION
+23: 	int
+24: 	default $(cc-version) if CC_IS_GCC
+25: 	default 0
+26: 
+27: config CC_IS_CLANG
+28: 	def_bool $(success,test "$(cc-name)" = Clang)
+29: 
+30: config CLANG_VERSION
+
+## CC_NO_ARRAY_BOUNDS: init/Kconfig:918
+918: config CC_NO_ARRAY_BOUNDS
+919: 	bool
+920: 	default y if CC_IS_GCC && GCC_VERSION >= 90000 && GCC10_NO_ARRAY_BOUNDS
+921: 
+922: # Currently, disable -Wstringop-overflow for GCC globally.
+923: config GCC_NO_STRINGOP_OVERFLOW
+924: 	def_bool y
+925: 
+926: config CC_NO_STRINGOP_OVERFLOW
+927: 	bool
+928: 	default y if CC_IS_GCC && GCC_NO_STRINGOP_OVERFLOW
+929: 
+
+## CC_NO_STRINGOP_OVERFLOW: init/Kconfig:926
+926: config CC_NO_STRINGOP_OVERFLOW
+927: 	bool
+928: 	default y if CC_IS_GCC && GCC_NO_STRINGOP_OVERFLOW
+929: 
+930: config CC_STRINGOP_OVERFLOW
+931: 	bool
+932: 	default y if CC_IS_GCC && !CC_NO_STRINGOP_OVERFLOW
+933: 
+934: #
+935: # For architectures that know their GCC __int128 support is sound
+936: #
+937: config ARCH_SUPPORTS_INT128
+
+## CC_VERSION_TEXT: init/Kconfig:2
+2: config CC_VERSION_TEXT
+3: 	string
+4: 	default "$(CC_VERSION_TEXT)"
+5: 	help
+6: 	  This is used in unclear ways:
+7: 
+8: 	  - Re-run Kconfig when the compiler is updated
+9: 	    The 'default' property references the environment variable,
+10: 	    CC_VERSION_TEXT so it is recorded in include/config/auto.conf.cmd.
+11: 	    When the compiler is updated, Kconfig will be invoked.
+12: 
+13: 	  - Ensure full rebuild when the compiler is updated
+
+## CFI_CLANG: arch/Kconfig:824
+824: config CFI_CLANG
+825: 	bool "Use Clang's Control Flow Integrity (CFI)"
+826: 	depends on ARCH_SUPPORTS_CFI_CLANG
+827: 	depends on $(cc-option,-fsanitize=kcfi)
+828: 	help
+829: 	  This option enables Clang's forward-edge Control Flow Integrity
+830: 	  (CFI) checking, where the compiler injects a runtime check to each
+831: 	  indirect function call to ensure the target is a valid function with
+832: 	  the correct static type. This restricts possible call targets and
+833: 	  makes it more difficult for an attacker to exploit bugs that allow
+834: 	  the modification of stored function pointers. More information can be
+835: 	  found from Clang's documentation:
+
+## CLANG_VERSION: init/Kconfig:30
+30: config CLANG_VERSION
+31: 	int
+32: 	default $(cc-version) if CC_IS_CLANG
+33: 	default 0
+34: 
+35: config AS_IS_GNU
+36: 	def_bool $(success,test "$(as-name)" = GNU)
+37: 
+38: config AS_IS_LLVM
+39: 	def_bool $(success,test "$(as-name)" = LLVM)
+40: 
+41: config AS_VERSION
+
+## CPU_BIG_ENDIAN: arch/arc/Kconfig:162
+162: config CPU_BIG_ENDIAN
+163: 	bool "Enable Big Endian Mode"
+164: 	help
+165: 	  Build kernel for Big Endian Mode of ARC CPU
+166: 
+167: config SMP
+168: 	bool "Symmetric Multi-Processing"
+169: 	select ARC_MCIP if ISA_ARCV2
+170: 	help
+171: 	  This enables support for systems with more than one CPU.
+172: 
+173: if SMP
+
+## CPU_BIG_ENDIAN: arch/arm/mm/Kconfig:756
+756: config CPU_BIG_ENDIAN
+757: 	bool "Build big-endian kernel"
+758: 	depends on !LD_IS_LLD
+759: 	help
+760: 	  Say Y if you plan on running a kernel in big-endian mode.
+761: 	  This works on many machines using ARMv6 or newer processors
+762: 	  but requires big-endian user space.
+763: 
+764: 	  The only ARMv5 platform with big-endian support is
+765: 	  Intel IXP4xx.
+766: 
+767: endchoice
+
+## CPU_BIG_ENDIAN: arch/arm64/Kconfig:1463
+1463: config CPU_BIG_ENDIAN
+1464: 	bool "Build big-endian kernel"
+1465: 	# https://github.com/llvm/llvm-project/commit/1379b150991f70a5782e9a143c2ba5308da1161c
+1466: 	depends on AS_IS_GNU || AS_VERSION >= 150000
+1467: 	help
+1468: 	  Say Y if you plan on running a kernel with a big-endian userspace.
+1469: 
+1470: config CPU_LITTLE_ENDIAN
+1471: 	bool "Build little-endian kernel"
+1472: 	help
+1473: 	  Say Y if you plan on running a kernel with a little-endian userspace.
+1474: 	  This is usually the case for distributions targeting arm64.
+
+## CPU_BIG_ENDIAN: arch/m68k/Kconfig:43
+43: config CPU_BIG_ENDIAN
+44: 	def_bool y
+45: 
+46: config ARCH_HAS_ILOG2_U32
+47: 	bool
+48: 
+49: config ARCH_HAS_ILOG2_U64
+50: 	bool
+51: 
+52: config GENERIC_HWEIGHT
+53: 	bool
+54: 	default y
+
+## CPU_BIG_ENDIAN: arch/microblaze/Kconfig:58
+58: config CPU_BIG_ENDIAN
+59: 	bool "Big endian"
+60: 
+61: config CPU_LITTLE_ENDIAN
+62: 	bool "Little endian"
+63: 
+64: endchoice
+65: 
+66: config ARCH_HAS_ILOG2_U32
+67: 	def_bool n
+68: 
+69: config ARCH_HAS_ILOG2_U64
+
+## CPU_BIG_ENDIAN: arch/mips/Kconfig:1186
+1186: config CPU_BIG_ENDIAN
+1187: 	bool "Big endian"
+1188: 	depends on SYS_SUPPORTS_BIG_ENDIAN
+1189: 
+1190: config CPU_LITTLE_ENDIAN
+1191: 	bool "Little endian"
+1192: 	depends on SYS_SUPPORTS_LITTLE_ENDIAN
+1193: 
+1194: endchoice
+1195: 
+1196: config EXPORT_UASM
+1197: 	bool
+
+## CPU_BIG_ENDIAN: arch/openrisc/Kconfig:45
+45: config CPU_BIG_ENDIAN
+46: 	def_bool y
+47: 
+48: config MMU
+49: 	def_bool y
+50: 
+51: config GENERIC_HWEIGHT
+52: 	def_bool y
+53: 
+54: config NO_IOPORT_MAP
+55: 	def_bool y
+56: 
+
+## CPU_BIG_ENDIAN: arch/parisc/Kconfig:99
+99: config CPU_BIG_ENDIAN
+100: 	def_bool y
+101: 
+102: config MMU
+103: 	def_bool y
+104: 
+105: config STACK_GROWSUP
+106: 	def_bool y
+107: 
+108: config GENERIC_LOCKBREAK
+109: 	bool
+110: 	default y
+
+## CPU_BIG_ENDIAN: arch/powerpc/platforms/Kconfig.cputype:603
+603: config CPU_BIG_ENDIAN
+604: 	bool "Build big endian kernel"
+605: 	help
+606: 	  Build a big endian kernel.
+607: 
+608: 	  If unsure, select this option.
+609: 
+610: config CPU_LITTLE_ENDIAN
+611: 	bool "Build little endian kernel"
+612: 	depends on PPC_BOOK3S_64
+613: 	select PPC64_BOOT_WRAPPER
+614: 	help
+
+## CPU_BIG_ENDIAN: arch/s390/Kconfig:5
+5: config CPU_BIG_ENDIAN
+6: 	def_bool y
+7: 
+8: config LOCKDEP_SUPPORT
+9: 	def_bool y
+10: 
+11: config STACKTRACE_SUPPORT
+12: 	def_bool y
+13: 
+14: config ARCH_HAS_ILOG2_U32
+15: 	def_bool n
+16: 
+
+## CPU_BIG_ENDIAN: arch/sh/Kconfig.cpu:14
+14: config CPU_BIG_ENDIAN
+15: 	bool "Big Endian"
+16: 
+17: endchoice
+18: 
+19: config SH_FPU
+20: 	def_bool y
+21: 	prompt "FPU support"
+22: 	depends on CPU_HAS_FPU
+23: 	help
+24: 	  Selecting this option will enable support for SH processors that
+25: 	  have FPU units (ie, SH77xx).
+
+## CPU_BIG_ENDIAN: arch/sparc/Kconfig:117
+117: config CPU_BIG_ENDIAN
+118: 	def_bool y
+119: 
+120: config STACKTRACE_SUPPORT
+121: 	bool
+122: 	default y if SPARC64
+123: 
+124: config LOCKDEP_SUPPORT
+125: 	bool
+126: 	default y if SPARC64
+127: 
+128: config ARCH_HIBERNATION_POSSIBLE
+
+## CPU_BIG_ENDIAN: arch/xtensa/Kconfig:104
+104: config CPU_BIG_ENDIAN
+105: 	def_bool $(success,test "$(shell,echo __XTENSA_EB__ | $(CC) -E -P -)" = 1)
+106: 
+107: config CPU_LITTLE_ENDIAN
+108: 	def_bool !CPU_BIG_ENDIAN
+109: 
+110: config CC_HAVE_CALL0_ABI
+111: 	def_bool $(success,test "$(shell,echo __XTENSA_CALL0_ABI__ | $(CC) -mabi=call0 -E -P - 2>/dev/null)" = 1)
+112: 
+113: menu "Processor type and features"
+114: 
+115: choice
+
+## DEBUG_SECTION_MISMATCH: lib/Kconfig.debug:484
+484: config DEBUG_SECTION_MISMATCH
+485: 	bool "Enable full Section mismatch analysis"
+486: 	depends on CC_IS_GCC
+487: 	help
+488: 	  The section mismatch analysis checks if there are illegal
+489: 	  references from one section to another section.
+490: 	  During linktime or runtime, some sections are dropped;
+491: 	  any use of code/data previously in these sections would
+492: 	  most likely result in an oops.
+493: 	  In the code, functions and variables are annotated with
+494: 	  __init,, etc. (see the full list in include/linux/init.h),
+495: 	  which results in the code/data being placed in specific sections.
+
+## GCC_VERSION: init/Kconfig:22
+22: config GCC_VERSION
+23: 	int
+24: 	default $(cc-version) if CC_IS_GCC
+25: 	default 0
+26: 
+27: config CC_IS_CLANG
+28: 	def_bool $(success,test "$(cc-name)" = Clang)
+29: 
+30: config CLANG_VERSION
+31: 	int
+32: 	default $(cc-version) if CC_IS_CLANG
+33: 	default 0
+
+## HAVE_CFI_ICALL_NORMALIZE_INTEGERS_CLANG: arch/Kconfig:855
+855: config HAVE_CFI_ICALL_NORMALIZE_INTEGERS_CLANG
+856: 	def_bool y
+857: 	depends on $(cc-option,-fsanitize=kcfi -fsanitize-cfi-icall-experimental-normalize-integers)
+858: 	# With GCOV/KASAN we need this fix: https://github.com/llvm/llvm-project/pull/104826
+859: 	depends on CLANG_VERSION >= 190103 || (!GCOV_KERNEL && !KASAN_GENERIC && !KASAN_SW_TAGS)
+860: 
+861: config HAVE_CFI_ICALL_NORMALIZE_INTEGERS_RUSTC
+862: 	def_bool y
+863: 	depends on HAVE_CFI_ICALL_NORMALIZE_INTEGERS_CLANG
+864: 	depends on RUSTC_VERSION >= 107900
+865: 	depends on ARM64 || X86_64
+866: 	# With GCOV/KASAN we need this fix: https://github.com/rust-lang/rust/pull/129373
+
+## HAVE_KCSAN_COMPILER: lib/Kconfig.kcsan:6
+6: config HAVE_KCSAN_COMPILER
+7: 	def_bool (CC_IS_CLANG && $(cc-option,-fsanitize=thread -mllvm -tsan-distinguish-volatile=1)) || \
+8: 		 (CC_IS_GCC && $(cc-option,-fsanitize=thread --param tsan-distinguish-volatile=1))
+9: 	help
+10: 	  For the list of compilers that support KCSAN, please see
+11: 	  <file:Documentation/dev-tools/kcsan.rst>.
+12: 
+13: menuconfig KCSAN
+14: 	bool "KCSAN: dynamic data race detector"
+15: 	depends on HAVE_ARCH_KCSAN && HAVE_KCSAN_COMPILER
+16: 	depends on DEBUG_KERNEL && !KASAN
+17: 	select CONSTRUCTORS
+
+## LD_IS_BFD: init/Kconfig:47
+47: config LD_IS_BFD
+48: 	def_bool $(success,test "$(ld-name)" = BFD)
+49: 
+50: config LD_VERSION
+51: 	int
+52: 	default $(ld-version) if LD_IS_BFD
+53: 	default 0
+54: 
+55: config LD_IS_LLD
+56: 	def_bool $(success,test "$(ld-name)" = LLD)
+57: 
+58: config LLD_VERSION
+
+## LD_IS_LLD: init/Kconfig:55
+55: config LD_IS_LLD
+56: 	def_bool $(success,test "$(ld-name)" = LLD)
+57: 
+58: config LLD_VERSION
+59: 	int
+60: 	default $(ld-version) if LD_IS_LLD
+61: 	default 0
+62: 
+63: config RUSTC_VERSION
+64: 	int
+65: 	default $(rustc-version)
+66: 	help
+
+## LD_VERSION: init/Kconfig:50
+50: config LD_VERSION
+51: 	int
+52: 	default $(ld-version) if LD_IS_BFD
+53: 	default 0
+54: 
+55: config LD_IS_LLD
+56: 	def_bool $(success,test "$(ld-name)" = LLD)
+57: 
+58: config LLD_VERSION
+59: 	int
+60: 	default $(ld-version) if LD_IS_LLD
+61: 	default 0
+
+## LLD_VERSION: init/Kconfig:58
+58: config LLD_VERSION
+59: 	int
+60: 	default $(ld-version) if LD_IS_LLD
+61: 	default 0
+62: 
+63: config RUSTC_VERSION
+64: 	int
+65: 	default $(rustc-version)
+66: 	help
+67: 	  It does not depend on `RUST` since that one may need to use the version
+68: 	  in a `depends on`.
+69: 
+
+## PAHOLE_HAS_BTF_TAG: lib/Kconfig.debug:395
+395: config PAHOLE_HAS_BTF_TAG
+396: 	def_bool PAHOLE_VERSION >= 123
+397: 	depends on CC_IS_CLANG
+398: 	help
+399: 	  Decide whether pahole emits btf_tag attributes (btf_type_tag and
+400: 	  btf_decl_tag) or not. Currently only clang compiler implements
+401: 	  these attributes, so make the config depend on CC_IS_CLANG.
+402: 
+403: config PAHOLE_HAS_LANG_EXCLUDE
+404: 	def_bool PAHOLE_VERSION >= 124
+405: 	help
+406: 	  Support for the --lang_exclude flag which makes pahole exclude
+
+## RANDSTRUCT_FULL: security/Kconfig.hardening:340
+340: 	config RANDSTRUCT_FULL
+341: 		bool "Fully randomize structure layout"
+342: 		depends on CC_HAS_RANDSTRUCT || GCC_PLUGINS
+343: 		select MODVERSIONS if MODULES && !COMPILE_TEST
+344: 		help
+345: 		  Fully randomize the member layout of sensitive
+346: 		  structures as much as possible, which may have both a
+347: 		  memory size and performance impact.
+348: 
+349: 		  One difference between the Clang and GCC plugin
+350: 		  implementations is the handling of bitfields. The GCC
+351: 		  plugin treats them as fully separate variables,
+
+## READABLE_ASM: lib/Kconfig.debug:464
+464: config READABLE_ASM
+465: 	bool "Generate readable assembler code"
+466: 	depends on DEBUG_KERNEL
+467: 	depends on CC_IS_GCC
+468: 	help
+469: 	  Disable some compiler optimizations that tend to generate human unreadable
+470: 	  assembler output. This may make the kernel slightly slower, but it helps
+471: 	  to keep kernel developers who have to stare a lot at assembler listings
+472: 	  sane.
+473: 
+474: config HEADERS_INSTALL
+475: 	bool "Install uapi headers to usr/include"
+
+## STACKPROTECTOR_PER_TASK: arch/arm/Kconfig:1379
+1379: config STACKPROTECTOR_PER_TASK
+1380: 	bool "Use a unique stack canary value for each task"
+1381: 	depends on STACKPROTECTOR && CURRENT_POINTER_IN_TPIDRURO && !XIP_DEFLATED_DATA
+1382: 	depends on GCC_PLUGINS || CC_HAVE_STACKPROTECTOR_TLS
+1383: 	select GCC_PLUGIN_ARM_SSP_PER_TASK if !CC_HAVE_STACKPROTECTOR_TLS
+1384: 	default y
+1385: 	help
+1386: 	  Due to the fact that GCC uses an ordinary symbol reference from
+1387: 	  which to load the value of the stack canary, this value can only
+1388: 	  change at reboot time on SMP systems, and all tasks running in the
+1389: 	  kernel's address space are forced to use the same canary value for
+1390: 	  the entire duration that the system is up.
+
+## STACKPROTECTOR_PER_TASK: arch/arm64/Kconfig:2319
+2319: config STACKPROTECTOR_PER_TASK
+2320: 	def_bool y
+2321: 	depends on STACKPROTECTOR && CC_HAVE_STACKPROTECTOR_SYSREG
+2322: 
+2323: config UNWIND_PATCH_PAC_INTO_SCS
+2324: 	bool "Enable shadow call stack dynamically using code patching"
+2325: 	# needs Clang with https://github.com/llvm/llvm-project/commit/de07cde67b5d205d58690be012106022aea6d2b3 incorporated
+2326: 	depends on CC_IS_CLANG && CLANG_VERSION >= 150000
+2327: 	depends on ARM64_PTR_AUTH_KERNEL && CC_HAS_BRANCH_PROT_PAC_RET
+2328: 	depends on SHADOW_CALL_STACK
+2329: 	select UNWIND_TABLES
+2330: 	select DYNAMIC_SCS
+
+## STACKPROTECTOR_PER_TASK: arch/riscv/Kconfig:1056
+1056: config STACKPROTECTOR_PER_TASK
+1057: 	def_bool y
+1058: 	depends on !RANDSTRUCT
+1059: 	depends on STACKPROTECTOR && CC_HAVE_STACKPROTECTOR_TLS
+1060: 
+1061: config PHYS_RAM_BASE_FIXED
+1062: 	bool "Explicitly specified physical RAM address"
+1063: 	depends on NONPORTABLE
+1064: 	default n
+1065: 
+1066: config PHYS_RAM_BASE
+1067: 	hex "Platform Physical RAM address"
+
+## TOOLS_SUPPORT_RELR: init/Kconfig:117
+117: config TOOLS_SUPPORT_RELR
+118: 	def_bool $(success,env "CC=$(CC)" "LD=$(LD)" "NM=$(NM)" "OBJCOPY=$(OBJCOPY)" $(srctree)/scripts/tools-support-relr.sh)
+119: 
+120: config CC_HAS_ASM_INLINE
+121: 	def_bool $(success,echo 'void foo(void) { asm inline (""); }' | $(CC) -x c - -c -o /dev/null)
+122: 
+123: config CC_HAS_NO_PROFILE_FN_ATTR
+124: 	def_bool $(success,echo '__attribute__((no_profile_instrument_function)) int x();' | $(CC) -x c - -c -o /dev/null -Werror)
+125: 
+126: config CC_HAS_COUNTED_BY
+127: 	# TODO: when gcc 15 is released remove the build test and add
+128: 	# a gcc version check
+
+## ZERO_CALL_USED_REGS: security/Kconfig.hardening:264
+264: config ZERO_CALL_USED_REGS
+265: 	bool "Enable register zeroing on function exit"
+266: 	depends on CC_HAS_ZERO_CALL_USED_REGS
+267: 	help
+268: 	  At the end of functions, always zero any caller-used register
+269: 	  contents. This helps ensure that temporary values are not
+270: 	  leaked beyond the function boundary. This means that register
+271: 	  contents are less likely to be available for side channels
+272: 	  and information exposures. Additionally, this helps reduce the
+273: 	  number of useful ROP gadgets by about 20% (and removes compiler
+274: 	  generated "write-what-where" gadgets) in the resulting kernel
+275: 	  image. This has a less than 1% performance impact on most

@@ -1,0 +1,402 @@
+{
+  "sr": {
+    "K-A": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "K-B": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "K-C": {
+      "bytes": [
+        166592512,
+        166162432,
+        159604736
+      ],
+      "mean": 164119893.33333334,
+      "range": 6987776
+    },
+    "Slab": {
+      "bytes": [
+        51744768,
+        51118080,
+        50991104
+      ],
+      "mean": 51284650.666666664,
+      "range": 753664
+    },
+    "SReclaimable": {
+      "bytes": [
+        12349440,
+        12132352,
+        11714560
+      ],
+      "mean": 12065450.666666666,
+      "range": 634880
+    },
+    "SUnreclaim": {
+      "bytes": [
+        39395328,
+        38985728,
+        39276544
+      ],
+      "mean": 39219200,
+      "range": 409600
+    },
+    "KernelStack": {
+      "bytes": [
+        3334144,
+        3301376,
+        3309568
+      ],
+      "mean": 3315029.3333333335,
+      "range": 32768
+    },
+    "PageTables": {
+      "bytes": [
+        5193728,
+        5029888,
+        5156864
+      ],
+      "mean": 5126826.666666667,
+      "range": 163840
+    },
+    "SecPageTables": {
+      "bytes": [
+        0,
+        0,
+        0
+      ],
+      "mean": 0,
+      "range": 0
+    },
+    "Percpu": {
+      "bytes": [
+        1097728,
+        1097728,
+        1097728
+      ],
+      "mean": 1097728,
+      "range": 0
+    },
+    "VmallocUsed": {
+      "bytes": [
+        21508096,
+        21499904,
+        21516288
+      ],
+      "mean": 21508096,
+      "range": 16384
+    },
+    "Shmem": {
+      "bytes": [
+        212934656,
+        195465216,
+        206036992
+      ],
+      "mean": 204812288,
+      "range": 17469440
+    },
+    "Unevictable": {
+      "bytes": [
+        211746816,
+        194301952,
+        205160448
+      ],
+      "mean": 203736405.33333334,
+      "range": 17444864
+    },
+    "Mlocked": {
+      "bytes": [
+        147456,
+        147456,
+        147456
+      ],
+      "mean": 147456,
+      "range": 0
+    },
+    "module_core": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "zram_pool": {
+      "bytes": [
+        1417216,
+        1523712,
+        1642496
+      ],
+      "mean": 1527808,
+      "range": 225280
+    },
+    "gpu_bo": {
+      "bytes": [
+        258224128,
+        239005696,
+        251645952
+      ],
+      "mean": 249625258.66666666,
+      "range": 19218432
+    },
+    "cma_used": {
+      "bytes": [
+        65634304,
+        65724416,
+        65699840
+      ],
+      "mean": 65686186.666666664,
+      "range": 90112
+    },
+    "driver_cma_gpu_union": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "static_image": {
+      "bytes": [
+        35629293,
+        35629293,
+        35629293
+      ],
+      "mean": 35629293,
+      "range": 0
+    },
+    "memblock_reserved": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "Used": {
+      "bytes": [
+        531722240,
+        513888256,
+        518770688
+      ],
+      "mean": 521460394.6666667,
+      "range": 17833984
+    }
+  },
+  "b": {
+    "K-A": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "K-B": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "K-C": {
+      "bytes": [
+        168640512,
+        172412928,
+        166735872
+      ],
+      "mean": 169263104,
+      "range": 5677056
+    },
+    "Slab": {
+      "bytes": [
+        52940800,
+        53071872,
+        52760576
+      ],
+      "mean": 52924416,
+      "range": 311296
+    },
+    "SReclaimable": {
+      "bytes": [
+        13840384,
+        13844480,
+        13840384
+      ],
+      "mean": 13841749.333333334,
+      "range": 4096
+    },
+    "SUnreclaim": {
+      "bytes": [
+        39100416,
+        39227392,
+        38920192
+      ],
+      "mean": 39082666.666666664,
+      "range": 307200
+    },
+    "KernelStack": {
+      "bytes": [
+        3342336,
+        3342336,
+        3334144
+      ],
+      "mean": 3339605.3333333335,
+      "range": 8192
+    },
+    "PageTables": {
+      "bytes": [
+        5185536,
+        5316608,
+        5251072
+      ],
+      "mean": 5251072,
+      "range": 131072
+    },
+    "SecPageTables": {
+      "bytes": [
+        0,
+        0,
+        0
+      ],
+      "mean": 0,
+      "range": 0
+    },
+    "Percpu": {
+      "bytes": [
+        1097728,
+        1114112,
+        1081344
+      ],
+      "mean": 1097728,
+      "range": 32768
+    },
+    "VmallocUsed": {
+      "bytes": [
+        27131904,
+        27131904,
+        27123712
+      ],
+      "mean": 27129173.333333332,
+      "range": 8192
+    },
+    "Shmem": {
+      "bytes": [
+        192036864,
+        191561728,
+        210956288
+      ],
+      "mean": 198184960,
+      "range": 19394560
+    },
+    "Unevictable": {
+      "bytes": [
+        188133376,
+        184172544,
+        207052800
+      ],
+      "mean": 193119573.33333334,
+      "range": 22880256
+    },
+    "Mlocked": {
+      "bytes": [
+        147456,
+        147456,
+        147456
+      ],
+      "mean": 147456,
+      "range": 0
+    },
+    "module_core": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "zram_pool": {
+      "bytes": [
+        700416,
+        700416,
+        700416
+      ],
+      "mean": 700416,
+      "range": 0
+    },
+    "gpu_bo": {
+      "bytes": [
+        254267392,
+        253222912,
+        251195392
+      ],
+      "mean": 252895232,
+      "range": 3072000
+    },
+    "cma_used": {
+      "bytes": [
+        66150400,
+        66170880,
+        65384448
+      ],
+      "mean": 65901909.333333336,
+      "range": 786432
+    },
+    "driver_cma_gpu_union": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "static_image": {
+      "bytes": [
+        35689902,
+        35689902,
+        35689902
+      ],
+      "mean": 35689902,
+      "range": 0
+    },
+    "memblock_reserved": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "Used": {
+      "bytes": [
+        513732608,
+        516546560,
+        529977344
+      ],
+      "mean": 520085504,
+      "range": 16244736
+    }
+  }
+}

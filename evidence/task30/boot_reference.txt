@@ -1,0 +1,3 @@
+sr [    0.004546] Memory: 3628820K/4050944K available (20480K kernel code, 1867K rwdata, 11884K rodata, 2048K init, 575K bss, 90852K reserved, 327680K cma-reserved, 3264512K highmem)
+b [    0.004523] Memory: 3629208K/4050944K available (20480K kernel code, 1871K rwdata, 11904K rodata, 2048K init, 580K bss, 90860K reserved, 327680K cma-reserved, 3264512K highmem)
+Cross-boot reference only; not imputed into per-round ledger. Private provenance: boot_references.json

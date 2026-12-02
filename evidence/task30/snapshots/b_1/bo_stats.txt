@@ -1,0 +1,2 @@
+allocated bos:          163
+allocated bo size (kb): 248308

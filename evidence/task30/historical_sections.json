@@ -1,0 +1,608 @@
+{
+  "identity": {
+    "gcc": {
+      "path": "temp/GBS-ROOT-TOOLCHAIN-GCC-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/build/arm-rpi4/vmlinux",
+      "bytes": 412486440,
+      "sha256": "a244ba88bef49a7d8db6519f174285831c7b1b51e4ed76dd84bc8b514f293c69"
+    },
+    "llvm": {
+      "path": "temp/GBS-ROOT-TIZEN-LLVM-CODES/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/build/arm-rpi4/vmlinux",
+      "bytes": 338481420,
+      "sha256": "75195a1dd58ae77ab1bedfb9ab77c54a312af41d1d07b298a541a1d6f91c3df7"
+    }
+  },
+  "sections": {
+    "gcc": [
+      {
+        "name": "NULL",
+        "size": 0,
+        "flags": "0",
+        "category": "other"
+      },
+      {
+        "name": ".head.text",
+        "size": 708,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".text",
+        "size": 17808156,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".rodata",
+        "size": 5217374,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".pci_fixup",
+        "size": 11024,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__ksymtab",
+        "size": 78552,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__ksymtab_gpl",
+        "size": 85992,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__kcrctab",
+        "size": 26184,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__kcrctab_gpl",
+        "size": 28664,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__ksymtab_strings",
+        "size": 277542,
+        "flags": "AMS",
+        "category": "resident"
+      },
+      {
+        "name": "__param",
+        "size": 7860,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__modver",
+        "size": 792,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".notes",
+        "size": 84,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": ".BTF",
+        "size": 6440894,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": ".BTF_ids",
+        "size": 1876,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__ex_table",
+        "size": 1680,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": ".ARM.unwind_idx",
+        "size": 391416,
+        "flags": "AL",
+        "category": "resident"
+      },
+      {
+        "name": ".ARM.unwind_tab",
+        "size": 13152,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": ".vectors",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".vectors.bhb.loop8",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".vectors.bhb.bpiall",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".stubs",
+        "size": 848,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".init.text",
+        "size": 293200,
+        "flags": "AX",
+        "category": "released"
+      },
+      {
+        "name": ".exit.text",
+        "size": 14184,
+        "flags": "AX",
+        "category": "released"
+      },
+      {
+        "name": ".init.proc.info",
+        "size": 572,
+        "flags": "A",
+        "category": "released"
+      },
+      {
+        "name": ".init.arch.info",
+        "size": 448,
+        "flags": "A",
+        "category": "released"
+      },
+      {
+        "name": ".init.tagtable",
+        "size": 16,
+        "flags": "A",
+        "category": "released"
+      },
+      {
+        "name": ".init.smpalt",
+        "size": 120336,
+        "flags": "A",
+        "category": "released"
+      },
+      {
+        "name": ".init.pv_table",
+        "size": 1176,
+        "flags": "A",
+        "category": "released"
+      },
+      {
+        "name": ".init.data",
+        "size": 351964,
+        "flags": "WA",
+        "category": "released"
+      },
+      {
+        "name": ".data..percpu",
+        "size": 46092,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".data",
+        "size": 1874192,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": "__bug_table",
+        "size": 28620,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".bss",
+        "size": 589008,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".debug_aranges",
+        "size": 117960,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_info",
+        "size": 259202894,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_abbrev",
+        "size": 7136071,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_line",
+        "size": 38179863,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_frame",
+        "size": 2848340,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_str",
+        "size": 5585169,
+        "flags": "MS",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_loc",
+        "size": 49894188,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_ranges",
+        "size": 8120184,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".comment",
+        "size": 44,
+        "flags": "MS",
+        "category": "other"
+      },
+      {
+        "name": ".ARM.attributes",
+        "size": 51,
+        "flags": "0",
+        "category": "other"
+      },
+      {
+        "name": ".symtab",
+        "size": 4401120,
+        "flags": "45",
+        "category": "other"
+      },
+      {
+        "name": ".strtab",
+        "size": 3842848,
+        "flags": "0",
+        "category": "other"
+      },
+      {
+        "name": ".shstrtab",
+        "size": 525,
+        "flags": "0",
+        "category": "other"
+      }
+    ],
+    "llvm": [
+      {
+        "name": "NULL",
+        "size": 0,
+        "flags": "0",
+        "category": "other"
+      },
+      {
+        "name": ".head.text",
+        "size": 704,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".text",
+        "size": 19862536,
+        "flags": "WAX",
+        "category": "resident"
+      },
+      {
+        "name": ".rodata",
+        "size": 5144813,
+        "flags": "WAMS",
+        "category": "resident"
+      },
+      {
+        "name": ".rodata1",
+        "size": 0,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".pci_fixup",
+        "size": 11024,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": ".builtin_fw",
+        "size": 0,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__ksymtab",
+        "size": 78564,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__ksymtab_gpl",
+        "size": 85992,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__kcrctab",
+        "size": 26188,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__kcrctab_gpl",
+        "size": 28664,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__ksymtab_strings",
+        "size": 287458,
+        "flags": "AMS",
+        "category": "resident"
+      },
+      {
+        "name": "__init_rodata",
+        "size": 0,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__param",
+        "size": 7860,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__modver",
+        "size": 792,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".notes",
+        "size": 84,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": ".BTF",
+        "size": 6475431,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": ".BTF_ids",
+        "size": 1876,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": "__ex_table",
+        "size": 1736,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": ".ARM.unwind_idx",
+        "size": 515568,
+        "flags": "AL",
+        "category": "resident"
+      },
+      {
+        "name": ".ARM.unwind_tab",
+        "size": 522312,
+        "flags": "A",
+        "category": "resident"
+      },
+      {
+        "name": ".vectors",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".vectors.bhb.loop8",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".vectors.bhb.bpiall",
+        "size": 32,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".stubs",
+        "size": 848,
+        "flags": "AX",
+        "category": "resident"
+      },
+      {
+        "name": ".init.text",
+        "size": 345192,
+        "flags": "AX",
+        "category": "released"
+      },
+      {
+        "name": ".exit.text",
+        "size": 20368,
+        "flags": "AX",
+        "category": "released"
+      },
+      {
+        "name": ".init.proc.info",
+        "size": 572,
+        "flags": "A",
+        "category": "released"
+      },
+      {
+        "name": ".init.arch.info",
+        "size": 448,
+        "flags": "A",
+        "category": "released"
+      },
+      {
+        "name": ".init.tagtable",
+        "size": 16,
+        "flags": "A",
+        "category": "released"
+      },
+      {
+        "name": ".init.smpalt",
+        "size": 138936,
+        "flags": "A",
+        "category": "released"
+      },
+      {
+        "name": ".init.pv_table",
+        "size": 1376,
+        "flags": "A",
+        "category": "released"
+      },
+      {
+        "name": ".init.data",
+        "size": 347100,
+        "flags": "WA",
+        "category": "released"
+      },
+      {
+        "name": ".data..percpu",
+        "size": 46092,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".data",
+        "size": 1870640,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": "__bug_table",
+        "size": 38220,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".sbss",
+        "size": 0,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".bss",
+        "size": 592912,
+        "flags": "WA",
+        "category": "resident"
+      },
+      {
+        "name": ".debug_aranges",
+        "size": 2240,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_info",
+        "size": 214990211,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_abbrev",
+        "size": 4001818,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_line",
+        "size": 28674838,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_frame",
+        "size": 2397276,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_str",
+        "size": 5942700,
+        "flags": "MS",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_loc",
+        "size": 33616145,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".debug_ranges",
+        "size": 4434496,
+        "flags": "0",
+        "category": "debug"
+      },
+      {
+        "name": ".comment",
+        "size": 41,
+        "flags": "MS",
+        "category": "other"
+      },
+      {
+        "name": ".symtab",
+        "size": 3501632,
+        "flags": "48",
+        "category": "other"
+      },
+      {
+        "name": ".strtab",
+        "size": 4667646,
+        "flags": "0",
+        "category": "other"
+      },
+      {
+        "name": ".shstrtab",
+        "size": 578,
+        "flags": "0",
+        "category": "other"
+      },
+      {
+        "name": ".ARM.attributes",
+        "size": 26,
+        "flags": "0",
+        "category": "other"
+      }
+    ]
+  }
+}

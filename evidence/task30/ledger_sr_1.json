@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "unit": "bytes",
+  "categories": {
+    "Slab": {
+      "bytes": 51744768,
+      "sources": [
+        "meminfo.txt:27"
+      ],
+      "reason": null
+    },
+    "SReclaimable": {
+      "bytes": 12349440,
+      "sources": [
+        "meminfo.txt:28"
+      ],
+      "reason": null
+    },
+    "SUnreclaim": {
+      "bytes": 39395328,
+      "sources": [
+        "meminfo.txt:29"
+      ],
+      "reason": null
+    },
+    "KernelStack": {
+      "bytes": 3334144,
+      "sources": [
+        "meminfo.txt:30"
+      ],
+      "reason": null
+    },
+    "PageTables": {
+      "bytes": 5193728,
+      "sources": [
+        "meminfo.txt:31"
+      ],
+      "reason": null
+    },
+    "SecPageTables": {
+      "bytes": 0,
+      "sources": [
+        "meminfo.txt:32"
+      ],
+      "reason": null
+    },
+    "Percpu": {
+      "bytes": 1097728,
+      "sources": [
+        "meminfo.txt:41"
+      ],
+      "reason": null
+    },
+    "VmallocUsed": {
+      "bytes": 21508096,
+      "sources": [
+        "meminfo.txt:39"
+      ],
+      "reason": null,
+      "note": "Includes module mappings; may overlap dynamic percpu allocations; not a caller breakdown"
+    },
+    "Shmem": {
+      "bytes": 212934656,
+      "sources": [
+        "meminfo.txt:25"
+      ],
+      "reason": null,
+      "note": "Overlaps GPU/GEM, PSS and Unevictable; do not add those views"
+    },
+    "Unevictable": {
+      "bytes": 211746816,
+      "sources": [
+        "meminfo.txt:13"
+      ],
+      "reason": null
+    },
+    "Mlocked": {
+      "bytes": 147456,
+      "sources": [
+        "meminfo.txt:14"
+      ],
+      "reason": null,
+      "note": "Subset/overlap of Unevictable, not additive"
+    },
+    "module_core": {
+      "bytes": null,
+      "sources": [],
+      "reason": "modules.txt missing; cannot infer module memory from RPM sizes"
+    },
+    "zram_pool": {
+      "bytes": 1417216,
+      "sources": [
+        "zram_mm_stat.txt:1"
+      ],
+      "reason": null,
+      "note": "mem_used_total only; excludes slot metadata and other driver allocations"
+    },
+    "gpu_bo": {
+      "bytes": 258224128,
+      "sources": [
+        "bo_stats.txt:2"
+      ],
+      "reason": null,
+      "note": "V3D allocated BO view; overlaps Shmem/GEM/PSS and possibly CMA; sampled later than meminfo"
+    },
+    "cma_used": {
+      "bytes": 65634304,
+      "sources": [
+        "meminfo.txt:42",
+        "meminfo.txt:43"
+      ],
+      "reason": null,
+      "formula": "CmaTotal - CmaFree",
+      "note": "Allocated CMA pages may be borrowed by ordinary allocations; not all driver-owned; overlaps GPU"
+    },
+    "driver_cma_gpu_union": {
+      "bytes": null,
+      "sources": [],
+      "reason": "No deduplicated driver-owned CMA/GPU page union; cannot add CmaUsed to BO bytes"
+    },
+    "static_image": {
+      "bytes": 35629293,
+      "sources": [
+        "elf_sections.txt:6",
+        "elf_sections.txt:7",
+        "elf_sections.txt:8",
+        "elf_sections.txt:9",
+        "elf_sections.txt:10",
+        "elf_sections.txt:11",
+        "elf_sections.txt:12",
+        "elf_sections.txt:13",
+        "elf_sections.txt:14",
+        "elf_sections.txt:15",
+        "elf_sections.txt:16",
+        "elf_sections.txt:17",
+        "elf_sections.txt:18",
+        "elf_sections.txt:19",
+        "elf_sections.txt:20",
+        "elf_sections.txt:21",
+        "elf_sections.txt:22",
+        "elf_sections.txt:23",
+        "elf_sections.txt:24",
+        "elf_sections.txt:25",
+        "elf_sections.txt:26",
+        "elf_sections.txt:27",
+        "elf_sections.txt:28",
+        "elf_sections.txt:29",
+        "elf_sections.txt:38",
+        "elf_sections.txt:39",
+        "elf_sections.txt:40",
+        "elf_sections.txt:41",
+        "elf_sections.txt:42"
+      ],
+      "reason": null,
+      "note": "SHF_ALLOC excluding debug/init/exit.text; ELF sum excludes padding and runtime allocations; percpu template included"
+    },
+    "memblock_reserved": {
+      "bytes": null,
+      "sources": [],
+      "reason": "No same-boot Memory reserved observation; no cross-boot imputation",
+      "note": "Memory: reserved is an aggregate, not disjoint memblock ownership; includes kernel image/reservations"
+    }
+  },
+  "definitions": {
+    "K-A": {
+      "bytes": null,
+      "sources": [
+        "elf_sections.txt:6",
+        "elf_sections.txt:7",
+        "elf_sections.txt:8",
+        "elf_sections.txt:9",
+        "elf_sections.txt:10",
+        "elf_sections.txt:11",
+        "elf_sections.txt:12",
+        "elf_sections.txt:13",
+        "elf_sections.txt:14",
+        "elf_sections.txt:15",
+        "elf_sections.txt:16",
+        "elf_sections.txt:17",
+        "elf_sections.txt:18",
+        "elf_sections.txt:19",
+        "elf_sections.txt:20",
+        "elf_sections.txt:21",
+        "elf_sections.txt:22",
+        "elf_sections.txt:23",
+        "elf_sections.txt:24",
+        "elf_sections.txt:25",
+        "elf_sections.txt:26",
+        "elf_sections.txt:27",
+        "elf_sections.txt:28",
+        "elf_sections.txt:29",
+        "elf_sections.txt:38",
+        "elf_sections.txt:39",
+        "elf_sections.txt:40",
+        "elf_sections.txt:41",
+        "elf_sections.txt:42",
+        "meminfo.txt:27",
+        "meminfo.txt:30",
+        "meminfo.txt:31",
+        "meminfo.txt:41",
+        "meminfo.txt:39"
+      ],
+      "reason": "No same-boot Memory reserved observation; no cross-boot imputation",
+      "formula": "static_image + memblock_reserved + Slab + KernelStack + PageTables + Percpu + VmallocUsed",
+      "warning": "Requested nominal formula, NOT a disjoint physical total: reserved includes image; percpu/template and vmalloc overlap. SecPageTables reported separately."
+    },
+    "K-B": {
+      "bytes": null,
+      "sources": [
+        "elf_sections.txt:6",
+        "elf_sections.txt:7",
+        "elf_sections.txt:8",
+        "elf_sections.txt:9",
+        "elf_sections.txt:10",
+        "elf_sections.txt:11",
+        "elf_sections.txt:12",
+        "elf_sections.txt:13",
+        "elf_sections.txt:14",
+        "elf_sections.txt:15",
+        "elf_sections.txt:16",
+        "elf_sections.txt:17",
+        "elf_sections.txt:18",
+        "elf_sections.txt:19",
+        "elf_sections.txt:20",
+        "elf_sections.txt:21",
+        "elf_sections.txt:22",
+        "elf_sections.txt:23",
+        "elf_sections.txt:24",
+        "elf_sections.txt:25",
+        "elf_sections.txt:26",
+        "elf_sections.txt:27",
+        "elf_sections.txt:28",
+        "elf_sections.txt:29",
+        "elf_sections.txt:38",
+        "elf_sections.txt:39",
+        "elf_sections.txt:40",
+        "elf_sections.txt:41",
+        "elf_sections.txt:42",
+        "meminfo.txt:27",
+        "meminfo.txt:30",
+        "meminfo.txt:31",
+        "meminfo.txt:41",
+        "meminfo.txt:39",
+        "zram_mm_stat.txt:1"
+      ],
+      "reason": "No same-boot Memory reserved observation; no cross-boot imputation; No deduplicated driver-owned CMA/GPU page union; cannot add CmaUsed to BO bytes",
+      "formula": "K-A + zram_pool + driver_cma_gpu_union",
+      "warning": "Retains K-A overlap; union unavailable unless ownership and overlap are measured"
+    },
+    "K-C": {
+      "bytes": 166592512,
+      "sources": [
+        "meminfo.txt:1",
+        "meminfo.txt:2",
+        "meminfo.txt:11",
+        "meminfo.txt:12",
+        "meminfo.txt:23",
+        "meminfo.txt:25"
+      ],
+      "reason": null,
+      "formula": "MemTotal - MemFree - Active(file) - Inactive(file) - AnonPages - Shmem",
+      "warning": "Residual inside managed RAM, not kernel attribution; excludes reservations outside MemTotal; negative values are preserved"
+    }
+  },
+  "context": {
+    "Used": {
+      "bytes": 531722240,
+      "sources": [
+        "meminfo.txt:1",
+        "meminfo.txt:3"
+      ],
+      "reason": null,
+      "formula": "MemTotal - MemAvailable (capacity estimate)"
+    }
+  },
+  "warnings": [
+    "Sequential reads are not atomic.",
+    "Do not sum categories to close Used.",
+    "Missing, unreadable and unmeasured are null, not zero.",
+    "K-A/K-B nominal formulas need overlap reconciliation before use as physical memory totals."
+  ],
+  "snapshot": "sr_1"
+}
