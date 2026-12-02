@@ -1,6 +1,6 @@
 # TASK_LEDGER（公开版）
 
-- 版本：L-2026-12-02b（取代 a），Claude PM。历史任务 1–29 的详细结论以 `docs/STATUS.md` 和各报告为准，本表只做索引。
+- 版本：L-2026-12-02c（取代 b），Claude PM。历史任务 1–29 的详细结论以 `docs/STATUS.md` 和各报告为准，本表只做索引。
 - 内部采集任务（产品内核相关）只在 `vendor_local/pm/TASK_LEDGER.md` 登记。
 
 | 任务 | 目的 | 状态 | 报告/证据 | 身份 | 未闭合 |
@@ -17,7 +17,8 @@
 | 24–27 | 新镜像隔离→规则→准入→离线核验与上板 | 完成 | docs/24–27b | QB1220056→QB1220670 | 运行时标签挂账 |
 | 28 r3 | SR 4GB Idle 三轮 | 完成（预备数据） | docs/28 | QB1218764 | 采集开销未闭合部分 |
 | 29 | v5 阶段 0a 只读盘点（15 项） | 完成 | docs/29 | 0fac5de6/94d346c3 | 运行时 Home 元数据等 |
-| **30** | PM 备份落地；内核内存账本 v0；配置审计（GCC/LLVM）与 THUMB2 可选性；产品模拟覆盖度盘点 | **待执行（v2）** | `docs/pm/tasks/T30_codex.md` v2 | 76214f3f（仓库），0fac5de6，b11f669e | — |
-| 31（候选） | SR 体积矩阵构建（GCC×LLVM；THUMB2/Os/裁剪/栈保护；K2.0 方向差异） | 未下发 | — | 0fac5de6 | 依赖 30 |
+| 30 | PM 备份落地；内核内存账本 v0；配置审计（GCC/LLVM）与 THUMB2 可选性；产品模拟覆盖度盘点 | **完成，PM 验收通过** | docs/30；commits 5141e0bf、deb49f76；内部 vendor_local/task30/ | 76214f3f（仓库），0fac5de6，b11f669e | — |
+| **31** | r3 落地；GCC×LLVM 体积矩阵方案与脚本（不构建）；账本 K-A 修正；板上账本采集脚本 | **待执行** | `docs/pm/tasks/T31_codex.md` | 0fac5de6；main deb49f76 | — |
+| 31b（候选） | 体积矩阵构建（用户 tmux 认证） | 待 31 审核 | — | 0fac5de6 | — |
 | 32（候选） | 产品模拟第二批移植与产品配置对齐（内存/体积相关优先） | 未下发 | — | b11f669e | 依赖 30-D 与产品侧盘点、Q6 |
 | v5 外评 | 独立 AI 评审 v5 与 v6 方向 | Prompt 已交用户 | `docs/pm/prompts/design_v5_review_prompt.md` | 76214f3f | — |

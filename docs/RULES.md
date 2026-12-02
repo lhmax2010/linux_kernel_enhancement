@@ -203,3 +203,7 @@ HOME=$WS/temp/gbs-home、GIT_CONFIG_NOSYSTEM=1 和 GBP_CONF_FILES=$WS/temp/gbs-h
 ## 任务30：一次性 Downloads 例外（2026-12-02，PM授权）
 
 仅本任务允许读取用户指定的 `~/Downloads/lko_pm_20261202_r2.zip`，移动至 `$WS/temp/task30/incoming/`，Downloads 不留副本；不使用旧版输入包。其余工作区文件、保密和凭据规则不变。本轮只做文档备份、离线账本和配置/覆盖度盘点，不连板、不构建、不推Gerrit。评审方写入 `docs/reviews/` 与 `vendor_local/reviews/` 的文件不修改、不提交，后续由PM另行安排审查。
+
+## 任务31：r3输入与离线准备（2026-12-02，PM授权）
+
+仅本任务允许把指定的`~/Downloads/lko_pm_20261202_r3.zip`移动到`$WS/temp/task31/incoming/`。按清单校验旧SHA并归档后替换PM自有记录；评审方目录和文件不修改、不提交。允许基于SR提交建立本地任务分支、在独立临时副本做平台olddefconfig解析；本轮不构建、不连板、不sudo、不推Gerrit。构建与采集脚本仅准备，执行待后续任务。
