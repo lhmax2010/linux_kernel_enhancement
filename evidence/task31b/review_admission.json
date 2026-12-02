@@ -1,0 +1,35 @@
+[
+  {
+    "path": "docs/reviews/design_v5_review_kimi_20261202.md",
+    "bytes": 26639,
+    "sha256": "c1a9c71877d4653be5f2f940484e1861484251ee3177c7eb4f720701ed2df90a",
+    "passed": false,
+    "hit_lines": [
+      11,
+      127
+    ]
+  },
+  {
+    "path": "docs/reviews/design_v5_review_claude_20261202.md",
+    "bytes": 34888,
+    "sha256": "0131eecbda2a4d85f553fd95e842cacdb1b88cf2308d59b903cfb40b0af3cfd5",
+    "passed": true,
+    "hit_lines": []
+  },
+  {
+    "path": "docs/reviews/design_v5_review_codex_20261202.md",
+    "bytes": 62185,
+    "sha256": "d6c095a9e29e90f6da57854a3e75d11fcf69a31ba2694807f14a6b317678b31c",
+    "passed": true,
+    "hit_lines": []
+  },
+  {
+    "path": "docs/reviews/design_v5_review_kimi.md",
+    "bytes": 37401,
+    "sha256": "aa1cb992596e698989a1aa2588c28b3d023484f459e66fc7715cfabd7df17f1c",
+    "passed": false,
+    "hit_lines": [
+      11
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "time_utc": "2026-12-02T11:37:52.204781+00:00",
+  "available_bytes": 123180019712,
+  "required_bytes": 322122547200,
+  "available_GiB": 114.72033309936523,
+  "result": "FAIL",
+  "following_steps": "B0 snapshot pinning and B1-B4 NOT RUN"
+}

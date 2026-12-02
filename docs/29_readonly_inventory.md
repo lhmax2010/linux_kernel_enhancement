@@ -270,3 +270,20 @@ Barry的相关路径要分开记录：[`6cbdd9726fb5`](https://github.com/torval
 6. **3.13及4.8不能当成已具备**：freezer插件未安装；播放器场景、通用输入注入和Home首帧标记仍待验证。
 
 所有结果为盘点与评审依据，没有实现上述方案。完整私有版本对照、带行号源码摘录、两镜像清单、命令/退出码、上游查询与清理记录只放本地纯文本审读目录，不打包。
+
+
+## 勘误（2026-12-02）
+
+**本节更正第6节及第4节末尾、第15项之后总结中由它推导的“保持MGLRU不能改变软限制回收偏向”判断；以上原文保留作历史。源码确认：旧的软限制定向回收入口退出，但软限制仍通过调整全局回收中的memcg顺序生效。**
+
+按固定SR提交`0fac5de6a63091d141ad1cd3ed9d9e92b8dde708`逐行重新核对：
+
+- `mm/memcontrol-v1.c:204–213`，`memcg1_update_tree()`在`lru_gen_enabled()`时检查`soft_limit_excess(memcg)`，超出软限制就调用`lru_gen_soft_reclaim(memcg, nid)`，然后返回。旧报告只记录了返回/不更新旧树，漏掉返回前的新路径。
+- `mm/vmscan.c:4297–4303`，`lru_gen_soft_reclaim()`取对应node的lruvec；其memcg尚不处于`MEMCG_LRU_HEAD`时，调用`lru_gen_rotate_memcg(lruvec, MEMCG_LRU_HEAD)`。
+- `mm/vmscan.c:4187–4225`，轮转函数在该memcg当前代选取随机bin，并把它放到链表头部。这里是**memcg LRU的代和bin**，不是该memcg内部文件页/匿名页的MGLRU代。
+- `include/linux/mmzone.h:500–535`的MEMCG_NR_GENS说明明确把“Exceeding the soft limit, which triggers MEMCG_LRU_HEAD”列为事件1，并限定该机制作用于全局回收。
+- `mm/memcontrol-v1.c:347–359`旧入口`memcg1_soft_limit_reclaim()`的return 0事实仍成立，但不能据此推导所有软限制作用消失。`memcg1_check_events()`至update_tree的事件路径见同文件`:1489–1535`，并非写一次软限制就同步触发定向回收。
+
+**修正结论：软限制只提供全局回收遍历顺序的偏置，不按超额量定向回收，也不保证立即回收、固定回收量、固定的后台优先顺序或前台/Home免受回收。** 不应因原第6节删除MGLRU开启时的memcg v1软限制实验；后续需先验证分组与charge归属、事件路径触发，再测扫描/回收量及前台refault。关闭MGLRU可以作为机制对照，不是软限制有作用的必要条件。
+
+依据：Codex公开评审[条目D01及建议改写](reviews/design_v5_review_codex_20261202.md)（第47、79–80行），以及PM转交的上游v6.12.60核对。此次执行者实际核对的是上述本地0fac5de6代码，不把PM的上游核对冒充本机另做的上游验证。命令、固定提交和实际行号见[源码证据](../evidence/task31b/soft_limit_source_excerpt.txt)。

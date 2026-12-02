@@ -1,0 +1,12 @@
+UTC 2026-12-02T11:37:52.204781+00:00
+$ df -h /home/linhao/Toolchain/development/linux_kernel_optimization
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       1.8T  1.6T  115G  94% /home
+exit=0
+$ df -B1 /home/linhao/Toolchain/development/linux_kernel_optimization
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+/dev/sda1      1967844950016 1744628318208 123180019712  94% /home
+exit=0
+available_bytes=123180019712
+required_bytes=322122547200
+result=FAIL; B0 stop; no builds started

@@ -1,0 +1,190 @@
+$ git -C /home/linhao/Toolchain/development/linux_kernel_optimization/linux-rpi show 0fac5de6a63091d141ad1cd3ed9d9e92b8dde708:mm/memcontrol-v1.c
+exit=0
+
+
+## mm/memcontrol-v1.c:204-222
+204: static void memcg1_update_tree(struct mem_cgroup *memcg, int nid)
+205: {
+206: 	unsigned long excess;
+207: 	struct mem_cgroup_per_node *mz;
+208: 	struct mem_cgroup_tree_per_node *mctz;
+209:
+210: 	if (lru_gen_enabled()) {
+211: 		if (soft_limit_excess(memcg))
+212: 			lru_gen_soft_reclaim(memcg, nid);
+213: 		return;
+214: 	}
+215:
+216: 	mctz = soft_limit_tree.rb_tree_per_node[nid];
+217: 	if (!mctz)
+218: 		return;
+219: 	/*
+220: 	 * Necessary to update all ancestors when hierarchy is used.
+221: 	 * because their event counter is not touched.
+222: 	 */
+
+## mm/memcontrol-v1.c:347-360
+347: unsigned long memcg1_soft_limit_reclaim(pg_data_t *pgdat, int order,
+348: 					    gfp_t gfp_mask,
+349: 					    unsigned long *total_scanned)
+350: {
+351: 	unsigned long nr_reclaimed = 0;
+352: 	struct mem_cgroup_per_node *mz, *next_mz = NULL;
+353: 	unsigned long reclaimed;
+354: 	int loop = 0;
+355: 	struct mem_cgroup_tree_per_node *mctz;
+356: 	unsigned long excess;
+357:
+358: 	if (lru_gen_enabled())
+359: 		return 0;
+360:
+
+## mm/memcontrol-v1.c:1489-1536
+1489: #define THRESHOLDS_EVENTS_TARGET 128
+1490: #define SOFTLIMIT_EVENTS_TARGET 1024
+1491:
+1492: static bool memcg1_event_ratelimit(struct mem_cgroup *memcg,
+1493: 				enum mem_cgroup_events_target target)
+1494: {
+1495: 	unsigned long val, next;
+1496:
+1497: 	val = __this_cpu_read(memcg->events_percpu->nr_page_events);
+1498: 	next = __this_cpu_read(memcg->events_percpu->targets[target]);
+1499: 	/* from time_after() in jiffies.h */
+1500: 	if ((long)(next - val) < 0) {
+1501: 		switch (target) {
+1502: 		case MEM_CGROUP_TARGET_THRESH:
+1503: 			next = val + THRESHOLDS_EVENTS_TARGET;
+1504: 			break;
+1505: 		case MEM_CGROUP_TARGET_SOFTLIMIT:
+1506: 			next = val + SOFTLIMIT_EVENTS_TARGET;
+1507: 			break;
+1508: 		default:
+1509: 			break;
+1510: 		}
+1511: 		__this_cpu_write(memcg->events_percpu->targets[target], next);
+1512: 		return true;
+1513: 	}
+1514: 	return false;
+1515: }
+1516:
+1517: /*
+1518:  * Check events in order.
+1519:  *
+1520:  */
+1521: static void memcg1_check_events(struct mem_cgroup *memcg, int nid)
+1522: {
+1523: 	if (IS_ENABLED(CONFIG_PREEMPT_RT))
+1524: 		return;
+1525:
+1526: 	/* threshold event is triggered in finer grain than soft limit */
+1527: 	if (unlikely(memcg1_event_ratelimit(memcg,
+1528: 						MEM_CGROUP_TARGET_THRESH))) {
+1529: 		bool do_softlimit;
+1530:
+1531: 		do_softlimit = memcg1_event_ratelimit(memcg,
+1532: 						MEM_CGROUP_TARGET_SOFTLIMIT);
+1533: 		mem_cgroup_threshold(memcg);
+1534: 		if (unlikely(do_softlimit))
+1535: 			memcg1_update_tree(memcg, nid);
+1536: 	}
+
+$ git -C /home/linhao/Toolchain/development/linux_kernel_optimization/linux-rpi show 0fac5de6a63091d141ad1cd3ed9d9e92b8dde708:mm/vmscan.c
+exit=0
+
+
+## mm/vmscan.c:4187-4227
+4187: static void lru_gen_rotate_memcg(struct lruvec *lruvec, int op)
+4188: {
+4189: 	int seg;
+4190: 	int old, new;
+4191: 	unsigned long flags;
+4192: 	int bin = get_random_u32_below(MEMCG_NR_BINS);
+4193: 	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
+4194:
+4195: 	spin_lock_irqsave(&pgdat->memcg_lru.lock, flags);
+4196:
+4197: 	VM_WARN_ON_ONCE(hlist_nulls_unhashed(&lruvec->lrugen.list));
+4198:
+4199: 	seg = 0;
+4200: 	new = old = lruvec->lrugen.gen;
+4201:
+4202: 	/* see the comment on MEMCG_NR_GENS */
+4203: 	if (op == MEMCG_LRU_HEAD)
+4204: 		seg = MEMCG_LRU_HEAD;
+4205: 	else if (op == MEMCG_LRU_TAIL)
+4206: 		seg = MEMCG_LRU_TAIL;
+4207: 	else if (op == MEMCG_LRU_OLD)
+4208: 		new = get_memcg_gen(pgdat->memcg_lru.seq);
+4209: 	else if (op == MEMCG_LRU_YOUNG)
+4210: 		new = get_memcg_gen(pgdat->memcg_lru.seq + 1);
+4211: 	else
+4212: 		VM_WARN_ON_ONCE(true);
+4213:
+4214: 	WRITE_ONCE(lruvec->lrugen.seg, seg);
+4215: 	WRITE_ONCE(lruvec->lrugen.gen, new);
+4216:
+4217: 	hlist_nulls_del_rcu(&lruvec->lrugen.list);
+4218:
+4219: 	if (op == MEMCG_LRU_HEAD || op == MEMCG_LRU_OLD)
+4220: 		hlist_nulls_add_head_rcu(&lruvec->lrugen.list, &pgdat->memcg_lru.fifo[new][bin]);
+4221: 	else
+4222: 		hlist_nulls_add_tail_rcu(&lruvec->lrugen.list, &pgdat->memcg_lru.fifo[new][bin]);
+4223:
+4224: 	pgdat->memcg_lru.nr_memcgs[old]--;
+4225: 	pgdat->memcg_lru.nr_memcgs[new]++;
+4226:
+4227: 	if (!pgdat->memcg_lru.nr_memcgs[old] && old == get_memcg_gen(pgdat->memcg_lru.seq))
+
+## mm/vmscan.c:4297-4305
+4297: void lru_gen_soft_reclaim(struct mem_cgroup *memcg, int nid)
+4298: {
+4299: 	struct lruvec *lruvec = get_lruvec(memcg, nid);
+4300:
+4301: 	/* see the comment on MEMCG_NR_GENS */
+4302: 	if (READ_ONCE(lruvec->lrugen.seg) != MEMCG_LRU_HEAD)
+4303: 		lru_gen_rotate_memcg(lruvec, MEMCG_LRU_HEAD);
+4304: }
+4305:
+
+$ git -C /home/linhao/Toolchain/development/linux_kernel_optimization/linux-rpi show 0fac5de6a63091d141ad1cd3ed9d9e92b8dde708:include/linux/mmzone.h
+exit=0
+
+
+## include/linux/mmzone.h:500-535
+500: /*
+501:  * For each node, memcgs are divided into two generations: the old and the
+502:  * young. For each generation, memcgs are randomly sharded into multiple bins
+503:  * to improve scalability. For each bin, the hlist_nulls is virtually divided
+504:  * into three segments: the head, the tail and the default.
+505:  *
+506:  * An onlining memcg is added to the tail of a random bin in the old generation.
+507:  * The eviction starts at the head of a random bin in the old generation. The
+508:  * per-node memcg generation counter, whose reminder (mod MEMCG_NR_GENS) indexes
+509:  * the old generation, is incremented when all its bins become empty.
+510:  *
+511:  * There are four operations:
+512:  * 1. MEMCG_LRU_HEAD, which moves a memcg to the head of a random bin in its
+513:  *    current generation (old or young) and updates its "seg" to "head";
+514:  * 2. MEMCG_LRU_TAIL, which moves a memcg to the tail of a random bin in its
+515:  *    current generation (old or young) and updates its "seg" to "tail";
+516:  * 3. MEMCG_LRU_OLD, which moves a memcg to the head of a random bin in the old
+517:  *    generation, updates its "gen" to "old" and resets its "seg" to "default";
+518:  * 4. MEMCG_LRU_YOUNG, which moves a memcg to the tail of a random bin in the
+519:  *    young generation, updates its "gen" to "young" and resets its "seg" to
+520:  *    "default".
+521:  *
+522:  * The events that trigger the above operations are:
+523:  * 1. Exceeding the soft limit, which triggers MEMCG_LRU_HEAD;
+524:  * 2. The first attempt to reclaim a memcg below low, which triggers
+525:  *    MEMCG_LRU_TAIL;
+526:  * 3. The first attempt to reclaim a memcg offlined or below reclaimable size
+527:  *    threshold, which triggers MEMCG_LRU_TAIL;
+528:  * 4. The second attempt to reclaim a memcg offlined or below reclaimable size
+529:  *    threshold, which triggers MEMCG_LRU_YOUNG;
+530:  * 5. Attempting to reclaim a memcg below min, which triggers MEMCG_LRU_YOUNG;
+531:  * 6. Finishing the aging on the eviction path, which triggers MEMCG_LRU_YOUNG;
+532:  * 7. Offlining a memcg, which triggers MEMCG_LRU_OLD.
+533:  *
+534:  * Notes:
+535:  * 1. Memcg LRU only applies to global reclaim, and the round-robin incrementing
