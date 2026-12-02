@@ -1,0 +1,4 @@
+COVERAGE mode=export opens=108058 configs=4 created_dirs=5798
+Issues:
+AUDIT-EXIT 0
+No Issues entries; full trace and directory listings retained under temp only.

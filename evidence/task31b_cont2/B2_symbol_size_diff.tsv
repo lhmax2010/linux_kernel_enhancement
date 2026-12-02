@@ -1,0 +1,5 @@
+side	name	size	count
+left-only	linux_banner	140	1
+left-only	vermagic	71	1
+right-only	linux_banner	129	1
+right-only	vermagic	60	1

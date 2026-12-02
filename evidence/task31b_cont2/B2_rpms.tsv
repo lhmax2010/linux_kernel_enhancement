@@ -1,0 +1,8 @@
+file	bytes	SHA256	header(NAME/EPOCH/VR/ARCH/BUILDTIME/VCS)
+arm-rpi4-linux-kernel-6.12.80-0.armv7l.rpm	17605980	5fcc46de953d9572a96bacd8b27e6b1bac90186284b95bec44b2abbcd587da77	arm-rpi4-linux-kernel	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#975b84700c51912a568fdbc2aa07f8149e706c8f
+arm-rpi4-linux-kernel-devel-6.12.80-0.armv7l.rpm	112366936	629dadc6e7c9fc7d8dfcc7dc67a83fd9f9bba10044084aeb9ee79f36635cdd85	arm-rpi4-linux-kernel-devel	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#975b84700c51912a568fdbc2aa07f8149e706c8f
+arm-rpi4-linux-kernel-devel-debuginfo-6.12.80-0.armv7l.rpm	75563428	9ed1f97db022ae4d892995cca39dc687a4cc5a0760aaf2c0f788fba32e8cbdd3	arm-rpi4-linux-kernel-devel-debuginfo	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#975b84700c51912a568fdbc2aa07f8149e706c8f
+arm-rpi4-linux-kernel-headers-6.12.80-0.armv7l.rpm	1475024	f9cd30c4d838993971406cd2324e4543eb5e88cb73d4ccad98afd44ae1baedd8	arm-rpi4-linux-kernel-headers	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#975b84700c51912a568fdbc2aa07f8149e706c8f
+arm-rpi4-linux-kernel-modules-6.12.80-0.armv7l.rpm	728036	0c944d8cdb9899d66fa4b082ef94a14e248fd72b4f843e012e3e4479b9022655	arm-rpi4-linux-kernel-modules	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#975b84700c51912a568fdbc2aa07f8149e706c8f
+rpi4-linux-kernel-debugsource-6.12.80-0.armv7l.rpm	18385388	657cac2e6d344da6775ef0acf822599997526d900474ac302f56dc7fd024bde0	rpi4-linux-kernel-debugsource	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#975b84700c51912a568fdbc2aa07f8149e706c8f
+rpi4-linux-kernel-6.12.80-0.src.rpm	156386006	0e334abc9ecb71477d2ae516e6eb16ffe6c966150d8c0f8387cd7aed6d97bec3	rpi4-linux-kernel	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#975b84700c51912a568fdbc2aa07f8149e706c8f

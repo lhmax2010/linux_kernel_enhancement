@@ -84,3 +84,44 @@ B0′成立。随后在固定tmux同一窗格、先C-u再检查SUDO_OK，认证�
 |B4 GCC最小|N/A，未到达|未运行|
 
 等价性和各格测量值仍为N/A，不能标为通过。固定源、配置解析与执行明细仅见本地记录；本轮没有板上操作或源码推送。
+
+## 2026-12-02 续2：认证恢复后的B2启动
+
+用户重新认证并自行临时延长时效5小时。固定窗格先C-u、再检查SUDO_OK，通过后立即启动B2；窗格文本未保存。最小spec本地提交`975b84700c51912a568fdbc2aa07f8149e706c8f`，以`0fac5de6`为基准，仅裁去RT、perf、bpftool及BTF头生成/打包；普通版内核配置合并和编译命令保持原样。主源码工作树未切换或修改。平台rpmspec（GCC/Clang）解析、bash -n和ShellCheck均通过。
+
+固定本地源通过GBS的绝对目录路径引用，显式使用保全的build.conf；`--define '_smp_mflags -j4'`、`--threads 1`，资源scope限制400%CPU/8GiB，nice10/ionice3。B3拟复用同一根并加--noinit，B4新建独立GCC根；均受前一格结果和逐格空间门槛约束。
+
+PM追加裁决：任务9内核.cmd未保存，不再寻找。B2改为与base01逐个SHF_ALLOC段大小/内容SHA-256及nm符号名/大小比较；预期时间、版本字符串、build-id差异单列解释，其余无法解释即停止。B2/B3比较20个C对象和全部汇编对象.cmd；B4仅留存。
+
+### B2结果及等价性门槛停止
+
+B2于2026-12-02 14:46:47 UTC启动、16:00:55 UTC完成（原始日志使用Asia/Shanghai）。export和kernel均OK、退出0；无CREDENTIAL-STOP、无ACTIVE-OR-RESIDUAL残留。导出审计AUDIT-EXIT=0，Issues为空。Clang/LLD均22.1.8。独立导出墙钟9:30.56、峰值RSS774,604KiB；GBS墙钟1:03:07、峰值RSS2,577,008KiB。
+
+参照vmlinux来自保留的任务9devel安装树；其符号表使用任务9同次devel-debuginfo RPM补足，RPM SHA与任务9清单一致、两者build-id同为`a277cf6a873e2b8a112d48b6f9e76e3e342f7c1c`。未再查找任务9内核.cmd。
+
+配置逐字一致，SHA256 `62e3b8512d8bd4a336410a9468afd8c1ed338b9030dc69c754dbccf888617ba5`。两边均37个SHF_ALLOC段：21个内容SHA相同、16个不同；只有.BTF大小减少48B，其余36个段大小相同。符号各113,193条，全部名称及数量一致；大小仅linux_banner 140→129B、vermagic 71→60B变化，均与版本后缀长度11字节相符。完整逐段大小/SHA和符号差异见[段表](../evidence/task31b_cont2/B2_alloc_sections.tsv)、[符号表](../evidence/task31b_cont2/B2_symbol_size_diff.tsv)。
+
+多数代码/数据差异可对应到相同字符串或符号的地址变化；平台反汇编样本支持ARM MOVW/MOVT装载地址发生变化。但没有完整证明所有差异仅由版本串/时间戳引起：.rodata、BTF内容以及少量代码差异尚未闭合。**因此B2构建成功，但等价性未证明；按PM停止条件，不生成equivalence.OK，不启动B3/B4，不重跑。** 这不等于已证实内核语义不同。后续需PM决定是否进一步审查版本字符串引发的链接布局/BTF类型去重，或另行批准同release的对照；本轮未执行额外构建。
+
+|测量项|任务9 base01|B2最小spec|
+|---|---:|---:|
+|常驻段合计 B|35,629,293|35,629,245|
+|常驻跨度 B|40,217,744|40,217,744|
+|跨度减常驻段 B|4,588,451|4,588,499|
+|.text B|19,870,632|19,870,632|
+|.rodata B|5,161,197|5,161,197|
+|.ARM.unwind_tab B|523,164|523,164|
+|.ARM.unwind_idx B|516,176|516,176|
+|.BTF B|6,478,374|6,478,326|
+|zImage B|14,906,368|14,906,840（+472）|
+|52个树内模块ALLOC合计 B|本轮未复测|1,411,760|
+
+跨度减段和不是独立证明的纯对齐填充，包含链接布局中的空隙；逐段间隔与System.map锚点仅本地测量JSON。B2未新增任何配置优化，48B不能作为优化收益。zImage SHA256 `194f9bce892c44ba02cf76519013a236951cbba15121eb1d9d2bde0db535f8eb`。产物保全位于`temp/task31/results/llvm_0_min/`：6,582个文件逐项源/副本SHA核对，包括6,518份.cmd和52个.ko；7个RPM（含SRPM）记录NVR/VCS/SHA。
+
+|格|开始可用空间|结束可用空间|结论|
+|---|---:|---:|---|
+|B2|220839100416 B（205.672GiB）|508355428352 B（473.443GiB）|构建OK，等价性门槛未闭合|
+|B3|N/A|N/A|未启动|
+|B4|N/A|N/A|未启动|
+
+本轮未删除目录；df变化属于共享文件系统，不能归为本任务释放。普通用户du遇到root、var/cache/ldconfig、usr/share/upgrade三个不可读目录，当前根占用只取得下界6289244160B（5.857GiB），不能作为完整S或B4空间门槛。未为此增加sudo操作。构建警告原文与结束状态见[evidence/task31b_cont2](../evidence/task31b_cont2/B2_summary.json)。

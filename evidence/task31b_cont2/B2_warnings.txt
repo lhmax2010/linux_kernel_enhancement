@@ -1,0 +1,83 @@
+[    0s] Warning: spec file parser line 125: can't expand %(...)
+[    0s] Warning: spec file parser line 175: can't expand %(...)
+[   18s] setup-0.9-1.9                         ###############warning: /etc/profile created as /etc/profile.rpmnew
+[   46s] Warning: spec file parser line 125: can't expand %(...)
+[   46s] Warning: spec file parser line 175: can't expand %(...)
+[  291s] /home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/drivers/pci/controller/pcie-brcmstb.c:1577:3: warning: variable 'clkreq_cntl' is uninitialized when used here [-Wuninitialized]
+[  463s] /home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/drivers/gpu/drm/vc4/vc4_plane.c:2820:2: warning: variable 'txp_crtc' is used uninitialized whenever 'for' loop exits because its condition is false [-Wsometimes-uninitialized]
+[  556s] /home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:461:10: warning: array index 18 is past the end of the array (that has type 'u8[1]' (aka 'unsigned char[1]')) [-Warray-bounds]
+[ 2534s] WARNING: /boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so is already stripped!
+[ 2593s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdsomunge
+[ 2594s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/boot/compressed/vmlinux
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/certs/extract-cert
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/lib/gen_crc32table
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/drivers/tty/vt/conmakehash
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/drivers/video/logo/pnmtologo
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/lib/raid6/mktables
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/asn1_compiler
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/basic/fixdep
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/dtc/fdtoverlay
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/dtc/dtc
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/kallsyms
+[ 2595s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/genksyms/genksyms
+[ 2596s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/mod/mk_elfconfig
+[ 2596s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/kconfig/conf
+[ 2596s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/recordmcount
+[ 2596s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/mod/modpost
+[ 2596s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/sorttable
+[ 2596s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/unifdef
+[ 2596s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/fixdep
+[ 2596s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libbpf/staticobjs/fixdep
+[ 2596s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libsubcmd/fixdep
+[ 2596s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/usr/gen_init_cpio
+[ 2597s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/resolve_btfids
+[ 3282s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/usr/gen_init_cpio
+[ 3282s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdsomunge
+[ 3282s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/boot/compressed/vmlinux
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/resolve_btfids
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/fixdep
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libbpf/staticobjs/fixdep
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libsubcmd/fixdep
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/certs/extract-cert
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/drivers/tty/vt/conmakehash
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/drivers/video/logo/pnmtologo
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/lib/raid6/mktables
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/lib/gen_crc32table
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/asn1_compiler
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/sorttable
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/unifdef
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/kallsyms
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/dtc/fdtoverlay
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/dtc/dtc
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/recordmcount
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/basic/fixdep
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/mod/modpost
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/mod/mk_elfconfig
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/kconfig/conf
+[ 3283s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/genksyms/genksyms
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/boot/compressed/vmlinux.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdsomunge.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/certs/extract-cert.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/drivers/tty/vt/conmakehash.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/drivers/video/logo/pnmtologo.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/lib/gen_crc32table.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/lib/raid6/mktables.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/asn1_compiler.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/basic/fixdep.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/dtc/dtc.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/dtc/fdtoverlay.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/genksyms/genksyms.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/kallsyms.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/kconfig/conf.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/mod/mk_elfconfig.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/mod/modpost.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/recordmcount.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/sorttable.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/unifdef.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/fixdep.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libbpf/staticobjs/fixdep.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libsubcmd/fixdep.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/resolve_btfids.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/usr/gen_init_cpio.debug
+[ 3365s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.dbg.debug and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.raw.debug
+[ 3365s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.dbg and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.raw

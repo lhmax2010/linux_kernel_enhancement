@@ -1,0 +1,74 @@
+{
+  "B2": "BUILD_OK_EQUIVALENCE_NOT_CLOSED",
+  "B3": "NOT_STARTED_B2_GATE",
+  "B4": "NOT_STARTED_B2_GATE",
+  "source_commit": "975b84700c51912a568fdbc2aa07f8149e706c8f",
+  "toolchain": "Clang/LLD 22.1.8",
+  "config_identical": true,
+  "config_sha256": "62e3b8512d8bd4a336410a9468afd8c1ed338b9030dc69c754dbccf888617ba5",
+  "export_wall": "9:30.56",
+  "export_peak_rss_KiB": 774604,
+  "gbs_wall": "1:03:07",
+  "gbs_peak_rss_KiB": 2577008,
+  "scope_limits": {
+    "CPUQuota": "400%",
+    "MemoryMax": "8G",
+    "nice": 10,
+    "ionice": "3"
+  },
+  "df_start_available_bytes": 220839100416,
+  "df_end_available_bytes": 508355428352,
+  "root_size": {
+    "lower_bound": 6289244160,
+    "exit": 1,
+    "note": "unreadable paths; not accepted for B4 gate"
+  },
+  "alloc_sections": 37,
+  "byte_identical_sections": 21,
+  "different_sections": [
+    ".BTF",
+    ".BTF_ids",
+    ".data",
+    ".exit.text",
+    ".init.arch.info",
+    ".init.data",
+    ".init.proc.info",
+    ".init.text",
+    ".notes",
+    ".rodata",
+    ".text",
+    "__bug_table",
+    "__ksymtab",
+    "__ksymtab_gpl",
+    "__modver",
+    "__param"
+  ],
+  "symbol_count_each": 113193,
+  "symbol_name_size_changes": [
+    {
+      "name": "linux_banner",
+      "base01": 140,
+      "B2": 129
+    },
+    {
+      "name": "vermagic",
+      "base01": 71,
+      "B2": 60
+    }
+  ],
+  "active_or_residual": "none",
+  "credential_seen": 0,
+  "equivalence": "Not proven: string/address relocation candidates partly checked; raw .rodata/BTF and remaining instruction differences not exhaustively explained. No equivalence.OK written.",
+  "measurement": {
+    "resident_section_sum": 35629245,
+    "resident_span": 40217744,
+    "init_span": 2097152,
+    "span_minus_resident": 4588499,
+    "module_count": 52,
+    "module_build_file_bytes": 29325668,
+    "module_alloc_sum": 1411760,
+    "zimage_bytes": 14906840,
+    "zimage_sha256": "194f9bce892c44ba02cf76519013a236951cbba15121eb1d9d2bde0db535f8eb",
+    "retained_cmd_count": 6518
+  }
+}

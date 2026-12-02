@@ -1,0 +1,80 @@
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/dtc/dtc.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/dtc/fdtoverlay.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/genksyms/genksyms.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/kallsyms.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/kconfig/conf.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/mod/mk_elfconfig.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/mod/modpost.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/recordmcount.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/sorttable.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/scripts/unifdef.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/fixdep.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libbpf/staticobjs/fixdep.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libsubcmd/fixdep.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/resolve_btfids.debug
+[ 3365s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/usr/gen_init_cpio.debug
+[ 3365s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.dbg.debug and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.raw.debug
+[ 3365s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.dbg and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.raw
+[ 3368s] Provides: arm-rpi4-linux-kernel-devel-debuginfo = 6.12.80-0 arm-rpi4-linux-kernel-devel-debuginfo(armv7l-32) = 6.12.80-0
+[ 3368s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 3368s] Recommends: rpi4-linux-kernel-debugsource(armv7l-32) = 6.12.80-0
+[ 3368s] Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm
+[ 3374s] Wrote: /home/abuild/rpmbuild/SRPMS/rpi4-linux-kernel-6.12.80-0.src.rpm
+[ 3381s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/rpi4-linux-kernel-debugsource-6.12.80-0.armv7l.rpm
+[ 3388s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/arm-rpi4-linux-kernel-6.12.80-0.armv7l.rpm
+[ 3388s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/arm-rpi4-linux-kernel-modules-6.12.80-0.armv7l.rpm
+[ 3438s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/arm-rpi4-linux-kernel-devel-6.12.80-0.armv7l.rpm
+[ 3439s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/arm-rpi4-linux-kernel-headers-6.12.80-0.armv7l.rpm
+[ 3472s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/arm-rpi4-linux-kernel-devel-debuginfo-6.12.80-0.armv7l.rpm
+[ 3472s] Executing(%clean): /bin/sh -e /var/tmp/rpm-tmp.BFtqC4
+[ 3472s] + umask 022
+[ 3472s] + cd /home/abuild/rpmbuild/BUILD
+[ 3472s] + /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm
+[ 3475s] + cd rpi4-linux-kernel-6.12.80
+[ 3475s] + rm -rf /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm
+[ 3476s] + exit 0
+[ 3476s] ... checking for files with abuild user/group
+[ 3477s]
+[ 3477s] linhao-linux finished "build linux-rpi.spec" at Wed Dec  2 16:00:28 UTC 2026.
+[ 3477s]
+info: finished building rpi4-linux-kernel
+info: updating local repo
+info: *** Build Status Summary ***
+=== Total succeeded built packages: (1) ===
+info: generated html format report:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task31/builds/llvm_0_min/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/index.html
+info: generated RPM packages can be found from local repo:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task31/builds/llvm_0_min/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/RPMS
+info: generated source RPM packages can be found from local repo:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task31/builds/llvm_0_min/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/SRPMS
+info: build logs can be found in:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task31/builds/llvm_0_min/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/logs
+info: build roots located in:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task31/builds/llvm_0_min/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.*
+	Command being timed: "/usr/bin/gbs -c /home/linhao/Toolchain/development/linux_kernel_optimization/config/gbs_llvm_t31.conf build -P tizen_unified_standard -A armv7l -B /home/linhao/Toolchain/development/linux_kernel_optimization/temp/task31/builds/llvm_0_min/GBS-ROOT --threads 1 --define _smp_mflags -j4 --define _toolchain_override clang --commit 975b84700c51912a568fdbc2aa07f8149e706c8f"
+	User time (seconds): 3746.08
+	System time (seconds): 423.83
+	Percent of CPU this job got: 110%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:03:07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2577008
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 8686
+	Minor (reclaiming a frame) page faults: 152518748
+	Voluntary context switches: 9331956
+	Involuntary context switches: 151777
+	Swaps: 0
+	File system inputs: 12004168
+	File system outputs: 23897672
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+COMMAND-EXIT kernel time=2026-12-03T00:00:31+08:00 exit=0 credential_seen=0
+
+RESULT=OK; GBS/time exit=0; active_or_residual=none
+BUILD-END kernel 2026-12-03T00:00:55+08:00 exit=0
