@@ -1,0 +1,47 @@
+[
+  {
+    "command": [
+      "bash",
+      "-n",
+      "scripts/run_task31_build.sh"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "bash",
+      "-n",
+      "scripts/board/kmem_snapshot.sh"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "/home/linhao/Toolchain/development/linux_kernel_optimization/temp/task31/lint/unpack/usr/bin/shellcheck",
+      "scripts/run_task31_build.sh",
+      "scripts/board/kmem_snapshot.sh"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/kmem_ledger",
+      "-v"
+    ],
+    "exit": 0,
+    "output": "test_cross_boot_and_malformed_identity (test_kmem_ledger.LedgerTests.test_cross_boot_and_malformed_identity) ... ok\ntest_duplicate_gpu_alias_is_rejected (test_kmem_ledger.LedgerTests.test_duplicate_gpu_alias_is_rejected) ... ok\ntest_elf_excludes_init_debug_and_unallocated (test_kmem_ledger.LedgerTests.test_elf_excludes_init_debug_and_unallocated) ... ok\ntest_empty_modules_is_known_zero_bad_row_is_not (test_kmem_ledger.LedgerTests.test_empty_modules_is_known_zero_bad_row_is_not) ... ok\ntest_missing_field_not_zero (test_kmem_ledger.LedgerTests.test_missing_field_not_zero) ... ok\ntest_missing_files (test_kmem_ledger.LedgerTests.test_missing_files) ... ok\ntest_normal_and_overlap (test_kmem_ledger.LedgerTests.test_normal_and_overlap) ... ok\ntest_repeated_snapshot_rejected (test_kmem_ledger.LedgerTests.test_repeated_snapshot_rejected) ... ok\ntest_revised_ka_does_not_require_static_or_percpu (test_kmem_ledger.LedgerTests.test_revised_ka_does_not_require_static_or_percpu) ... ok\ntest_units_and_unknown_unit (test_kmem_ledger.LedgerTests.test_units_and_unknown_unit) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.025s\n\nOK\n"
+  },
+  {
+    "check": "trace_audit function byte identity",
+    "sha256": "428e3932257a2a29b3fe362d1c89c96fad8fbd0ec8cbfc7a3b8b2c6947504377",
+    "pass_check": true
+  }
+]

@@ -1,0 +1,3 @@
+ KALLSYMS_ALL y -> n
+ LATENCYTOP y -> n
+ SCHEDSTATS y -> n

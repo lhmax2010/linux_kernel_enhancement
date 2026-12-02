@@ -1,0 +1,16 @@
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index 5d73cbfc9e25..b339d92c4b6d 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -1374,7 +1374,10 @@ config XEN
+ 	  Say Y if you want to run Linux in a Virtual Machine on Xen on ARM.
+ 
+ config CC_HAVE_STACKPROTECTOR_TLS
+-	def_bool $(cc-option,-mtp=cp15 -mstack-protector-guard=tls -mstack-protector-guard-offset=0)
++	bool
++	default $(cc-option,-march=armv7-a -mtp=cp15 -mstack-protector-guard=tls -mstack-protector-guard-offset=0) if CPU_32v7 && !CPU_32v6
++	default $(cc-option,-march=armv6k -mtp=cp15 -mstack-protector-guard=tls -mstack-protector-guard-offset=0) if CPU_32v6 && CPU_32v6K
++	default $(cc-option,-mtp=cp15 -mstack-protector-guard=tls -mstack-protector-guard-offset=0)
+ 
+ config STACKPROTECTOR_PER_TASK
+ 	bool "Use a unique stack canary value for each task"

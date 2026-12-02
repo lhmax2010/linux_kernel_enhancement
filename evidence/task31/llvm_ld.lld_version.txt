@@ -1,0 +1,2 @@
+LLD 22.1.8 (compatible with GNU linkers)
+EXIT=0

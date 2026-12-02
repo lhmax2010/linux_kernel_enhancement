@@ -6,7 +6,9 @@ zram_mm_stat.txt, bo_stats.txt, boot.log, elf_sections.txt (readelf -SW).
 Optional driver_cma_gpu_union.txt: one integer byte count, supplied ONLY
 after an independent page-ownership audit has deduplicated CMA and GPU.
 All are optional: an absent observation produces null with an explanation.
-Use one snapshot per directory. Do not insert observations from another boot.
+Use one snapshot per directory. boot_id.txt and boot_log_boot_id.txt must
+contain the same UUID to add reserved to K-C; boot_id_end.txt, when present,
+must also match. Do not insert observations from another boot.
 See docs/30_kernel_memory_ledger.md for the accounting boundary.
 """
 import argparse
@@ -137,6 +139,23 @@ def elf(directory):
             'note': 'SHF_ALLOC excluding debug/init/exit.text; ELF sum excludes padding and runtime allocations; percpu template included'}
 
 
+def same_boot(directory):
+    """Require explicit provenance; directory co-location alone is not proof."""
+    names = ['boot_id.txt', 'boot_log_boot_id.txt']
+    if (directory / 'boot_id_end.txt').exists():
+        names.append('boot_id_end.txt')
+    values, sources = [], []
+    for name in names:
+        rows = lines(directory, name)
+        if len(rows) != 1 or not re.fullmatch(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}', rows[0][1].strip()):
+            return {'verified': False, 'reason': f'{name}: missing or invalid boot UUID', 'sources': sources}
+        values.append(rows[0][1].strip().lower())
+        sources.append(f'{name}:1')
+    ok = len(set(values)) == 1
+    return {'verified': ok, 'reason': None if ok else 'boot UUID mismatch; cross-boot addition refused',
+            'sources': sources}
+
+
 def build(directory):
     directory = Path(directory)
     mem = parse_meminfo(directory)
@@ -160,20 +179,30 @@ def build(directory):
             [(1, b.get(k, missing(f'boot.log: {k} absent'))) for k in ['code', 'rodata', 'rwdata', 'bss']])
     cats['memblock_reserved'] = b.get('reserved', missing('No same-boot Memory reserved observation; no cross-boot imputation'))
     cats['memblock_reserved']['note'] = 'Memory: reserved is an aggregate, not disjoint memblock ownership; includes kernel image/reservations'
-    ka = calculate('static_image + memblock_reserved + Slab + KernelStack + PageTables + Percpu + VmallocUsed',
+    ka_v0 = calculate('static_image + memblock_reserved + Slab + KernelStack + PageTables + Percpu + VmallocUsed',
                    [(1, cats[k]) for k in ['static_image', 'memblock_reserved', 'Slab', 'KernelStack', 'PageTables', 'Percpu', 'VmallocUsed']])
-    ka['warning'] = 'Requested nominal formula, NOT a disjoint physical total: reserved includes image; percpu/template and vmalloc overlap. SecPageTables reported separately.'
+    ka_v0['warning'] = 'DEPRECATED: double counts static image in reserved and may double count Percpu in VmallocUsed.'
+    ka = calculate('memblock_reserved + Slab + KernelStack + PageTables + VmallocUsed',
+                   [(1, cats[k]) for k in ['memblock_reserved', 'Slab', 'KernelStack', 'PageTables', 'VmallocUsed']])
+    ka['warning'] = 'Accounting view, not page ownership proof; static_image and Percpu are separate non-additive views. SecPageTables reported separately.'
     kb = calculate('K-A + zram_pool + driver_cma_gpu_union', [(1, ka), (1, cats['zram_pool']), (1, cats['driver_cma_gpu_union'])])
-    kb['warning'] = 'Retains K-A overlap; union unavailable unless ownership and overlap are measured'
+    kb['warning'] = 'Extends revised K-A; union unavailable unless ownership and overlap are measured; zram may overlap slab/vmalloc metadata.'
     kc = calculate('MemTotal - MemFree - Active(file) - Inactive(file) - AnonPages - Shmem',
         [(1, get('MemTotal'))] + [(-1, get(k)) for k in ['MemFree', 'Active(file)', 'Inactive(file)', 'AnonPages', 'Shmem']])
     kc['warning'] = 'Residual inside managed RAM, not kernel attribution; excludes reservations outside MemTotal; negative values are preserved'
-    return {'schema_version': 1, 'unit': 'bytes', 'categories': cats,
-            'definitions': {'K-A': ka, 'K-B': kb, 'K-C': kc},
+    proof = same_boot(directory)
+    kc_reserved = calculate('K-C + memblock_reserved (same boot only)', [(1, kc), (1, cats['memblock_reserved'])])
+    if not proof['verified']:
+        kc_reserved['bytes'] = None
+        kc_reserved['reason'] = proof['reason']
+    kc_reserved['sources'] += proof['sources']
+    kc_reserved['warning'] = 'Managed-RAM residual plus same-boot reservations; still not unique kernel page ownership.'
+    return {'schema_version': 2, 'boot_identity': proof, 'unit': 'bytes', 'categories': cats,
+            'definitions': {'K-A': ka, 'K-A_v0': ka_v0, 'K-B': kb, 'K-C': kc, 'K-C_plus_reserved': kc_reserved},
             'context': {'Used': calculate('MemTotal - MemAvailable (capacity estimate)', [(1, get('MemTotal')), (-1, get('MemAvailable'))])},
             'warnings': ['Sequential reads are not atomic.', 'Do not sum categories to close Used.',
                          'Missing, unreadable and unmeasured are null, not zero.',
-                         'K-A/K-B nominal formulas need overlap reconciliation before use as physical memory totals.']}
+                         'K-A_v0 is deprecated. K-A/K-B remain accounting views, not physical page ownership totals.']}
 
 
 def markdown(result):

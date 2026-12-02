@@ -1,0 +1,283 @@
+{
+  "schema_version": 2,
+  "boot_identity": {
+    "verified": false,
+    "reason": "boot_id.txt: missing or invalid boot UUID",
+    "sources": []
+  },
+  "unit": "bytes",
+  "categories": {
+    "Slab": {
+      "bytes": 52940800,
+      "sources": [
+        "meminfo.txt:27"
+      ],
+      "reason": null
+    },
+    "SReclaimable": {
+      "bytes": 13840384,
+      "sources": [
+        "meminfo.txt:28"
+      ],
+      "reason": null
+    },
+    "SUnreclaim": {
+      "bytes": 39100416,
+      "sources": [
+        "meminfo.txt:29"
+      ],
+      "reason": null
+    },
+    "KernelStack": {
+      "bytes": 3342336,
+      "sources": [
+        "meminfo.txt:30"
+      ],
+      "reason": null
+    },
+    "PageTables": {
+      "bytes": 5185536,
+      "sources": [
+        "meminfo.txt:31"
+      ],
+      "reason": null
+    },
+    "SecPageTables": {
+      "bytes": 0,
+      "sources": [
+        "meminfo.txt:32"
+      ],
+      "reason": null
+    },
+    "Percpu": {
+      "bytes": 1097728,
+      "sources": [
+        "meminfo.txt:41"
+      ],
+      "reason": null
+    },
+    "VmallocUsed": {
+      "bytes": 27131904,
+      "sources": [
+        "meminfo.txt:39"
+      ],
+      "reason": null,
+      "note": "Includes module mappings; may overlap dynamic percpu allocations; not a caller breakdown"
+    },
+    "Shmem": {
+      "bytes": 192036864,
+      "sources": [
+        "meminfo.txt:25"
+      ],
+      "reason": null,
+      "note": "Overlaps GPU/GEM, PSS and Unevictable; do not add those views"
+    },
+    "Unevictable": {
+      "bytes": 188133376,
+      "sources": [
+        "meminfo.txt:13"
+      ],
+      "reason": null
+    },
+    "Mlocked": {
+      "bytes": 147456,
+      "sources": [
+        "meminfo.txt:14"
+      ],
+      "reason": null,
+      "note": "Subset/overlap of Unevictable, not additive"
+    },
+    "module_core": {
+      "bytes": null,
+      "sources": [],
+      "reason": "modules.txt missing; cannot infer module memory from RPM sizes"
+    },
+    "zram_pool": {
+      "bytes": 700416,
+      "sources": [
+        "zram_mm_stat.txt:1"
+      ],
+      "reason": null,
+      "note": "mem_used_total only; excludes slot metadata and other driver allocations"
+    },
+    "gpu_bo": {
+      "bytes": 254267392,
+      "sources": [
+        "bo_stats.txt:2"
+      ],
+      "reason": null,
+      "note": "V3D allocated BO view; overlaps Shmem/GEM/PSS and possibly CMA; sampled later than meminfo"
+    },
+    "cma_used": {
+      "bytes": 66150400,
+      "sources": [
+        "meminfo.txt:42",
+        "meminfo.txt:43"
+      ],
+      "reason": null,
+      "formula": "CmaTotal - CmaFree",
+      "note": "Allocated CMA pages may be borrowed by ordinary allocations; not all driver-owned; overlaps GPU"
+    },
+    "driver_cma_gpu_union": {
+      "bytes": null,
+      "sources": [],
+      "reason": "No deduplicated driver-owned CMA/GPU page union; cannot add CmaUsed to BO bytes"
+    },
+    "static_image": {
+      "bytes": 35689902,
+      "sources": [
+        "elf_sections.txt:6",
+        "elf_sections.txt:7",
+        "elf_sections.txt:8",
+        "elf_sections.txt:9",
+        "elf_sections.txt:10",
+        "elf_sections.txt:11",
+        "elf_sections.txt:12",
+        "elf_sections.txt:13",
+        "elf_sections.txt:14",
+        "elf_sections.txt:15",
+        "elf_sections.txt:16",
+        "elf_sections.txt:17",
+        "elf_sections.txt:18",
+        "elf_sections.txt:19",
+        "elf_sections.txt:20",
+        "elf_sections.txt:21",
+        "elf_sections.txt:22",
+        "elf_sections.txt:23",
+        "elf_sections.txt:24",
+        "elf_sections.txt:25",
+        "elf_sections.txt:26",
+        "elf_sections.txt:27",
+        "elf_sections.txt:28",
+        "elf_sections.txt:29",
+        "elf_sections.txt:38",
+        "elf_sections.txt:39",
+        "elf_sections.txt:40",
+        "elf_sections.txt:41",
+        "elf_sections.txt:42"
+      ],
+      "reason": null,
+      "note": "SHF_ALLOC excluding debug/init/exit.text; ELF sum excludes padding and runtime allocations; percpu template included"
+    },
+    "memblock_reserved": {
+      "bytes": null,
+      "sources": [],
+      "reason": "No same-boot Memory reserved observation; no cross-boot imputation",
+      "note": "Memory: reserved is an aggregate, not disjoint memblock ownership; includes kernel image/reservations"
+    }
+  },
+  "definitions": {
+    "K-A": {
+      "bytes": null,
+      "sources": [
+        "meminfo.txt:27",
+        "meminfo.txt:30",
+        "meminfo.txt:31",
+        "meminfo.txt:39"
+      ],
+      "reason": "No same-boot Memory reserved observation; no cross-boot imputation",
+      "formula": "memblock_reserved + Slab + KernelStack + PageTables + VmallocUsed",
+      "warning": "Accounting view, not page ownership proof; static_image and Percpu are separate non-additive views. SecPageTables reported separately."
+    },
+    "K-A_v0": {
+      "bytes": null,
+      "sources": [
+        "elf_sections.txt:6",
+        "elf_sections.txt:7",
+        "elf_sections.txt:8",
+        "elf_sections.txt:9",
+        "elf_sections.txt:10",
+        "elf_sections.txt:11",
+        "elf_sections.txt:12",
+        "elf_sections.txt:13",
+        "elf_sections.txt:14",
+        "elf_sections.txt:15",
+        "elf_sections.txt:16",
+        "elf_sections.txt:17",
+        "elf_sections.txt:18",
+        "elf_sections.txt:19",
+        "elf_sections.txt:20",
+        "elf_sections.txt:21",
+        "elf_sections.txt:22",
+        "elf_sections.txt:23",
+        "elf_sections.txt:24",
+        "elf_sections.txt:25",
+        "elf_sections.txt:26",
+        "elf_sections.txt:27",
+        "elf_sections.txt:28",
+        "elf_sections.txt:29",
+        "elf_sections.txt:38",
+        "elf_sections.txt:39",
+        "elf_sections.txt:40",
+        "elf_sections.txt:41",
+        "elf_sections.txt:42",
+        "meminfo.txt:27",
+        "meminfo.txt:30",
+        "meminfo.txt:31",
+        "meminfo.txt:41",
+        "meminfo.txt:39"
+      ],
+      "reason": "No same-boot Memory reserved observation; no cross-boot imputation",
+      "formula": "static_image + memblock_reserved + Slab + KernelStack + PageTables + Percpu + VmallocUsed",
+      "warning": "DEPRECATED: double counts static image in reserved and may double count Percpu in VmallocUsed."
+    },
+    "K-B": {
+      "bytes": null,
+      "sources": [
+        "meminfo.txt:27",
+        "meminfo.txt:30",
+        "meminfo.txt:31",
+        "meminfo.txt:39",
+        "zram_mm_stat.txt:1"
+      ],
+      "reason": "No same-boot Memory reserved observation; no cross-boot imputation; No deduplicated driver-owned CMA/GPU page union; cannot add CmaUsed to BO bytes",
+      "formula": "K-A + zram_pool + driver_cma_gpu_union",
+      "warning": "Extends revised K-A; union unavailable unless ownership and overlap are measured; zram may overlap slab/vmalloc metadata."
+    },
+    "K-C": {
+      "bytes": 168640512,
+      "sources": [
+        "meminfo.txt:1",
+        "meminfo.txt:2",
+        "meminfo.txt:11",
+        "meminfo.txt:12",
+        "meminfo.txt:23",
+        "meminfo.txt:25"
+      ],
+      "reason": null,
+      "formula": "MemTotal - MemFree - Active(file) - Inactive(file) - AnonPages - Shmem",
+      "warning": "Residual inside managed RAM, not kernel attribution; excludes reservations outside MemTotal; negative values are preserved"
+    },
+    "K-C_plus_reserved": {
+      "bytes": null,
+      "sources": [
+        "meminfo.txt:1",
+        "meminfo.txt:2",
+        "meminfo.txt:11",
+        "meminfo.txt:12",
+        "meminfo.txt:23",
+        "meminfo.txt:25"
+      ],
+      "reason": "boot_id.txt: missing or invalid boot UUID",
+      "formula": "K-C + memblock_reserved (same boot only)",
+      "warning": "Managed-RAM residual plus same-boot reservations; still not unique kernel page ownership."
+    }
+  },
+  "context": {
+    "Used": {
+      "bytes": 513732608,
+      "sources": [
+        "meminfo.txt:1",
+        "meminfo.txt:3"
+      ],
+      "reason": null,
+      "formula": "MemTotal - MemAvailable (capacity estimate)"
+    }
+  },
+  "warnings": [
+    "Sequential reads are not atomic.",
+    "Do not sum categories to close Used.",
+    "Missing, unreadable and unmeasured are null, not zero.",
+    "K-A_v0 is deprecated. K-A/K-B remain accounting views, not physical page ownership totals."
+  ]
+}

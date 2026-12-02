@@ -21,14 +21,37 @@ class LedgerTests(unittest.TestCase):
         self.write('bo_stats.txt', 'allocated bo size (kb): 20\n')
         r = ledger.build(self.p)
         self.assertEqual(r['definitions']['K-C']['bytes'], 250 * 1024)
-        self.assertEqual(r['definitions']['K-A']['bytes'], 84 * 1024)
+        self.assertEqual(r['definitions']['K-A']['bytes'], 69 * 1024)
+        self.assertEqual(r['definitions']['K-A_v0']['bytes'], 84 * 1024)
+        self.assertIn('DEPRECATED', r['definitions']['K-A_v0']['warning'])
+        self.assertIsNone(r['definitions']['K-C_plus_reserved']['bytes'])
+        uid = '01234567-89ab-cdef-0123-456789abcdef'
+        self.write('boot_id.txt', uid + '\n')
+        self.write('boot_log_boot_id.txt', uid + '\n')
+        self.assertEqual(ledger.build(self.p)['definitions']['K-C_plus_reserved']['bytes'], 270 * 1024)
+        self.write('boot_id_end.txt', '11234567-89ab-cdef-0123-456789abcdef\n')
+        self.assertIsNone(ledger.build(self.p)['definitions']['K-C_plus_reserved']['bytes'])
         self.assertIsNone(r['definitions']['K-B']['bytes'])
         self.assertEqual(r['categories']['module_core']['bytes'], 12288)
         self.assertEqual(r['categories']['zram_pool']['bytes'], 4096)
         self.assertEqual(r['categories']['cma_used']['bytes'], 80 * 1024)
         self.assertIn('meminfo.txt:1', r['definitions']['K-C']['sources'])
         self.write('driver_cma_gpu_union.txt', '1024\n')
-        self.assertEqual(ledger.build(self.p)['definitions']['K-B']['bytes'], 89 * 1024)
+        self.assertEqual(ledger.build(self.p)['definitions']['K-B']['bytes'], 74 * 1024)
+
+    def test_revised_ka_does_not_require_static_or_percpu(self):
+        self.write('meminfo.txt', 'Slab: 40 kB\nKernelStack: 2 kB\nPageTables: 3 kB\nVmallocUsed: 4 kB\n')
+        self.write('boot.log', 'Memory: 1K/2K available (20K reserved, 10K cma-reserved)\n')
+        r = ledger.build(self.p)
+        self.assertEqual(r['definitions']['K-A']['bytes'], 69 * 1024)
+        self.assertIsNone(r['definitions']['K-A_v0']['bytes'])
+
+    def test_cross_boot_and_malformed_identity(self):
+        self.write('boot_id.txt', '01234567-89ab-cdef-0123-456789abcdef\n')
+        self.write('boot_log_boot_id.txt', '11234567-89ab-cdef-0123-456789abcdef\n')
+        self.assertFalse(ledger.same_boot(self.p)['verified'])
+        self.write('boot_log_boot_id.txt', 'not-a-uuid\n')
+        self.assertFalse(ledger.same_boot(self.p)['verified'])
 
     def test_missing_files(self):
         r = ledger.build(self.p)

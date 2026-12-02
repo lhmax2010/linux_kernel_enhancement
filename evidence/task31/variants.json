@@ -1,0 +1,87 @@
+[
+  {
+    "id": 0,
+    "branch": "lko/t31-v0",
+    "sha": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708",
+    "files": [],
+    "config": {}
+  },
+  {
+    "id": 1,
+    "branch": "lko/t31-v1",
+    "sha": "61272221b1a7d1ed3250bfb10bbf0511f45c8b1a",
+    "files": [
+      "arch/arm/configs/tizen_bcm2711_defconfig"
+    ],
+    "config": {
+      "THUMB2_KERNEL": "y"
+    }
+  },
+  {
+    "id": 2,
+    "branch": "lko/t31-v2",
+    "sha": "b1af4ab244299a1b460884fd86e2877efa9cbe3a",
+    "files": [
+      "arch/arm/configs/tizen_bcm2711_defconfig"
+    ],
+    "config": {
+      "CC_OPTIMIZE_FOR_SIZE": "y",
+      "CC_OPTIMIZE_FOR_PERFORMANCE": "n"
+    }
+  },
+  {
+    "id": 3,
+    "branch": "lko/t31-v3",
+    "sha": "d2f08d9df616ad38c874ca05afd370ac708b218c",
+    "files": [
+      "arch/arm/configs/tizen_bcm2711_defconfig"
+    ],
+    "config": {
+      "FUNCTION_TRACER": "n",
+      "STACK_TRACER": "n"
+    }
+  },
+  {
+    "id": 4,
+    "branch": "lko/t31-v4",
+    "sha": "79af6c798696a51845a9dc8e2d3a63a09db721a4",
+    "files": [
+      "Makefile"
+    ],
+    "config": {}
+  },
+  {
+    "id": 5,
+    "branch": "lko/t31-v5",
+    "sha": "d781c66e8f911a0112c1602421c61443e396deb5",
+    "files": [
+      "arch/arm/Kconfig"
+    ],
+    "config": {}
+  },
+  {
+    "id": 6,
+    "branch": "lko/t31-v6",
+    "sha": "c79013d11b3ce367514ab247be31f9a281340350",
+    "files": [
+      "arch/arm/configs/tizen_bcm2711_defconfig"
+    ],
+    "config": {
+      "LATENCYTOP": "n",
+      "KALLSYMS_ALL": "n"
+    }
+  },
+  {
+    "id": 7,
+    "branch": "lko/t31-v7",
+    "sha": "b6fbf1cff09c06988043edad3737828920d000b9",
+    "files": [
+      "arch/arm/configs/tizen_bcm2711_defconfig"
+    ],
+    "config": {
+      "THUMB2_KERNEL": "y",
+      "CC_OPTIMIZE_FOR_SIZE": "y",
+      "CC_OPTIMIZE_FOR_PERFORMANCE": "n"
+    }
+  }
+]

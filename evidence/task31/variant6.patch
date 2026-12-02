@@ -1,0 +1,16 @@
+diff --git a/arch/arm/configs/tizen_bcm2711_defconfig b/arch/arm/configs/tizen_bcm2711_defconfig
+index e8bb00b4a8b3..85d7f9c642fa 100644
+--- a/arch/arm/configs/tizen_bcm2711_defconfig
++++ b/arch/arm/configs/tizen_bcm2711_defconfig
+@@ -536,9 +536,10 @@ CONFIG_KDB_KEYBOARD=y
+ CONFIG_DEBUG_MEMORY_INIT=y
+ CONFIG_DETECT_HUNG_TASK=y
+ # CONFIG_RCU_TRACE is not set
+-CONFIG_LATENCYTOP=y
+ CONFIG_FUNCTION_PROFILER=y
+ CONFIG_STACK_TRACER=y
+ CONFIG_IRQSOFF_TRACER=y
+ CONFIG_SCHED_TRACER=y
+ CONFIG_BLK_DEV_IO_TRACE=y
++# CONFIG_LATENCYTOP is not set
++# CONFIG_KALLSYMS_ALL is not set

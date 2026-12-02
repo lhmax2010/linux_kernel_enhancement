@@ -1,0 +1,96 @@
+{
+  "sr": {
+    "K-A": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "K-A_v0": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "K-B": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "K-C": {
+      "bytes": [
+        166592512,
+        166162432,
+        159604736
+      ],
+      "mean": 164119893.33333334,
+      "range": 6987776
+    },
+    "K-C_plus_reserved": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    }
+  },
+  "b": {
+    "K-A": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "K-A_v0": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "K-B": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    },
+    "K-C": {
+      "bytes": [
+        168640512,
+        172412928,
+        166735872
+      ],
+      "mean": 169263104.0,
+      "range": 5677056
+    },
+    "K-C_plus_reserved": {
+      "bytes": [
+        null,
+        null,
+        null
+      ],
+      "mean": null,
+      "range": null
+    }
+  }
+}

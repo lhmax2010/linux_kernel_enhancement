@@ -1,0 +1,6 @@
+shellcheck:
+  Installed: (none)
+  Candidate: 0.9.0-1
+  Version table:
+     0.9.0-1 500
+        500 https://mirrors.xtom.com/ubuntu noble/universe amd64 Packages

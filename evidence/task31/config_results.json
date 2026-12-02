@@ -1,0 +1,142 @@
+[
+  {
+    "compiler": "gcc",
+    "id": 0,
+    "branch": "lko/t31-v0",
+    "sha": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708",
+    "exit": 0,
+    "config_sha256": "ee1ffa9c201666a088979f0a131a87b71d93b0c91dd460b1aa305fd9ca2805aa",
+    "diff_exit": 0,
+    "diff": ""
+  },
+  {
+    "compiler": "gcc",
+    "id": 1,
+    "branch": "lko/t31-v1",
+    "sha": "61272221b1a7d1ed3250bfb10bbf0511f45c8b1a",
+    "exit": 0,
+    "config_sha256": "958b787cf1c6923709c617a08a369bd140b8abe6b1763b361fc8553ddef96409",
+    "diff_exit": 0,
+    "diff": "-HAVE_OPTPROBES y\n-OABI_COMPAT n\n-OPTPROBES y\n-UNWINDER_FRAME_POINTER n\n THUMB2_KERNEL n -> y\n"
+  },
+  {
+    "compiler": "gcc",
+    "id": 2,
+    "branch": "lko/t31-v2",
+    "sha": "b1af4ab244299a1b460884fd86e2877efa9cbe3a",
+    "exit": 0,
+    "config_sha256": "7675acf3dded014ee5ccb10dadb31d7c1981e6663d8cb6d305626aeb3c2d34e2",
+    "diff_exit": 0,
+    "diff": " CC_OPTIMIZE_FOR_PERFORMANCE y -> n\n CC_OPTIMIZE_FOR_SIZE n -> y\n"
+  },
+  {
+    "compiler": "gcc",
+    "id": 3,
+    "branch": "lko/t31-v3",
+    "sha": "d2f08d9df616ad38c874ca05afd370ac708b218c",
+    "exit": 0,
+    "config_sha256": "b4d4eeafb9f86dcb0c9c772d4320f02bc1198755d1e541d814c9850e089eeaef",
+    "diff_exit": 0,
+    "diff": "-BUILDTIME_MCOUNT_SORT y\n-DYNAMIC_FTRACE y\n-DYNAMIC_FTRACE_WITH_REGS y\n-FTRACE_MCOUNT_RECORD y\n-FTRACE_MCOUNT_USE_RECORDMCOUNT y\n-FTRACE_RECORD_RECURSION n\n-FTRACE_SORT_STARTUP_TEST n\n-FUNCTION_GRAPH_TRACER y\n-FUNCTION_PROFILER y\n-KPROBE_EVENTS_ON_NOTRACE n\n-TASKS_RUDE_RCU y\n FUNCTION_TRACER y -> n\n STACK_TRACER y -> n\n"
+  },
+  {
+    "compiler": "gcc",
+    "id": 6,
+    "branch": "lko/t31-v6",
+    "sha": "c79013d11b3ce367514ab247be31f9a281340350",
+    "exit": 0,
+    "config_sha256": "8193319048b8cc6159fa03bd1a105aa5daa00c22a2ce850379cb19c3fe4ba0e0",
+    "diff_exit": 0,
+    "diff": " KALLSYMS_ALL y -> n\n LATENCYTOP y -> n\n SCHEDSTATS y -> n\n"
+  },
+  {
+    "compiler": "gcc",
+    "id": 7,
+    "branch": "lko/t31-v7",
+    "sha": "b6fbf1cff09c06988043edad3737828920d000b9",
+    "exit": 0,
+    "config_sha256": "453f872ed0805a3802d0f30fefd886c626188e0b40ac1fd00ccf68a3bacf8694",
+    "diff_exit": 0,
+    "diff": "-HAVE_OPTPROBES y\n-OABI_COMPAT n\n-OPTPROBES y\n-UNWINDER_FRAME_POINTER n\n CC_OPTIMIZE_FOR_PERFORMANCE y -> n\n CC_OPTIMIZE_FOR_SIZE n -> y\n THUMB2_KERNEL n -> y\n"
+  },
+  {
+    "compiler": "llvm",
+    "id": 0,
+    "branch": "lko/t31-v0",
+    "sha": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708",
+    "exit": 0,
+    "config_sha256": "62e3b8512d8bd4a336410a9468afd8c1ed338b9030dc69c754dbccf888617ba5",
+    "diff_exit": 0,
+    "diff": ""
+  },
+  {
+    "compiler": "llvm",
+    "id": 1,
+    "branch": "lko/t31-v1",
+    "sha": "61272221b1a7d1ed3250bfb10bbf0511f45c8b1a",
+    "exit": 0,
+    "config_sha256": "e4c971bcd78071bad097cf8bd95d3be9c9b4447905ea2fda01383586ba925153",
+    "diff_exit": 0,
+    "diff": "-HAVE_OPTPROBES y\n-OABI_COMPAT n\n-OPTPROBES y\n-UNWINDER_FRAME_POINTER n\n THUMB2_KERNEL n -> y\n"
+  },
+  {
+    "compiler": "llvm",
+    "id": 2,
+    "branch": "lko/t31-v2",
+    "sha": "b1af4ab244299a1b460884fd86e2877efa9cbe3a",
+    "exit": 0,
+    "config_sha256": "6681a7a6db8fa5c5de3b252acddbca9119213273b1c44063f588fbef6a0e1896",
+    "diff_exit": 0,
+    "diff": " CC_OPTIMIZE_FOR_PERFORMANCE y -> n\n CC_OPTIMIZE_FOR_SIZE n -> y\n"
+  },
+  {
+    "compiler": "llvm",
+    "id": 3,
+    "branch": "lko/t31-v3",
+    "sha": "d2f08d9df616ad38c874ca05afd370ac708b218c",
+    "exit": 0,
+    "config_sha256": "593632ba585b22e74006f197fe1908ae196b9a072cbce20e495d3e505ab11916",
+    "diff_exit": 0,
+    "diff": "-BUILDTIME_MCOUNT_SORT y\n-DYNAMIC_FTRACE y\n-DYNAMIC_FTRACE_WITH_REGS y\n-FTRACE_MCOUNT_RECORD y\n-FTRACE_MCOUNT_USE_RECORDMCOUNT y\n-FTRACE_RECORD_RECURSION n\n-FTRACE_SORT_STARTUP_TEST n\n-FUNCTION_GRAPH_TRACER y\n-FUNCTION_PROFILER y\n-KPROBE_EVENTS_ON_NOTRACE n\n-TASKS_RUDE_RCU y\n FUNCTION_TRACER y -> n\n STACK_TRACER y -> n\n"
+  },
+  {
+    "compiler": "llvm",
+    "id": 4,
+    "branch": "lko/t31-v4",
+    "sha": "79af6c798696a51845a9dc8e2d3a63a09db721a4",
+    "exit": 0,
+    "config_sha256": "62e3b8512d8bd4a336410a9468afd8c1ed338b9030dc69c754dbccf888617ba5",
+    "diff_exit": 0,
+    "diff": ""
+  },
+  {
+    "compiler": "llvm",
+    "id": 5,
+    "branch": "lko/t31-v5",
+    "sha": "d781c66e8f911a0112c1602421c61443e396deb5",
+    "exit": 0,
+    "config_sha256": "e012ec90124ec00405b36044186f62b2dd59d056b513375289eb5f1489de4414",
+    "diff_exit": 0,
+    "diff": "+CC_HAVE_STACKPROTECTOR_TLS y\n+STACKPROTECTOR_PER_TASK y\n"
+  },
+  {
+    "compiler": "llvm",
+    "id": 6,
+    "branch": "lko/t31-v6",
+    "sha": "c79013d11b3ce367514ab247be31f9a281340350",
+    "exit": 0,
+    "config_sha256": "a6098a3938e19702d6ba2bfd59680d36b10ab662087f791758531d0c5b0830a7",
+    "diff_exit": 0,
+    "diff": " KALLSYMS_ALL y -> n\n LATENCYTOP y -> n\n SCHEDSTATS y -> n\n"
+  },
+  {
+    "compiler": "llvm",
+    "id": 7,
+    "branch": "lko/t31-v7",
+    "sha": "b6fbf1cff09c06988043edad3737828920d000b9",
+    "exit": 0,
+    "config_sha256": "05cdbb237692dfca49e15e8916a9177de0996b6e8c0d844e580dff54c7dddaec",
+    "diff_exit": 0,
+    "diff": "-HAVE_OPTPROBES y\n-OABI_COMPAT n\n-OPTPROBES y\n-UNWINDER_FRAME_POINTER n\n CC_OPTIMIZE_FOR_PERFORMANCE y -> n\n CC_OPTIMIZE_FOR_SIZE n -> y\n THUMB2_KERNEL n -> y\n"
+  }
+]
