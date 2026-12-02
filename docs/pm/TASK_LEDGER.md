@@ -1,6 +1,6 @@
 # TASK_LEDGER（公开版）
 
-- 版本：L-2026-12-02e（取代 d），Claude PM。历史任务 1–29 的详细结论以 `docs/STATUS.md` 和各报告为准，本表只做索引。
+- 版本：L-2026-12-02f（取代 e），Claude PM。历史任务 1–29 的详细结论以 `docs/STATUS.md` 和各报告为准，本表只做索引。
 - 内部采集任务（产品内核相关）只在 `vendor_local/pm/TASK_LEDGER.md` 登记。
 
 | 任务 | 目的 | 状态 | 报告/证据 | 身份 | 未闭合 |
@@ -21,5 +21,6 @@
 | 31 | r3 落地；体积矩阵方案与脚本；账本 v1；板上采集脚本 | **完成，验收通过** | docs/31；commits e549f49b、454b5bda | 0fac5de6 | — |
 | **31b v2** | 公开评审入库 + 29 勘误 + 构建方法验证（LLVM0 完整/最小/复用 + GCC0） | **待执行**（需用户 tmux 认证；v1 未下发已作废） | `docs/pm/tasks/T31b_codex.md` | 0fac5de6；固定快照 | — |
 | 31c（候选） | 产品型基线体积矩阵 | 待 NS-3 与 31b | — | — | — |
-| 32（候选） | 产品模拟第二批移植与产品配置对齐（内存/体积相关优先） | 未下发 | — | b11f669e | 依赖 30-D 与产品侧盘点、Q6 |
-| v5 外评 | Kimi、Claude Code、Codex 三份评审 | 完成，待入库（31b R） | `docs/pm/prompts/design_v5_review_prompt.md` | 76214f3f | — |
+| **32** | 产品板只读内核内存快照 + 12 条评审引证核对 | **待执行**（需产品板 IP；无需 sudo） | `docs/pm/tasks/T32_codex.md` | 0fac5de6；产品板 | — |
+| 33（候选） | 产品模拟第二批移植与配置对齐 | 待 NS-3、T32 | — | — | — |
+| v5 外评 | Kimi、Claude Code、Codex 三份评审 | 完成并已裁决（ADJ-v5-r1）；公开版待 31b R 入库 | `docs/pm/prompts/design_v5_review_prompt.md` | 76214f3f | — |
