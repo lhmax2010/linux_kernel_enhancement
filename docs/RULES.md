@@ -199,3 +199,7 @@ HOME=$WS/temp/gbs-home、GIT_CONFIG_NOSYSTEM=1 和 GBP_CONF_FILES=$WS/temp/gbs-h
 本条优先于历史代码快照上传及 sandbox 推送授权；涉及上述资料的临时文件、解包文件和试打结果也仅保存在 vendor_local/ 内。
 
 用户 2026-11-03 决定，厂商代码可以推送到公司内部的 Gerrit sandbox（lhmax2025/kernel_optimization），用于出类产品基线镜像；仍然永远不进 GitHub（linux_kernel_enhancement 仓库），报告中含厂商补丁标题、代码、冲突细节的部分仍只写在 $WS/vendor_local/。本任务本身不推 Gerrit，推送另行下达。
+
+## 任务30：一次性 Downloads 例外（2026-12-02，PM授权）
+
+仅本任务允许读取用户指定的 `~/Downloads/lko_pm_20261202_r2.zip`，移动至 `$WS/temp/task30/incoming/`，Downloads 不留副本；不使用旧版输入包。其余工作区文件、保密和凭据规则不变。本轮只做文档备份、离线账本和配置/覆盖度盘点，不连板、不构建、不推Gerrit。评审方写入 `docs/reviews/` 与 `vendor_local/reviews/` 的文件不修改、不提交，后续由PM另行安排审查。
