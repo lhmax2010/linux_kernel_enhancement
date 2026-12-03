@@ -1,0 +1,347 @@
+{
+  "resident_section_sum": 32960694,
+  "resident_span": 38114768,
+  "init_span": 2097152,
+  "span_minus_resident": 5154074,
+  "gap_note": "Raw SHF_ALLOC inter-section gaps; span-minus-sum also reflects linker layout, not independently proved all alignment padding.",
+  "linker_symbols": {
+    "_text": 3221258240,
+    "_etext": 3242196992,
+    "__start_rodata": 3242196992,
+    "__end_rodata": 3254394880,
+    "__init_begin": 3256877056,
+    "__init_end": 3258974208,
+    "_sdata": 3258974208,
+    "_edata": 3260880540,
+    "__bss_start": 3260880540,
+    "__bss_stop": 3261470160,
+    "_end": 3261470160
+  },
+  "inter_section_gaps": [
+    {
+      "after": ".head.text",
+      "before": ".text",
+      "start": 3221258948,
+      "end": 3223322624,
+      "bytes": 2063676
+    },
+    {
+      "after": ".text",
+      "before": ".rodata",
+      "start": 3241137212,
+      "end": 3242196992,
+      "bytes": 1059780
+    },
+    {
+      "after": ".rodata",
+      "before": ".pci_fixup",
+      "start": 3247430750,
+      "end": 3247430752,
+      "bytes": 2
+    },
+    {
+      "after": "__ksymtab_strings",
+      "before": "__param",
+      "start": 3247938710,
+      "end": 3247938712,
+      "bytes": 2
+    },
+    {
+      "after": ".BTF",
+      "before": ".BTF_ids",
+      "start": 3254391158,
+      "end": 3254391160,
+      "bytes": 2
+    },
+    {
+      "after": ".BTF_ids",
+      "before": "__ex_table",
+      "start": 3254393036,
+      "end": 3254394880,
+      "bytes": 1844
+    },
+    {
+      "after": ".ARM.unwind_tab",
+      "before": ".init.text",
+      "start": 3254801288,
+      "end": 3256878016,
+      "bytes": 2076728
+    },
+    {
+      "after": ".init.proc.info",
+      "before": ".init.arch.info",
+      "start": 3257185996,
+      "end": 3257186000,
+      "bytes": 4
+    },
+    {
+      "after": ".init.pv_table",
+      "before": ".init.data",
+      "start": 3257307984,
+      "end": 3257311232,
+      "bytes": 3248
+    },
+    {
+      "after": ".init.data",
+      "before": ".data..percpu",
+      "start": 3257663452,
+      "end": 3257663488,
+      "bytes": 36
+    },
+    {
+      "after": ".data..percpu",
+      "before": ".data",
+      "start": 3257709580,
+      "end": 3258974208,
+      "bytes": 1264628
+    },
+    {
+      "after": "__bug_table",
+      "before": ".bss",
+      "start": 3260880540,
+      "end": 3260880576,
+      "bytes": 36
+    },
+    {
+      "after": ".bss",
+      "before": ".vectors",
+      "start": 3261470160,
+      "end": 4294901760,
+      "bytes": 1033431600
+    },
+    {
+      "after": ".vectors.bhb.loop8",
+      "before": ".stubs",
+      "start": 4294901792,
+      "end": 4294905856,
+      "bytes": 4064
+    }
+  ],
+  "sections": {
+    ".head.text": {
+      "address": 3221258240,
+      "size": 708,
+      "type": "PROGBITS"
+    },
+    ".text": {
+      "address": 3223322624,
+      "size": 17814588,
+      "type": "PROGBITS"
+    },
+    ".rodata": {
+      "address": 3242196992,
+      "size": 5233758,
+      "type": "PROGBITS"
+    },
+    ".pci_fixup": {
+      "address": 3247430752,
+      "size": 11024,
+      "type": "PROGBITS"
+    },
+    "__ksymtab": {
+      "address": 3247441776,
+      "size": 78552,
+      "type": "PROGBITS"
+    },
+    "__ksymtab_gpl": {
+      "address": 3247520328,
+      "size": 85992,
+      "type": "PROGBITS"
+    },
+    "__kcrctab": {
+      "address": 3247606320,
+      "size": 26184,
+      "type": "PROGBITS"
+    },
+    "__kcrctab_gpl": {
+      "address": 3247632504,
+      "size": 28664,
+      "type": "PROGBITS"
+    },
+    "__ksymtab_strings": {
+      "address": 3247661168,
+      "size": 277542,
+      "type": "PROGBITS"
+    },
+    "__param": {
+      "address": 3247938712,
+      "size": 7860,
+      "type": "PROGBITS"
+    },
+    "__modver": {
+      "address": 3247946572,
+      "size": 792,
+      "type": "PROGBITS"
+    },
+    ".notes": {
+      "address": 3247947364,
+      "size": 84,
+      "type": "NOTE"
+    },
+    ".BTF": {
+      "address": 3247947448,
+      "size": 6443710,
+      "type": "PROGBITS"
+    },
+    ".BTF_ids": {
+      "address": 3254391160,
+      "size": 1876,
+      "type": "PROGBITS"
+    },
+    "__ex_table": {
+      "address": 3254394880,
+      "size": 1680,
+      "type": "PROGBITS"
+    },
+    ".ARM.unwind_idx": {
+      "address": 3254396560,
+      "size": 391576,
+      "type": "ARM_EXIDX"
+    },
+    ".ARM.unwind_tab": {
+      "address": 3254788136,
+      "size": 13152,
+      "type": "PROGBITS"
+    },
+    ".vectors": {
+      "address": 4294901760,
+      "size": 32,
+      "type": "PROGBITS"
+    },
+    ".vectors.bhb.loop8": {
+      "address": 4294901760,
+      "size": 32,
+      "type": "PROGBITS"
+    },
+    ".vectors.bhb.bpiall": {
+      "address": 4294901760,
+      "size": 32,
+      "type": "PROGBITS"
+    },
+    ".stubs": {
+      "address": 4294905856,
+      "size": 848,
+      "type": "PROGBITS"
+    },
+    ".init.text": {
+      "address": 3256878016,
+      "size": 293224,
+      "type": "PROGBITS"
+    },
+    ".exit.text": {
+      "address": 3257171240,
+      "size": 14184,
+      "type": "PROGBITS"
+    },
+    ".init.proc.info": {
+      "address": 3257185424,
+      "size": 572,
+      "type": "PROGBITS"
+    },
+    ".init.arch.info": {
+      "address": 3257186000,
+      "size": 448,
+      "type": "PROGBITS"
+    },
+    ".init.tagtable": {
+      "address": 3257186448,
+      "size": 16,
+      "type": "PROGBITS"
+    },
+    ".init.smpalt": {
+      "address": 3257186464,
+      "size": 120344,
+      "type": "PROGBITS"
+    },
+    ".init.pv_table": {
+      "address": 3257306808,
+      "size": 1176,
+      "type": "PROGBITS"
+    },
+    ".init.data": {
+      "address": 3257311232,
+      "size": 352220,
+      "type": "PROGBITS"
+    },
+    ".data..percpu": {
+      "address": 3257663488,
+      "size": 46092,
+      "type": "PROGBITS"
+    },
+    ".data": {
+      "address": 3258974208,
+      "size": 1877712,
+      "type": "PROGBITS"
+    },
+    "__bug_table": {
+      "address": 3260851920,
+      "size": 28620,
+      "type": "PROGBITS"
+    },
+    ".bss": {
+      "address": 3260880576,
+      "size": 589584,
+      "type": "NOBITS"
+    }
+  },
+  "cell": "B4",
+  "compiler": "gcc",
+  "variant": null,
+  "source_commit": "349e6aee346ff96bc4d613fec88c759657f64fde",
+  "module_count": 52,
+  "module_file_bytes": 39028264,
+  "module_alloc_sum": 1308401,
+  "zimage_bytes": 14330312,
+  "zimage_sha256": "05e06b2d502e33d8a00ee288736e646e998f2a54f884de37ba6b42e0a81b47a4",
+  "config_sha256": "8840f80d1bfbc1618de9a216649ee04b778709afde68132b6eb8d57f017f1ce2",
+  "cmd_count": 6518,
+  "stages": {
+    "preflight": {
+      "result": "OK",
+      "exit": "0",
+      "start": "2026-12-03T16:28:57+08:00",
+      "end": "2026-12-03T16:28:57+08:00",
+      "wall_seconds": 0.0
+    },
+    "export": {
+      "result": "OK",
+      "exit": "0",
+      "start": "2026-12-03T16:28:57+08:00",
+      "end": "2026-12-03T16:35:57+08:00",
+      "wall_seconds": 420.0
+    },
+    "kernel": {
+      "result": "OK",
+      "exit": "0",
+      "start": "2026-12-03T16:35:57+08:00",
+      "end": "2026-12-03T17:17:20+08:00",
+      "wall_seconds": 2483.0
+    }
+  },
+  "wall_seconds": 2903.0,
+  "df": {
+    "df_start.txt": 425352048640,
+    "df_end.txt": 407218962432
+  },
+  "time_v": {
+    "export": {
+      "User time (seconds)": "324.93",
+      "System time (seconds)": "35.75",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss)": "6:23.59",
+      "Maximum resident set size (kbytes)": "798636"
+    },
+    "kernel": {
+      "User time (seconds)": "3834.10",
+      "System time (seconds)": "434.54",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss)": "41:14.76",
+      "Maximum resident set size (kbytes)": "2579104"
+    }
+  },
+  "identity": {
+    "include/generated/utsrelease.h": "#define UTS_RELEASE \"6.12.80-arm-rpi4-v7l\"\n",
+    "include/generated/compile.h": "#define UTS_MACHINE\t\t\"arm\"\n#define LINUX_COMPILE_BY\t\"lko\"\n#define LINUX_COMPILE_HOST\t\"lko-build\"\n#define LINUX_COMPILER\t\t\"gcc (Tizen GCC 14.2.0 20240801 1.1) 14.2.0, GNU ld (GNU Binutils) 2.43\"\n",
+    "include/generated/utsversion.h": "#define UTS_VERSION \"#1 SMP Tue Dec  1 00:00:00 UTC 2026\"\n",
+    "include/config/kernel.release": "6.12.80-arm-rpi4-v7l\n"
+  },
+  "root_allocated_bytes": 6800343040
+}

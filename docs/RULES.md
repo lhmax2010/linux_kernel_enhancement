@@ -241,3 +241,5 @@ HOME=$WS/temp/gbs-home、GIT_CONFIG_NOSYSTEM=1 和 GBP_CONF_FILES=$WS/temp/gbs-h
 只取指定r13包，按预期旧SHA先归档后落地。r13裁决覆盖此前B3字节级比较的停止门槛，允许继续B4和任务单限定的六格，其他格不运行。全部使用任务单的统一构建标识；串行执行，每格可用空间至少40GiB，记录df和墙钟。内部配置、结果及离线数据只在vendor_local/task33；公开仅B4结果与其他格完成计数。
 
 沿用固定t31bc窗格；每条命令前C-u，每格先SUDO_OK，通过才立即启动。失败停止等用户，不在会话外sudo，不处理密码、不保存/转述窗格、不发信号。资源上限CPU400%/内存8GiB、nice10/ionice idle保持；本轮不连板、不推Gerrit、不删除目录。某格构建失败不重试，记录后按任务单继续下一格；同一原因连续失败两格停止。临时sudo设置由用户在全部结束后删除。
+
+任务33 v1.1（用户2026-12-03追加裁决）：撤销RPM Release固定后缀，Release保持原值。仅以KBUILD_BUILD_TIMESTAMP='Tue Dec  1 00:00:00 UTC 2026'、KBUILD_BUILD_USER=lko、KBUILD_BUILD_HOST=lko-build、KBUILD_BUILD_VERSION=1固定标识，沿用B3的spec环境导出方式；不增加内核版本后缀。每格使用与目标提交一致的独立工作树，启动前断言索引预扫描和--commit导出的spec NVR完全一致，不符不启动；实际导出后再次核对。保留此前失败尝试。顺序、逐格SUDO_OK、串行/资源/保密/停止规则不变。

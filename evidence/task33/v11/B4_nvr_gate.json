@@ -1,0 +1,59 @@
+{
+  "cell": "B4",
+  "commit": "349e6aee346ff96bc4d613fec88c759657f64fde",
+  "passed": true,
+  "parser": "Installed GBS depanneur Build::Rpm::parse",
+  "records": [
+    {
+      "path": "/home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/nvr_checks/B4/1796286961412914361/index.spec",
+      "sha256": "b26d8bbb413e7daa48c995be0b61f8453f5ca6edee06ed07985e18bfc26e1c31",
+      "nvr": "rpi4-linux-kernel-6.12.80-0",
+      "command": [
+        "perl",
+        "-I/usr/lib/build",
+        "-MBuild",
+        "-MBuild::Rpm",
+        "-MJSON",
+        "-e",
+        "my $c=Build::read_config(\"armv7l\",$ARGV[0]); die \"config\" unless $c; push @{$c->{macros}}, \"%define opensuse_bs 0\"; my $r=Build::Rpm::parse($c,$ARGV[1]); print encode_json({map {$_=>$r->{$_}} qw(name version release)});",
+        "/home/linhao/Toolchain/development/linux_kernel_optimization/temp/task31/fixed_repo/task9_r11/build.conf",
+        "/home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/nvr_checks/B4/1796286961412914361/index.spec"
+      ],
+      "exit": 0
+    },
+    {
+      "path": "/home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/nvr_checks/B4/1796286961412914361/commit.spec",
+      "sha256": "b26d8bbb413e7daa48c995be0b61f8453f5ca6edee06ed07985e18bfc26e1c31",
+      "nvr": "rpi4-linux-kernel-6.12.80-0",
+      "command": [
+        "perl",
+        "-I/usr/lib/build",
+        "-MBuild",
+        "-MBuild::Rpm",
+        "-MJSON",
+        "-e",
+        "my $c=Build::read_config(\"armv7l\",$ARGV[0]); die \"config\" unless $c; push @{$c->{macros}}, \"%define opensuse_bs 0\"; my $r=Build::Rpm::parse($c,$ARGV[1]); print encode_json({map {$_=>$r->{$_}} qw(name version release)});",
+        "/home/linhao/Toolchain/development/linux_kernel_optimization/temp/task31/fixed_repo/task9_r11/build.conf",
+        "/home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/nvr_checks/B4/1796286961412914361/commit.spec"
+      ],
+      "exit": 0
+    },
+    {
+      "path": "/home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/builds/B4/export/linux-rpi.spec",
+      "sha256": "7a1d015e4485dbafe27fcbc52dec6552a3ed59fd36264c10ecbf9a834b205e58",
+      "nvr": "rpi4-linux-kernel-6.12.80-0",
+      "command": [
+        "perl",
+        "-I/usr/lib/build",
+        "-MBuild",
+        "-MBuild::Rpm",
+        "-MJSON",
+        "-e",
+        "my $c=Build::read_config(\"armv7l\",$ARGV[0]); die \"config\" unless $c; push @{$c->{macros}}, \"%define opensuse_bs 0\"; my $r=Build::Rpm::parse($c,$ARGV[1]); print encode_json({map {$_=>$r->{$_}} qw(name version release)});",
+        "/home/linhao/Toolchain/development/linux_kernel_optimization/temp/task31/fixed_repo/task9_r11/build.conf",
+        "/home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/builds/B4/export/linux-rpi.spec"
+      ],
+      "exit": 0
+    }
+  ]
+}

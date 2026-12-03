@@ -1,0 +1,65 @@
+[ 2054s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/fixdep.debug and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libsubcmd/fixdep.debug
+[ 2054s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/fixdep and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libsubcmd/fixdep
+[ 2054s] Provides: arm-rpi4-linux-kernel-devel-debuginfo = 6.12.80-0 arm-rpi4-linux-kernel-devel-debuginfo(armv7l-32) = 6.12.80-0
+[ 2054s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 2054s] Recommends: rpi4-linux-kernel-debugsource(armv7l-32) = 6.12.80-0
+[ 2054s] Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm
+[ 2058s] Wrote: /home/abuild/rpmbuild/SRPMS/rpi4-linux-kernel-6.12.80-0.src.rpm
+[ 2066s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/rpi4-linux-kernel-debugsource-6.12.80-0.armv7l.rpm
+[ 2073s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/arm-rpi4-linux-kernel-6.12.80-0.armv7l.rpm
+[ 2073s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/arm-rpi4-linux-kernel-modules-6.12.80-0.armv7l.rpm
+[ 2120s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/arm-rpi4-linux-kernel-devel-6.12.80-0.armv7l.rpm
+[ 2121s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/arm-rpi4-linux-kernel-headers-6.12.80-0.armv7l.rpm
+[ 2164s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/arm-rpi4-linux-kernel-devel-debuginfo-6.12.80-0.armv7l.rpm
+[ 2164s] Executing(%clean): /bin/sh -e /var/tmp/rpm-tmp.a9d6TI
+[ 2164s] + umask 022
+[ 2164s] + cd /home/abuild/rpmbuild/BUILD
+[ 2164s] + /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm
+[ 2165s] + cd rpi4-linux-kernel-6.12.80
+[ 2165s] + rm -rf /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm
+[ 2165s] + exit 0
+[ 2165s] ... checking for files with abuild user/group
+[ 2166s] 
+[ 2166s] linhao-linux finished "build linux-rpi.spec" at Thu Dec  3 09:17:14 UTC 2026.
+[ 2166s] 
+info: finished building rpi4-linux-kernel
+info: updating local repo
+info: *** Build Status Summary ***
+=== Total succeeded built packages: (1) ===
+info: generated html format report:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/builds/B4/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/index.html
+info: generated RPM packages can be found from local repo:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/builds/B4/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/RPMS
+info: generated source RPM packages can be found from local repo:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/builds/B4/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/SRPMS
+info: build logs can be found in:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/builds/B4/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/logs
+info: build roots located in:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/builds/B4/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.*
+	Command being timed: "/usr/bin/gbs -c /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/config/gbs_gcc.conf build -P tizen_unified_standard -A armv7l -B /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/v11/builds/B4/GBS-ROOT --threads 1 --define _smp_mflags -j4 --define _toolchain_override gcc --commit 349e6aee346ff96bc4d613fec88c759657f64fde"
+	User time (seconds): 3834.10
+	System time (seconds): 434.54
+	Percent of CPU this job got: 172%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 41:14.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2579104
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4570
+	Minor (reclaiming a frame) page faults: 174258067
+	Voluntary context switches: 11962464
+	Involuntary context switches: 134830
+	Swaps: 0
+	File system inputs: 4159392
+	File system outputs: 33852496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+COMMAND-EXIT kernel time=2026-12-03T17:17:16+08:00 exit=0 credential_seen=0
+
+RESULT=OK; GBS/time exit=0; active_or_residual=none
+BUILD-END kernel 2026-12-03T17:17:20+08:00 exit=0

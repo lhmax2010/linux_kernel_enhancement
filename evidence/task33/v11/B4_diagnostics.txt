@@ -1,0 +1,18 @@
+[    0s] Warning: spec file parser line 129: can't expand %(...)
+[    0s] Warning: spec file parser line 183: can't expand %(...)
+[   17s] setup-0.9-1.9                         ###############warning: /etc/profile created as /etc/profile.rpmnew
+[   44s] Warning: spec file parser line 129: can't expand %(...)
+[   44s] Warning: spec file parser line 183: can't expand %(...)
+[ 1006s] btf_encoder__tag_kfunc: failed to find kfunc 'bpf_lookup_user_key' in BTF
+[ 1006s] btf_encoder__tag_kfuncs: failed to tag kfunc 'bpf_lookup_user_key'
+[ 1680s] WARNING: /boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so is already stripped!
+[ 1704s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/boot/compressed/vmlinux
+[ 1705s] /usr/lib/rpm/debugedit: /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/resolve_btfids: DWARF version 5 unhandled
+[ 2012s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/boot/compressed/vmlinux
+[ 2054s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/boot/compressed/vmlinux.debug
+[ 2054s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.dbg.debug and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.raw.debug
+[ 2054s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.dbg and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/arch/arm/vdso/vdso.so.raw
+[ 2054s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/fixdep.debug and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libbpf/staticobjs/fixdep.debug
+[ 2054s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/fixdep and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libbpf/staticobjs/fixdep
+[ 2054s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/fixdep.debug and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/usr/lib/debug/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libsubcmd/fixdep.debug
+[ 2054s] warning: Duplicate build-ids /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/fixdep and /home/abuild/rpmbuild/BUILDROOT/rpi4-linux-kernel-6.12.80-0.arm/boot/kernel/devel/kernel-devel-arm-rpi4/tools/bpf/resolve_btfids/libsubcmd/fixdep
