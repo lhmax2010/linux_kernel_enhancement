@@ -1,0 +1,14 @@
+[
+  {
+    "file": "evidence/task33/B4_build_kernel_tail.txt",
+    "normalization": "trailing whitespace only; raw source retained under vendor_local/task33",
+    "before_sha256": "0abb49c088cc49e8734b43bde8816a6d336a94896b82e551d0b60dab0ba27de8",
+    "after_sha256": "83225dfd5ce4c145fb162fffa43de0f64e6aa38c5b00dd5d5fb90376d165f8cb"
+  },
+  {
+    "file": "evidence/task33/release_path_source_evidence.txt",
+    "normalization": "trailing whitespace only; raw source retained under vendor_local/task33",
+    "before_sha256": "e5b42ceea007492a8d8f9df32434b6ec5f3a586d075244e2e774a04213f91dab",
+    "after_sha256": "9a38df204a173a97357943afbdb919a2be99540e7e2e37b7ea6921d34e14cba9"
+  }
+]

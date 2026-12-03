@@ -1,0 +1,14 @@
+[
+  {
+    "git_show": ":packaging/linux-rpi.spec",
+    "release": [
+      "Release: 0"
+    ]
+  },
+  {
+    "git_show": "f0d1967a8ab6f71401ee9734c1ba74f1928dca46:packaging/linux-rpi.spec",
+    "release": [
+      "Release: 0.lko31c"
+    ]
+  }
+]

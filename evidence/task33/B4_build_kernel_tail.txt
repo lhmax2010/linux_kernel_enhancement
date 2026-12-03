@@ -1,0 +1,81 @@
+BUILD-START kernel 2026-12-03T15:07:43+08:00
+SOURCE=/home/linhao/Toolchain/development/linux_kernel_optimization/linux-rpi
+COMMIT=f0d1967a8ab6f71401ee9734c1ba74f1928dca46
+COMMAND=/usr/bin/env HOME=/home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/gbs-home GIT_CONFIG_NOSYSTEM=1 GBP_CONF_FILES=/home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/gbs-home/.gbp.conf /usr/bin/time -v /usr/bin/gbs -c /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/config/gbs_gcc.conf build -P tizen_unified_standard -A armv7l -B /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT --threads 1 --define _smp_mflags\ -j4 --define _toolchain_override\ gcc --commit f0d1967a8ab6f71401ee9734c1ba74f1928dca46
+info: generate repositories ...
+info: start building packages from: /home/linhao/Toolchain/development/linux_kernel_optimization/linux-rpi (git)
+2026-12-02 23:07 -0800
+gbs 2.1.1
+info: prepare sources...
+info: start export source from: /home/linhao/Toolchain/development/linux_kernel_optimization/linux-rpi ...
+info: tracking branch: origin/upstream -> upstream
+info: Generating patches from git (v6.12.80..f0d1967a8ab6f71401ee9734c1ba74f1928dca46)
+info: Squashing commits 00d7934..705e54d into one monolithic diff
+info: linux-kernel-6.12.80.tar.xz does not exist, creating from 'v6.12.80'
+info: package files have been exported to:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/sources/tizen_unified_standard/rpi4-linux-kernel-6.12.80-0
+info: retrieving repo metadata...
+info: parsing package data...
+info: building repo metadata ...
+info: resolving skipped packages ...
+info: package dependency resolving ...
+info: there is no circle in 1 packages
+info: *** [1/1] building rpi4-linux-kernel-6.12.80-0.lko31c armv7l tizen_unified_standard (worker: 0) ***
+logging output to /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/.build.log...
+[    0s] on X86_64, no limit mem size
+[    0s] Using BUILD_ROOT=/home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0
+[    0s] Using BUILD_ARCH=armv7l:armv7el:armv6l:armv5tejl:armv5tel:armv5l:armv4tl:armv4l:armv3l:noarch
+[    0s]
+[    0s]
+[    0s] linhao-linux started "build linux-rpi.spec" at Thu Dec  3 07:12:54 UTC 2026.
+[    0s]
+[    0s]
+[    0s] /usr/bin/build: line 1215: cd: /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/sources/tizen_unified_standard/rpi4-linux-kernel-6.12.80-0.lko31c: No such file or directory
+[    0s] linux-rpi.spec is empty.  This should not happen...
+[    0s]
+[    0s] linhao-linux failed "build linux-rpi.spec" at Thu Dec  3 07:12:54 UTC 2026.
+[    0s]
+warning: build failed, Leaving the logs in /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/logs/fail/rpi4-linux-kernel-6.12.80-0.lko31c/log.txt
+info: *** Build Status Summary ***
+=== the following packages failed to build due to rpmbuild issue (1) ===
+rpi4-linux-kernel: /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/logs/fail/rpi4-linux-kernel-6.12.80-0.lko31c/log.txt
+=== Total succeeded built packages: (0) ===
+info: generated html format report:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/index.html
+info: generated RPM packages can be found from local repo:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/RPMS
+info: generated source RPM packages can be found from local repo:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/SRPMS
+info: build logs can be found in:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/repos/tizen_unified_standard/armv7l/logs
+info: build roots located in:
+     /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.*
+error: <gbs>some packages failed to be built
+Command exited with non-zero status 1
+	Command being timed: "/usr/bin/gbs -c /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/config/gbs_gcc.conf build -P tizen_unified_standard -A armv7l -B /home/linhao/Toolchain/development/linux_kernel_optimization/vendor_local/task33/builds/B4/GBS-ROOT --threads 1 --define _smp_mflags -j4 --define _toolchain_override gcc --commit f0d1967a8ab6f71401ee9734c1ba74f1928dca46"
+	User time (seconds): 317.93
+	System time (seconds): 8.74
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:11.88
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 799576
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 42
+	Minor (reclaiming a frame) page faults: 578550
+	Voluntary context switches: 658803
+	Involuntary context switches: 3222
+	Swaps: 0
+	File system inputs: 42728
+	File system outputs: 3687800
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+COMMAND-EXIT kernel time=2026-12-03T15:12:55+08:00 exit=1 credential_seen=0
+
+RESULT=FAILED; GBS/time exit=1; active_or_residual=none
+BUILD-END kernel 2026-12-03T15:12:55+08:00 exit=1

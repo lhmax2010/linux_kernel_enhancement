@@ -1,0 +1,126 @@
+/usr/bin/depanneur:92: #my $style = "tar";              # use pre-export source
+/usr/bin/depanneur:93: my $clean = 0;                  # clean build root for building if $clean == 1
+/usr/bin/depanneur:94: my $binarylist = "";            # packages binay list to be built
+/usr/bin/depanneur:95: my $binary_from_file = "";      # file contains binary rpms to be built
+/usr/bin/depanneur:96: my $commit = "HEAD";            # store the commit_ID used to be built
+/usr/bin/depanneur:97: my $spec_commit = "";           # store the commit_ID used for get spec files
+/usr/bin/depanneur:98: my $includeall = 0;             # build all content of including uncommitted and
+/usr/bin/depanneur:784: sub gbs_export {
+/usr/bin/depanneur:785:     my ($base, $spec, $packaging_dir, $upstream_branch, $upstream_tag, $out_dir) = @_;
+/usr/bin/depanneur:786:     my @args = ();
+/usr/bin/depanneur:787:     my $cmd;
+/usr/bin/depanneur:788:     push @args, "gbs";
+/usr/bin/depanneur:789:     push @args, "--debug" if ($debug);
+/usr/bin/depanneur:790:     push @args, "export";
+/usr/bin/depanneur:791:     push @args, "'$base'";
+/usr/bin/depanneur:792:     push @args, "-o '$out_dir'";
+/usr/bin/depanneur:793:     push @args, "--outdir-directly";
+/usr/bin/depanneur:794:     push @args, "--spec $spec";
+/usr/bin/depanneur:795:     if ($includeall == 1) {
+/usr/bin/depanneur:796:         push @args, "--include-all";
+/usr/bin/depanneur:797:     } else {
+/usr/bin/depanneur:798:         push @args, "--commit=$commit";
+/usr/bin/depanneur:799:     }
+/usr/bin/depanneur:928:     foreach my $spec (@spec_list) {
+/usr/bin/depanneur:929:         my $spec_file = basename($spec);
+/usr/bin/depanneur:930:
+/usr/bin/depanneur:931:         if ($includeall == 0 || $spec_commit ne "") {
+/usr/bin/depanneur:932:             # create temp directory and clean it autoly
+/usr/bin/depanneur:933:             my $tmp_dir = abs_path(tempdir(CLEANUP=>1));
+/usr/bin/depanneur:934:             my $tmp_spec = "$tmp_dir/$spec_file";
+/usr/bin/depanneur:935:             my $without_base;
+/usr/bin/depanneur:936:             # \Q and \E to keep the raw string not be escaped
+/usr/bin/depanneur:937:             $spec =~ s!\Q$base/\E!!;
+/usr/bin/depanneur:938:             $without_base = $spec;
+/usr/bin/depanneur:939:             if (my_system("cd '$base'; git show $spec_commit:$without_base >'$tmp_spec' 2>/dev/null") != 0) {
+/usr/bin/depanneur:940:                 warning("failed to checkout spec file from commit: $spec_commit:$without_base");
+/usr/bin/depanneur:941:                 return;
+/usr/bin/depanneur:942:             }
+/usr/bin/depanneur:943:             $spec = $tmp_spec;
+/usr/bin/depanneur:944:         }
+/usr/bin/depanneur:945:
+/usr/bin/depanneur:946:         # parser the spec file
+/usr/bin/depanneur:947:         my $pack = Build::Rpm::parse($config, $spec);
+/usr/bin/depanneur:948:         if (! exists $pack->{name} || ! exists $pack->{version} || ! exists $pack->{release}) {
+/usr/bin/depanneur:949:             debug("failed to parse spec file: $spec, name,version,release fields must be present");
+/usr/bin/depanneur:950:             return;
+/usr/bin/depanneur:951:         }
+/usr/bin/depanneur:952:         my $pkg_name = $pack->{name};
+/usr/bin/depanneur:953:         my $pkg_version = $pack->{version};
+/usr/bin/depanneur:954:         my $pkg_release = $pack->{release};
+/usr/bin/depanneur:955:         my $cache_key = "$pkg_name-$pkg_version-$pkg_release";
+/usr/bin/depanneur:985:                 # Same operation as it in write_cache()
+/usr/bin/depanneur:986:                 my $src_rpm = "$srpm_repo_path/$cache_key.src.rpm";
+/usr/bin/depanneur:987:                 if (-f "$src_rpm") {
+/usr/bin/depanneur:988:                     my_system("rm -f '$src_rpm'");
+/usr/bin/depanneur:989:                 }
+/usr/bin/depanneur:990:
+/usr/bin/depanneur:991:             } else {
+/usr/bin/depanneur:992:                 # if it's failed to write cache
+/usr/bin/depanneur:993:                 unless (write_cache($cache_key, $val, $base, $spec_file, $packaging_dir, $upstream_branch, $upstream_tag)) {
+/usr/bin/depanneur:994:                     clean_cache($cache_key);
+/usr/bin/depanneur:995:                     debug("$pkg_name was not exported correctly");
+/usr/bin/depanneur:996:                     return;
+/usr/bin/depanneur:997:                 }
+/usr/bin/depanneur:998:             }
+/usr/bin/depanneur:999:             $source_cache{"$base:$current_rev"} = "$pkg_path/$cache_key";
+/usr/bin/depanneur:1000:         }
+/usr/bin/depanneur:1001:
+/usr/bin/depanneur:1002:         # check whether it's really successful to export
+/usr/bin/depanneur:1003:         if ( -e "$pkg_path/$cache_key/$spec_file" ){
+/usr/bin/depanneur:1004:             # prepare to build the packages had been exported
+/usr/bin/depanneur:1005:             my $pack;
+/usr/bin/depanneur:1006:             $pack->{'filename'} = "$pkg_path/$cache_key/$spec_file";
+/usr/bin/depanneur:1007:             $pack->{'project_base_path'} = $base;
+/usr/bin/depanneur:1008:             push @packs_arr, $pack;
+/usr/bin/depanneur:1044:         } else {
+/usr/bin/depanneur:1045:             $spec = $spec_ref;
+/usr/bin/depanneur:1046:         }
+/usr/bin/depanneur:1047:         my $pack = Build::Rpm::parse($config, $spec);
+/usr/bin/depanneur:1048:         # check arch whether be supported in spec file
+/usr/bin/depanneur:1049:         if ( ( $pack->{'exclarch'} ) &&  ( ! grep $_ eq $archs[0], @{$pack->{'exclarch'}} ) ) {
+/usr/bin/depanneur:1050:             warning($pack->{name} . ": build arch not compatible: " . join(" ", @{$pack->{'exclarch'}}));
+/usr/bin/depanneur:1051:             next;
+/usr/bin/depanneur:1052:         }
+/usr/bin/depanneur:1053:         if ( ( $pack->{'badarch'} ) &&  ( grep $_ eq $archs[0], @{$pack->{'badarch'}} ) ) {
+/usr/bin/depanneur:1054:             warning($pack->{name} . ": build arch not compatible: " . join(" ", @{$pack->{'badarch'}}));
+/usr/bin/depanneur:1055:             next;
+/usr/bin/depanneur:1056:         }
+/usr/bin/depanneur:1057:         my $name = $pack->{name};
+/usr/bin/depanneur:1058:         my $version = $pack->{version};
+/usr/bin/depanneur:1059:         my $release = $pack->{release};
+/usr/bin/depanneur:2016:     my ($name, $thread, $index) = @_;
+/usr/bin/depanneur:2017:     use vars qw(@package_repos);
+/usr/bin/depanneur:2018:
+/usr/bin/depanneur:2019:     my $version = $to_build{$name}->{version};
+/usr/bin/depanneur:2020:     my $release = $to_build{$name}->{release};
+/usr/bin/depanneur:2021:     my $spec_name = basename($to_build{$name}->{filename});
+/usr/bin/depanneur:2022:     my $pkg_path = "$build_root/local/sources/$dist/$name-$version-$release";
+/usr/bin/depanneur:2023:     my $srpm_filename = "";
+/usr/bin/build:1212:     #
+/usr/bin/build:1213:     # first setup building directory...
+/usr/bin/build:1214:     #
+/usr/bin/build:1215:     cd "$SRCDIR"
+/usr/bin/build:1216:     if ! test -s "$RECIPEFILE" ; then
+/usr/bin/build:1217: 	 echo "$RECIPEFILE is empty.  This should not happen..."
+/usr/bin/build:1218: 	 cleanup_and_exit 1
+/usr/bin/build:1219:     fi
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:647:     # Extra depanneur special command options
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:648:     cmd += prepare_depanneur_opts(args)
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:649:
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:650:     # Extra options for gbs export
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:651:     if args.include_all:
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:652:         cmd += ['--include-all']
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:653:     if args.commit:
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:654:         cmd += ['--commit=%s' % args.commit]
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:655:
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:676:         cmd += [('--define="%s"' % i) for i in args.define]
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:677:     if args.spec:
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:678:         cmd += ['--spec=%s' % args.spec]
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:679:
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:680:     # Determine if we're on devel branch
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:681:     orphan_packaging = configmgr.get('packaging_branch', 'orphan-devel')
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:682:     if orphan_packaging:
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:683:         cmd += ['--spec-commit=%s' % orphan_packaging]
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:684:
+/usr/lib/python3/dist-packages/gitbuildsys/cmd_build.py:685:     return cmd

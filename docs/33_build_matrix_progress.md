@@ -1,6 +1,6 @@
 # 任务33：r13落地、离线分析与构建门槛
 
-本轮未连接开发板、未推Gerrit、未触发构建，也没有删除目录或向进程发信号。
+以下认证停止为上一轮历史记录；本轮续跑结果见文末。两轮均未连接开发板、未推Gerrit、未删除目录或向进程发信号。
 
 ## A：输入与落地
 
@@ -25,3 +25,36 @@
 公开层随本报告推送main；内部PM文件、落地与分析材料做本机SHA核对快照，回执存`vendor_local/task33/backup_receipt.json`。这是本机备份，不声称存在异地副本。恢复入口为RULES、STATUS、PM交接/决策/索引、T33任务单及本地回执。
 
 全部构建结束后应由用户删除临时`/etc/sudoers.d/lko-tmp`；代理不修改该文件。
+
+## 恢复认证后的执行记录：连续同因失败停止
+
+用户重新确认认证后，先在固定窗格C-u并检查SUDO_OK。初读因终端自动折行未识别完整命令；用`capture-pane -J`回读同一次结果确认SUDO_OK后立即启动B4，没有重新索要认证。后续启动器使用完整行和唯一命令标记，避免陈旧结果及折行误判。窗格内容没有保存或转述。见[本次认证回读结果](../evidence/task33/auth_B4_joined_readback.json)。
+
+B4预检和导出审计OK；GBS阶段退出1，未进入编译、没有RPM或最终映像。退出后无残留。随后按任务单继续下一格，认证通过后立即启动；再次同因失败，遂停止其余格。内部矩阵尝试1/6、成功0/6，其余未启动，详情只留本地。
+
+### B4结果
+
+|项|结果|
+|---|---|
+|预检|OK，39秒|
+|导出与审计|OK，425秒|
+|GBS阶段|FAILED，退出1，312秒；没有开始编译|
+|总墙钟|776秒（12分56秒，含预检与导出审计）|
+|df可用空间前→后|435,216,093,184 → 431,092,400,128 B（405.327 → 401.486 GiB）|
+|失败根占用|156,831,744 B；这是失败尝试目录，不是完整构建根|
+|最终配置、段、zImage、模块ALLOC、.cmd|N/A，未生成|
+|RPM|0个|
+
+共享文件系统的df变化不能全部归给本次构建；也不能把失败根占用视为完整构建所需空间。原始记录：[status](../evidence/task33/B4_status.txt)、[time -v](../evidence/task33/B4_time_v.json)、[结构化结果](../evidence/task33/B4_attempt_result.json)、[失败日志](../evidence/task33/B4_build_kernel_tail.txt)。
+
+### 根因：预扫描与导出的spec来源不同
+
+本次准备把统一后缀同时用于RPM `Release: 0.lko31c`和内核`LOCALVERSION=-lko31c`，沿用了从主工作树用`--commit`指定其他提交的方式，却遗漏了预扫描spec来源的一致性检查。
+
+已安装`/usr/bin/depanneur:97`默认`spec_commit`为空；`:939`执行`git show $spec_commit:<spec>`，即读取当前索引，得到`Release: 0`；`:947–955`由它生成导出目录名。`:793、798`又用`--outdir-directly`及`--commit`导出目标提交，其spec为`0.lko31c`。`:1047、1057–1059`重新读取导出spec，`:2022`据新NVR构造构建目录；`/usr/bin/build:1215–1218`无法进入不存在的目录并退出。
+
+证据：[索引与目标提交](../evidence/task33/release_index_vs_commit.json)、[工具源码行号](../evidence/task33/release_path_source_evidence.txt)。这是启动准备缺陷，不是内核源码、编译器或配置的编译失败；单独解析目标spec能正确得到`0.lko31c`，并非Release被解析器截断。
+
+下一轮建议：用与目标提交一致的独立工作树作为GBS工作目录，使预扫描索引和导出提交的Name/Version/Release一致，主工作树保持不变；在构建前增加该一致性断言。此建议尚未执行，未改名已导出的目录、未改系统工具、未重跑失败格。
+
+本轮两次尝试均已自然结束，无残留进程组或task33挂载。O部分沿用已完成结果，无补采。新备份回执仍在`vendor_local/task33/backup_receipt.json`，此前快照保留。当前构建已停止，请用户删除临时`/etc/sudoers.d/lko-tmp`；后续尝试由PM安排。
