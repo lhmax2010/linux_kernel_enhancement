@@ -1,0 +1,8 @@
+file	bytes	sha256	header
+arm-rpi4-linux-kernel-6.12.80-0.armv7l.rpm	17607032	cdbc406d038d432c78f7fb5f6e4a58df43cd9d75c71460d58c8a88c1e8a42080	arm-rpi4-linux-kernel	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#f7e9cb42154d713b0fcc8f119715326bd3c784e7
+arm-rpi4-linux-kernel-devel-6.12.80-0.armv7l.rpm	112445252	521c8707245f8cd8ca598f1a05c50c79b8ef1128e7e1d9f7d00d21da76b52e72	arm-rpi4-linux-kernel-devel	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#f7e9cb42154d713b0fcc8f119715326bd3c784e7
+arm-rpi4-linux-kernel-devel-debuginfo-6.12.80-0.armv7l.rpm	75557124	d89e91cc9848c6471dd7d552b6c449bc1b4ed6765d11bebaf4ac0e8301de0360	arm-rpi4-linux-kernel-devel-debuginfo	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#f7e9cb42154d713b0fcc8f119715326bd3c784e7
+arm-rpi4-linux-kernel-headers-6.12.80-0.armv7l.rpm	1475100	758d31b9aa3dc19c77ff555d13543499c65de31dacb2083a40e96dbb4091cc8d	arm-rpi4-linux-kernel-headers	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#f7e9cb42154d713b0fcc8f119715326bd3c784e7
+arm-rpi4-linux-kernel-modules-6.12.80-0.armv7l.rpm	729272	7d8316ff6a595ba4b01013612d8a117c33e446602c0da1f18640f35706ba1d2b	arm-rpi4-linux-kernel-modules	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#f7e9cb42154d713b0fcc8f119715326bd3c784e7
+rpi4-linux-kernel-debugsource-6.12.80-0.armv7l.rpm	18386820	66cd38b05943e29fbbebc50872dfe6dd0662f93b50694c72d3f63ab703c13ff7	rpi4-linux-kernel-debugsource	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#f7e9cb42154d713b0fcc8f119715326bd3c784e7
+rpi4-linux-kernel-6.12.80-0.src.rpm	156386105	51370e2ef52dfdbee9fc6cd1ab007e82125f939df87a512d93769d978b64ea21	rpi4-linux-kernel	0	6.12.80-0	armv7l	0	platform/kernel/linux-rpi#f7e9cb42154d713b0fcc8f119715326bd3c784e7

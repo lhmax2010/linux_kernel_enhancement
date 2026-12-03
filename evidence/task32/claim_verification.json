@@ -1,0 +1,521 @@
+[
+  {
+    "item": 1,
+    "verdict": "成立",
+    "conclusion": "MGLRU 开启且超过软限制时，memcg1_update_tree 调用 lru_gen_soft_reclaim；后者把 memcg 移到 MEMCG_LRU_HEAD。它改变全局回收次序，不是旧软限制树的直接扫描。",
+    "evidence": [
+      {
+        "file": "mm/memcontrol-v1.c",
+        "lines": [
+          210,
+          211,
+          212
+        ],
+        "excerpt": "210: \tif (lru_gen_enabled()) {\n211: \t\tif (soft_limit_excess(memcg))\n212: \t\t\tlru_gen_soft_reclaim(memcg, nid);",
+        "quoted": true
+      },
+      {
+        "file": "mm/vmscan.c",
+        "lines": [
+          4301,
+          4302,
+          4303
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 2,
+    "verdict": "成立",
+    "conclusion": "低层 zone 对上层累计 managed_pages 除以本层 ratio；ratio 降低会增大保护页数，ratio=0 或本层无 managed 页时清零。保护不是分配出去的占用。",
+    "evidence": [
+      {
+        "file": "mm/page_alloc.c",
+        "lines": [
+          6098,
+          6099,
+          6100
+        ],
+        "excerpt": "6098: \t\t\tint ratio = sysctl_lowmem_reserve_ratio[i];\n6099: \t\t\tbool clear = !ratio || !zone_managed_pages(zone);\n6100: \t\t\tunsigned long managed_pages = 0;",
+        "quoted": true
+      },
+      {
+        "file": "mm/page_alloc.c",
+        "lines": [
+          6105
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "mm/page_alloc.c",
+        "lines": [
+          6107,
+          6108,
+          6110
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 3,
+    "verdict": "成立",
+    "conclusion": "STRICT_KERNEL_RWX 与 DEBUG_ALIGN_RODATA 分别引入 section 对齐；后者依赖前者，并明确说明增加非执行保护可能浪费填充空间。",
+    "evidence": [
+      {
+        "file": "arch/arm/kernel/vmlinux.lds.S",
+        "lines": [
+          55,
+          56,
+          57
+        ],
+        "excerpt": "55: #ifdef CONFIG_STRICT_KERNEL_RWX\n56: \t. = ALIGN(1<<SECTION_SHIFT);\n57: #endif",
+        "quoted": true
+      },
+      {
+        "file": "arch/arm/kernel/vmlinux.lds.S",
+        "lines": [
+          67,
+          68,
+          69
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "arch/arm/mm/Kconfig",
+        "lines": [
+          1125,
+          1126,
+          1127
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "arch/arm/mm/Kconfig",
+        "lines": [
+          1133,
+          1134,
+          1135
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 4,
+    "verdict": "部分成立",
+    "conclusion": "ARM_LPAE 的默认调用按 max_pfn > arm_dma_pfn_limit 判断；但“仅在”过于绝对：swiotlb=force 可绕过无地址限制的早退，noforce 可禁用。没有启动参数证据不能断言实际分配。",
+    "evidence": [
+      {
+        "file": "arch/arm/mm/init.c",
+        "lines": [
+          273,
+          274,
+          275
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "kernel/dma/swiotlb.c",
+        "lines": [
+          364,
+          365,
+          366
+        ],
+        "excerpt": "364: \tif (!addressing_limit && !swiotlb_force_bounce)\n365: \t\treturn;\n366: \tif (swiotlb_force_disable)",
+        "quoted": true
+      },
+      {
+        "file": "kernel/dma/swiotlb.c",
+        "lines": [
+          199,
+          200,
+          202
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 5,
+    "verdict": "成立（启动时点）",
+    "conclusion": "Memory 行 reserved=physpages−totalram_pages−totalcma_pages；尚未释放的 init 与 initrd 在该启动时点属于保留内存，随后释放会变化，不是稳态 reserved 常数。",
+    "evidence": [
+      {
+        "file": "mm/mm_init.c",
+        "lines": [
+          2624,
+          2625,
+          2626
+        ],
+        "excerpt": "2624: \t\t(init_data_size + init_code_size) / SZ_1K, bss_size / SZ_1K,\n2625: \t\tK(physpages - totalram_pages() - totalcma_pages),\n2626: \t\tK(totalcma_pages)",
+        "quoted": true
+      },
+      {
+        "file": "arch/arm/mm/init.c",
+        "lines": [
+          186,
+          187,
+          189
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "init/main.c",
+        "lines": [
+          1489,
+          1490,
+          1491
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "arch/arm/mm/init.c",
+        "lines": [
+          485,
+          486,
+          487
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 6,
+    "verdict": "成立",
+    "conclusion": "account_freepages 更新 NR_FREE_PAGES；从 buddy 取出补充 PCP 已扣账，PCP 自己入出只改 pcp->count，故 MemFree 不包含这些尚在 PCP 的页。不要将 PCP 空闲计为已用实体。",
+    "evidence": [
+      {
+        "file": "mm/page_alloc.c",
+        "lines": [
+          688,
+          689,
+          691
+        ],
+        "excerpt": "688: \tif (is_migrate_isolate(migratetype))\n689: \t\treturn;\n691: \t__mod_zone_page_state(zone, NR_FREE_PAGES, nr_pages);",
+        "quoted": true
+      },
+      {
+        "file": "mm/page_alloc.c",
+        "lines": [
+          2694,
+          2695,
+          2696
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "mm/page_alloc.c",
+        "lines": [
+          3098,
+          3099,
+          3100
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "fs/proc/meminfo.c",
+        "lines": [
+          61
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 7,
+    "verdict": "成立",
+    "conclusion": "ARM CALL/JUMP24 对 Thumb 地址返回 ENOEXEC；Thumb 的函数目标必须为 Thumb；同 ISA 的 THM_CALL/JUMP24 越界可经 PLT，PLT 不是跨 ISA 许可。",
+    "evidence": [
+      {
+        "file": "arch/arm/kernel/module.c",
+        "lines": [
+          130,
+          131,
+          133
+        ],
+        "excerpt": "130: \t\t\tif (sym->st_value & 3) {\n131: \t\t\t\tpr_err(\"%s: section %u reloc %u sym '%s': unsupported interworking call (ARM -> Thumb)\\n\",\n133: \t\t\t\treturn -ENOEXEC;",
+        "quoted": true
+      },
+      {
+        "file": "arch/arm/kernel/module.c",
+        "lines": [
+          282,
+          283,
+          284
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "arch/arm/kernel/module.c",
+        "lines": [
+          319,
+          320,
+          323
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 8,
+    "verdict": "部分成立",
+    "conclusion": "legacy/PM freezer 的 refrigerator 不以 SIGKILL pending 为退出条件，OOM 通过 TIF_MEMDIE 和 __thaw_task 解冻。不能泛化为所有 freezer：cgroup v2 的 do_freezer_trap 使用可中断等待并先排除致命信号。",
+    "evidence": [
+      {
+        "file": "kernel/freezer.c",
+        "lines": [
+          80,
+          81,
+          82
+        ],
+        "excerpt": "80: \t\tspin_lock_irq(&freezer_lock);\n81: \t\tfreeze = freezing(current) && !(check_kthr_stop && kthread_should_stop());\n82: \t\tspin_unlock_irq(&freezer_lock);",
+        "quoted": true
+      },
+      {
+        "file": "kernel/freezer.c",
+        "lines": [
+          43,
+          44,
+          47
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "mm/oom_kill.c",
+        "lines": [
+          775,
+          776,
+          781
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "kernel/signal.c",
+        "lines": [
+          2594,
+          2595,
+          2596
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "kernel/signal.c",
+        "lines": [
+          2600,
+          2601,
+          2602
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 9,
+    "verdict": "成立",
+    "conclusion": "writeback 与 recompress 共用 pp_in_progress 原子互斥；recompress 支持 type/threshold/max_pages/algo/priority，而无 page_index 选择且遍历全部槽位。写回成功后槽已失效或不再 IDLE 会跳到 next，绕过预算扣减，故预算不是硬介质写入量。",
+    "evidence": [
+      {
+        "file": "drivers/block/zram/zram_drv.c",
+        "lines": [
+          648,
+          649,
+          650
+        ],
+        "excerpt": "648: \t/* Do not permit concurrent post-processing actions. */\n649: \tif (atomic_xchg(&zram->pp_in_progress, 1)) {\n650: \t\tup_read(&zram->init_lock);",
+        "quoted": true
+      },
+      {
+        "file": "drivers/block/zram/zram_drv.c",
+        "lines": [
+          1922,
+          1923,
+          1924
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "drivers/block/zram/zram_drv.c",
+        "lines": [
+          1954,
+          1955,
+          1956
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "drivers/block/zram/zram_drv.c",
+        "lines": [
+          755,
+          756,
+          759
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "drivers/block/zram/zram_drv.c",
+        "lines": [
+          768,
+          769,
+          770
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 10,
+    "verdict": "成立（普通 PTE 路径）",
+    "conclusion": "MADV_COLD 调用 folio_deactivate；MADV_PAGEOUT 的普通 PTE 遍历先跳过非 LRU 或 mapcount 不等于页数的 folio，避免影响共享映射。并不保证所有物理页都能回收。",
+    "evidence": [
+      {
+        "file": "mm/madvise.c",
+        "lines": [
+          512,
+          513,
+          514
+        ],
+        "excerpt": "512: \t\tif (!folio_test_lru(folio) ||\n513: \t\t    folio_mapcount(folio) != folio_nr_pages(folio))\n514: \t\t\tcontinue;",
+        "quoted": true
+      },
+      {
+        "file": "mm/madvise.c",
+        "lines": [
+          540,
+          541,
+          543
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 11,
+    "verdict": "部分成立（需区分 fault 上下文）",
+    "conclusion": "swap 预读新页先进入 swapcache，再 folio_add_lru；在普通 fault 上下文且非 PF_MEMALLOC 时会标 active，进 MGLRU 最年轻代。不能简单声称预读总进最老代；非 fault/未 active 页依 min_seq 与代数走最老或次老，workingset refault 也可能影响状态。",
+    "evidence": [
+      {
+        "file": "mm/swap_state.c",
+        "lines": [
+          527,
+          528,
+          531
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "mm/swap_state.c",
+        "lines": [
+          684,
+          685,
+          690
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "mm/swap.c",
+        "lines": [
+          510,
+          511,
+          512
+        ],
+        "excerpt": "510: \tif (lru_gen_enabled() && !folio_test_unevictable(folio) &&\n511: \t    lru_gen_in_fault() && !(current->flags & PF_MEMALLOC))\n512: \t\tfolio_set_active(folio);",
+        "quoted": true
+      },
+      {
+        "file": "include/linux/mm_inline.h",
+        "lines": [
+          246,
+          247,
+          248
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "include/linux/mm_inline.h",
+        "lines": [
+          251,
+          252,
+          253
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "include/linux/mm_inline.h",
+        "lines": [
+          254,
+          255
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "item": 12,
+    "verdict": "成立（有配置及边界条件）",
+    "conclusion": "free_unused_memmap 释放 bank 间空洞对应的 memmap；要求 HAVE_ARCH_PFN_VALID 且非 SPARSEMEM_VMEMMAP，按 pageblock/section 对齐，不能推广为所有 no-map 与零头都释放。",
+    "evidence": [
+      {
+        "file": "mm/memblock.c",
+        "lines": [
+          2078,
+          2079,
+          2080
+        ],
+        "excerpt": "2078: \tif (!IS_ENABLED(CONFIG_HAVE_ARCH_PFN_VALID) ||\n2079: \t    IS_ENABLED(CONFIG_SPARSEMEM_VMEMMAP))\n2080: \t\treturn;",
+        "quoted": true
+      },
+      {
+        "file": "mm/memblock.c",
+        "lines": [
+          2099,
+          2100,
+          2106
+        ],
+        "excerpt": "",
+        "quoted": false
+      },
+      {
+        "file": "mm/memblock.c",
+        "lines": [
+          2113,
+          2114,
+          2119
+        ],
+        "excerpt": "",
+        "quoted": false
+      }
+    ]
+  }
+]

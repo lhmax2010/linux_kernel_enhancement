@@ -1,0 +1,102 @@
+{
+  "B3": "BUILD_OK_EQUIVALENCE_FAILED",
+  "B4": "NOT_STARTED_B3_GATE",
+  "source_commit": "f7e9cb42154d713b0fcc8f119715326bd3c784e7",
+  "source_branch": "lko/t31m-v0-identity",
+  "reference": "task9 base01",
+  "same_root_noinit": true,
+  "toolchain": "Clang/LLD 22.1.8",
+  "installed_packages_identical_B2_B3": true,
+  "config_identical": true,
+  "config_sha256": "62e3b8512d8bd4a336410a9468afd8c1ed338b9030dc69c754dbccf888617ba5",
+  "start_UTC": "2026-12-03T04:08:49Z",
+  "end_UTC": "2026-12-03T04:50:06Z",
+  "total_wall_seconds": 2477,
+  "export_wall": "5:22.80",
+  "export_peak_rss_KiB": 796416,
+  "gbs_wall": "35:07.00",
+  "gbs_peak_rss_KiB": 2574448,
+  "scope_limits": {
+    "CPUQuota": "400%",
+    "MemoryMax": "8G",
+    "nice": 10,
+    "ionice": 3
+  },
+  "df_start_available_bytes": 473436753920,
+  "df_end_available_bytes": 473220440064,
+  "alloc_sections": 37,
+  "byte_identical_sections": 24,
+  "different_sections": [
+    ".BTF",
+    ".BTF_ids",
+    ".data",
+    ".init.arch.info",
+    ".init.data",
+    ".init.proc.info",
+    ".init.text",
+    ".notes",
+    ".rodata",
+    ".text",
+    "__ksymtab",
+    "__ksymtab_gpl",
+    "__param"
+  ],
+  "unexpected_different_sections": [
+    ".data",
+    ".init.arch.info",
+    ".init.data",
+    ".init.proc.info",
+    ".init.text",
+    ".rodata",
+    ".text",
+    "__ksymtab",
+    "__ksymtab_gpl",
+    "__param"
+  ],
+  "symbol_count_each": 113193,
+  "symbol_name_size_differences": 0,
+  "cmd_comparison": {
+    "C": 20,
+    "assembly": 78,
+    "differences": 0,
+    "new_assembly": 0
+  },
+  "BTF": {
+    "left": {
+      "types": 145996,
+      "type_bytes": 3736752,
+      "string_bytes": 2741598
+    },
+    "right": {
+      "types": 145995,
+      "type_bytes": 3736728,
+      "string_bytes": 2741598
+    },
+    "iterations": 8,
+    "stable_classes": 145997,
+    "unordered_type_graph_and_multiplicity_equal": false,
+    "different_classes": 1,
+    "method": "joint monotonic partition refinement of named metadata and ordered typed-reference edges; type counts retained; string offsets/type IDs ignored",
+    "limitations": "Compares recursive type semantics by bisimulation, not arbitrary graph-isomorphism or BTF encoder determinism."
+  },
+  "active_or_residual": "none",
+  "credential_seen": 0,
+  "root_size": {
+    "lower_bound": 6289084416,
+    "exit": 1,
+    "note": "unreadable paths; not accepted for B4 gate"
+  },
+  "measurement": {
+    "resident_section_sum": 35629269,
+    "resident_span": 40217744,
+    "init_span": 2097152,
+    "span_minus_resident": 4588475,
+    "module_count": 52,
+    "module_build_file_bytes": 29326052,
+    "module_alloc_sum": 1412332,
+    "zimage_bytes": 14906432,
+    "zimage_sha256": "96d5cc65b15013e58ec58cf3324aaff374b68fe1419c229940ab2b3a574f1288",
+    "retained_cmd_count": 6518
+  },
+  "decision": "STOP; no B4, no rerun, no equivalence.OK for B3. Identified temporary weak version-string change is not a waiver."
+}

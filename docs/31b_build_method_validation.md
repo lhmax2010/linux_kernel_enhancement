@@ -125,3 +125,47 @@ B2于2026-12-02 14:46:47 UTC启动、16:00:55 UTC完成（原始日志使用Asia
 |B4|N/A|N/A|未启动|
 
 本轮未删除目录；df变化属于共享文件系统，不能归为本任务释放。普通用户du遇到root、var/cache/ldconfig、usr/share/upgrade三个不可读目录，当前根占用只取得下界6289244160B（5.857GiB），不能作为完整S或B4空间门槛。未为此增加sudo操作。构建警告原文与结束状态见[evidence/task31b_cont2](../evidence/task31b_cont2/B2_summary.json)。
+
+## r12 / B3：构建标识匹配与等价性门槛（2026-12-03 UTC）
+
+r12的SHA256SUMS全部通过，71个清单条目回读核对，11个SUPERSEDES条目先核对r11旧SHA并归档（公开6、内部5），其余相同内容保持。公开落地提交`6961f73e61ab48d33ec705fdcf1bdc151e38db15`已推送核对。r12判B2为布局等价，覆盖上节历史停止记录，允许B3；不等同于B2字节等价。
+
+在独立最小spec工作树建立本地`lko/t31m-v0-identity`，提交`f7e9cb42154d713b0fcc8f119715326bd3c784e7`。只修改spec中的版本后缀、标识及对应RPM路径，不改内核源码或配置；主linux-rpi工作树未切换。与base01一致的标识是`-lko-base01`、`abuild@linhao-linux`、构建序号1、`Tue Nov  3 16:48:07 UTC 2026`。启动脚本仅为B3选择这个本地提交/ref，其余格仍固定原最小spec提交。bash -n通过；本轮shellcheck未安装，未宣称重新执行。
+
+用户已认证；固定t31bc:0.0中先C-u再检查SUDO_OK，通过后立即启动B3。窗格内容未保存或转述。构建仍使用本地固定源，在B2同一根加`--noinit`，CPUQuota400%、MemoryMax8GiB、nice10、ionice3、单GBS线程、make -j4。
+
+### 结果
+
+2026-12-03 04:08:49–04:50:06 UTC，整体41分17秒。export/kernel均OK、退出0；导出审计AUDIT-EXIT=0；结束后原进程组无活跃成员、credential_seen=0。独立导出time墙钟5:22.80、峰值RSS796416KiB；GBS墙钟35:07.00、峰值RSS2574448KiB。平台clang/ld.lld均22.1.8；B2/B3实际安装包NVR多重集合均130条、零差异。
+
+配置仍逐字一致（SHA256 `62e3b8512d8bd4a336410a9468afd8c1ed338b9030dc69c754dbccf888617ba5`）。6518份.cmd、52个树内.ko及vmlinux/System.map/Module.symvers/zImage等已经保全，源/副本SHA逐项核对。新zImage为14,906,432B，比base01多64B，SHA256 `96d5cc65b15013e58ec58cf3324aaff374b68fe1419c229940ab2b3a574f1288`；不能以压缩文件体积接近替代等价性。
+
+|检查|结果|判定|
+|---|---|---|
+|37个SHF_ALLOC段大小|36相同，.BTF少24B|仅大小不足以通过|
+|37个段内容|24相同、13不同，其中10个不在允许例外中|不通过|
+|113193条符号名/大小及数量|全部相同|通过|
+|B2/B3 .cmd：20个C对象、全部78个汇编对象|98个命令逐字相同，0新增汇编对象|通过|
+|平台pahole排序结构体输出|两边7,494,737B逐字相同|仅覆盖其结构体输出|
+|完整BTF类型图及多重集合|145996对145995，少一个111元素数组类型|不通过，不能只解释为类型顺序|
+
+不在允许例外中的10段为：`.text`、`.rodata`、`.data`、`.init.text`、`.init.data`、`.init.arch.info`、`.init.proc.info`、`__ksymtab`、`__ksymtab_gpl`、`__param`。另外`.BTF`、`.BTF_ids`、`.notes`不同。完整大小/内容SHA见[B3段表](../evidence/task31b_cont2/B3_alloc_sections.tsv)，[符号差异表](../evidence/task31b_cont2/B3_symbol_size_diff.tsv)仅表头。
+
+**依r12硬门槛停止：B3构建OK，但不具备字节等价验收；没有生成B3的equivalence.OK，不启动B4，不追加构建或修改源码重试。** 这也不等于已证明运行语义不同。
+
+### 已定位的一项标识副作用
+
+`0fac5de6:init/Makefile:30–49`用相同KBUILD变量生成临时`init/utsversion-tmp.h`，而55–61行仅对最终`include/generated/utsversion.h`补自动版本/时间。`init/version.c:44–54`先定义weak版本，再由`init/version-timestamp.c`提供最终strong版本。因此，统一export时间/序号同时改变了临时弱数据，不仅改变最终展示的构建串。
+
+实际`.rodata`偏移111处：base01临时串以`# SMP`结尾（含NUL共111B），B3临时串也带最终序号/日期，变成140B；偏移1152508处的最终strong串两边同为140B且相同。这与B3少掉的111元素BTF数组类型吻合。证据见[标识差异](../evidence/task31b_cont2/B3_identity_explanation.json)。这解释了具体差异来源，但未逐字闭合全部段，不豁免停止条件。
+
+后续若PM允许再验证，需要只固定最终UTS版本目标，保留临时weak版本的原始生成方式；本轮仅记录方向，没有执行该改法。B2的48B差异也包含111与140元素的两个数组记录，不应把全部BTF差异直接归因为并行顺序。
+
+pahole为v1.29。已记录的make -j4、CONFIG_PAHOLE_VERSION=129及Makefile.btf规则推导出`pahole -J -j4 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs --lang_exclude=rust .tmp_vmlinux1`（LLVM_OBJCOPY=llvm-objcopy）；未用`--reproducible_build`。15秒进程轮询没有捕获短时pahole argv，因此此处明确为日志/源码复原，不冒充进程trace。BTF kfunc标注和辅助工具Missing build-id提示也出现在B2，未作源码修复；警告原文单独保全。
+
+|格|开始可用空间|结束可用空间|结果|
+|---|---:|---:|---|
+|B3|473436753920B（440.922GiB）|473220440064B（440.721GiB）|构建OK，等价性失败|
+|B4|N/A|N/A|因B3门槛未通过而未启动|
+
+本轮未删除任何目录。普通用户du仍有三个不可读目录，复用根占用只取得下界6,289,084,416B；没有用此下界作B4门槛，也没有追加sudo查询。所有停点、日志、产物与私有分析留存；用户应撤销本次临时sudo有效期配置`/etc/sudoers.d/lko-tmp`。

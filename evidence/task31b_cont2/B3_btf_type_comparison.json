@@ -1,0 +1,18 @@
+{
+  "left": {
+    "types": 145996,
+    "type_bytes": 3736752,
+    "string_bytes": 2741598
+  },
+  "right": {
+    "types": 145995,
+    "type_bytes": 3736728,
+    "string_bytes": 2741598
+  },
+  "iterations": 8,
+  "stable_classes": 145997,
+  "unordered_type_graph_and_multiplicity_equal": false,
+  "different_classes": 1,
+  "method": "joint monotonic partition refinement of named metadata and ordered typed-reference edges; type counts retained; string offsets/type IDs ignored",
+  "limitations": "Compares recursive type semantics by bisimulation, not arbitrary graph-isomorphism or BTF encoder determinism."
+}

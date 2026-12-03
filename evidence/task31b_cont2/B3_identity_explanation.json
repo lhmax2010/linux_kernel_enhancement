@@ -1,0 +1,51 @@
+{
+  "left": [
+    {
+      "offset": 111,
+      "address": "0xc160006f",
+      "string": "Linux version 6.12.80-arm-rpi4-v7l-lko-base01 (abuild@linhao-linux) (clang version 22.1.8, LLD 22.1.8) # SMP \n",
+      "array_size": 111
+    },
+    {
+      "offset": 1152508,
+      "address": "0xc17195fc",
+      "string": "Linux version 6.12.80-arm-rpi4-v7l-lko-base01 (abuild@linhao-linux) (clang version 22.1.8, LLD 22.1.8) #1 SMP Tue Nov  3 16:48:07 UTC 2026\n",
+      "array_size": 140
+    },
+    {
+      "offset": 4716939,
+      "address": "0xc1a7f98b",
+      "string": "Linux version %s (%s)",
+      "array_size": 22
+    }
+  ],
+  "right": [
+    {
+      "offset": 111,
+      "address": "0xc160006f",
+      "string": "Linux version 6.12.80-arm-rpi4-v7l-lko-base01 (abuild@linhao-linux) (clang version 22.1.8, LLD 22.1.8) #1 SMP Tue Nov  3 16:48:07 UTC 2026\n",
+      "array_size": 140
+    },
+    {
+      "offset": 1152508,
+      "address": "0xc17195fc",
+      "string": "Linux version 6.12.80-arm-rpi4-v7l-lko-base01 (abuild@linhao-linux) (clang version 22.1.8, LLD 22.1.8) #1 SMP Tue Nov  3 16:48:07 UTC 2026\n",
+      "array_size": 140
+    },
+    {
+      "offset": 4716939,
+      "address": "0xc1a7f98b",
+      "string": "Linux version %s (%s)",
+      "array_size": 22
+    }
+  ],
+  "conclusion": "Matching exported KBUILD_BUILD_TIMESTAMP/KBUILD_BUILD_VERSION also changes init/utsversion-tmp.h. init/version.c emits weak init_uts_ns/linux_banner first; init/version-timestamp.c emits final strong definitions later. Matching final strong symbol sizes alone does not preserve the temporary weak data/strings. This is an identified cause, not a waiver of the r12 stop condition or a claim that every differing byte is explained.",
+  "source_refs": [
+    "0fac5de6:init/Makefile:30-35",
+    "0fac5de6:init/Makefile:39-49",
+    "0fac5de6:init/Makefile:55-61",
+    "0fac5de6:init/version.c:44-54",
+    "0fac5de6:init/version-timestamp.c:15",
+    "0fac5de6:init/version-timestamp.c:28-31"
+  ]
+}

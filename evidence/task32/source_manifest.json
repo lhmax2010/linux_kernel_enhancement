@@ -1,0 +1,127 @@
+[
+  {
+    "path": "arch/arm/kernel/module.c",
+    "sha256": "75155d7517849d4bcb4157332f7374d07a4abf690700a7ca451e5a25f18f4260",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "arch/arm/kernel/vmlinux.lds.S",
+    "sha256": "ce98ea0ce24faa32c7e93d951195c4e95e996dbb63690e312ef8b3a4faee8f60",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "arch/arm/mm/Kconfig",
+    "sha256": "83903410d8987152b3504cd88467439efacbace7212ac9e4e8acf5d8cbbcd538",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "arch/arm/mm/init.c",
+    "sha256": "9384dab21e05e51c41ab21a07587748553fe5cf5b0c15078e639fa79d8b3e4d8",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "drivers/block/zram/zram_drv.c",
+    "sha256": "1214f0f009afe6ea96a4002364cd2b5bad420a3b6754540da401a2d07ffb1012",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "fs/proc/meminfo.c",
+    "sha256": "82eef7017151f794ce13419c2e6a5338e02b00d92aa03625737e18299a0e28a8",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "include/linux/mm_inline.h",
+    "sha256": "81f82c862c44c4609678a888d94fd3301cdb7c91bc0acc3bcc282ca876a5beee",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "include/linux/mmzone.h",
+    "sha256": "e1f92d45d8dcc2755469cbe1dcf48d00449d6b20ec3bd41db4e68f76cbaebf91",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "include/linux/sched.h",
+    "sha256": "5f58450048678e0a7586a132a73f527f45d21cd0e9413641e1594989427b480a",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "include/linux/swap.h",
+    "sha256": "2af320a87723e091d15b91652018dda284ddb6f5befa12aab4c4f86dc837624d",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "init/main.c",
+    "sha256": "40eaa3c6bd9e8afb2bd191abd5b787fe97d18bd15593f73bf89eaac955e84c0d",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "kernel/cgroup/freezer.c",
+    "sha256": "c495190d2c8e70376cf8d9492548152ad96e8018086097b5b611c9750dd27de0",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "kernel/cgroup/legacy_freezer.c",
+    "sha256": "bd43b25d3636723ceafff43e84c126334db0ba0b1b456097b2071be547e54b69",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "kernel/dma/swiotlb.c",
+    "sha256": "484489569d6c447c697d186b6576452b7a2480f57b9a8c721781f9dc1e599044",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "kernel/freezer.c",
+    "sha256": "424ced70647ae68de27afb555e8bcbbe1d417f1407d97bfcb9c41064ccf2b3d2",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "kernel/signal.c",
+    "sha256": "2a76e5390c3d0bcb68799860ced0c7beb867c3c6009c08fa2707b8610ad17b8c",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "mm/madvise.c",
+    "sha256": "b0c0c5798b2a39cb9fd792bda61282bf9ccad599f0fd3c10ea9521597577ac5a",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "mm/memblock.c",
+    "sha256": "9b04e92a35247a0de0ac2b9333671a740d81a2d420a0e2d788a95c24a5abd3dd",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "mm/memcontrol-v1.c",
+    "sha256": "08633b2510ac9263cd08716177cb61139874c3fe18add82be0e8109036a52fa4",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "mm/mm_init.c",
+    "sha256": "f931b7220abe956f8c4a4036965a414c63677c7b5de7a6b5e383a19561b96ac0",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "mm/oom_kill.c",
+    "sha256": "90f2287189d6e4c269e6c8413ada2e98fdda9c0d5c774287e9fa934066f4f845",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "mm/page_alloc.c",
+    "sha256": "19f9e78261bd03de7e3964a30f36921d0583af3a88d6379ac29c6b78b9accbcd",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "mm/swap.c",
+    "sha256": "edb542ab61a33ecc6d438a256643b08679835b03628564e1fe4c4a94946c0d88",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "mm/swap_state.c",
+    "sha256": "b9259dbc5699531910d318b3812a13f8bd30b387b23636787771f0d723562c37",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  },
+  {
+    "path": "mm/vmscan.c",
+    "sha256": "d7857925b93d5b9b9f7812e05f2104cf20a22560e5096f134e73a141ee0308ad",
+    "source": "0fac5de6a63091d141ad1cd3ed9d9e92b8dde708"
+  }
+]

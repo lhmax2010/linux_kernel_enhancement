@@ -1,0 +1,27 @@
+{
+  "version": "v1.29",
+  "evidence_version": "B3_pahole_precheck.txt",
+  "config": [
+    "CONFIG_PAHOLE_VERSION=129",
+    "CONFIG_PAHOLE_HAS_SPLIT_BTF=y",
+    "CONFIG_PAHOLE_HAS_BTF_TAG=y",
+    "CONFIG_PAHOLE_HAS_LANG_EXCLUDE=y"
+  ],
+  "recorded_make_command": [
+    {
+      "line": 2555,
+      "text": "[   55s] + make O=build/arm-rpi4 -j4"
+    }
+  ],
+  "reconstructed_command": "LLVM_OBJCOPY=llvm-objcopy pahole -J -j4 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs --lang_exclude=rust .tmp_vmlinux1",
+  "parallel": 4,
+  "reproducible_build_option": false,
+  "derivation": [
+    "scripts/Makefile.btf:6",
+    "scripts/Makefile.btf:24",
+    "scripts/Makefile.btf:32",
+    "scripts/link-vmlinux.sh:113"
+  ],
+  "direct_process_argv_captured": false,
+  "limitation": "15-second process polling did not retain the short-lived pahole argv; arguments are derived from recorded make -j4, final .config and the exact build scripts, not claimed as a process trace."
+}

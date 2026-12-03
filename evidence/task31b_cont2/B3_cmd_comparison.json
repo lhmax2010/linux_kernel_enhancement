@@ -1,0 +1,595 @@
+{
+  "rows": [
+    {
+      "file": "init/.main.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/init/main.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "init/.version.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/init/version.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "mm/.page_alloc.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/mm/page_alloc.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "mm/.vmscan.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/mm/vmscan.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "mm/.memcontrol-v1.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/mm/memcontrol-v1.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "mm/.vmalloc.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/mm/vmalloc.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "mm/.zsmalloc.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/mm/zsmalloc.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "kernel/.fork.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/kernel/fork.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "kernel/sched/.core.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/kernel/sched/core.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "kernel/bpf/.syscall.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/kernel/bpf/syscall.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "fs/proc/.meminfo.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/fs/proc/meminfo.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "fs/ext4/.inode.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/fs/ext4/inode.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "drivers/block/zram/.zram_drv.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/drivers/block/zram/zram_drv.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "drivers/net/wireless/ralink/rt2x00/.rt2800lib.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "lib/zstd/compress/.zstd_compress.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/lib/zstd/compress/zstd_compress.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/mm/.init.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/mm/init.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/kernel/.setup.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/kernel/setup.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "net/ipv4/.tcp.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/net/ipv4/tcp.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "security/smack/.smack_lsm.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/security/smack/smack_lsm.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "..module-common.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/scripts/module-common.c",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/boot/compressed/.ashldi3.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/boot/compressed/ashldi3.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/boot/compressed/.bswapsdi2.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/boot/compressed/bswapsdi2.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/boot/compressed/.head.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/boot/compressed/head.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/boot/compressed/.hyp-stub.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/boot/compressed/hyp-stub.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/boot/compressed/.lib1funcs.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/boot/compressed/lib1funcs.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/boot/compressed/.piggy.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/boot/compressed/piggy.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/common/.secure_cntvoff.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/common/secure_cntvoff.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.aes-cipher-core.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/crypto/aes-cipher-core.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.aes-neonbs-core.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/crypto/aes-neonbs-core.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.blake2s-core.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/crypto/blake2s-core.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.chacha-neon-core.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/crypto/chacha-neon-core.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.chacha-scalar-core.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/crypto/chacha-scalar-core.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.curve25519-core.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/crypto/curve25519-core.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.poly1305-core.o.cmd",
+      "source": "arch/arm/crypto/poly1305-core.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.sha1-armv4-large.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/crypto/sha1-armv4-large.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.sha1-armv7-neon.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/crypto/sha1-armv7-neon.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.sha2-ce-core.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/crypto/sha2-ce-core.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/crypto/.sha256-core.o.cmd",
+      "source": "arch/arm/crypto/sha256-core.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/kernel/.entry-armv.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/kernel/entry-armv.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/kernel/.entry-common.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/kernel/entry-common.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/kernel/.entry-ftrace.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/kernel/entry-ftrace.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/kernel/.fiqasm.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/kernel/fiqasm.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/kernel/.head.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/kernel/head.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/kernel/.hyp-stub.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/kernel/hyp-stub.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/kernel/.phys2virt.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/kernel/phys2virt.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/kernel/.sigreturn_codes.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/kernel/sigreturn_codes.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/kernel/.smccc-call.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/kernel/smccc-call.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.ashldi3.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/ashldi3.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.ashrdi3.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/ashrdi3.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.backtrace-clang.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/backtrace-clang.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.bswapsdi2.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/bswapsdi2.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.call_with_stack.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/call_with_stack.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.changebit.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/changebit.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.clear_user.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/clear_user.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.clearbit.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/clearbit.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.copy_from_user.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/copy_from_user.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.copy_page.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/copy_page.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.copy_to_user.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/copy_to_user.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.csumipv6.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/csumipv6.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.csumpartial.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/csumpartial.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.csumpartialcopy.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/csumpartialcopy.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.csumpartialcopyuser.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/csumpartialcopyuser.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.delay-loop.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/delay-loop.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.div64.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/div64.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.findbit.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/findbit.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.getuser.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/getuser.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.io-readsb.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/io-readsb.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.io-readsl.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/io-readsl.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.io-readsw-armv4.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/io-readsw-armv4.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.io-writesb.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/io-writesb.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.io-writesl.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/io-writesl.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.io-writesw-armv4.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/io-writesw-armv4.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.lib1funcs.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/lib1funcs.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.lshrdi3.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/lshrdi3.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.memchr.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/memchr.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.memcpy.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/memcpy.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.memmove.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/memmove.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.memset.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/memset.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.muldi3.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/muldi3.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.putuser.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/putuser.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.setbit.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/setbit.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.strchr.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/strchr.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.strrchr.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/strrchr.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.testchangebit.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/testchangebit.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.testclearbit.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/testclearbit.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.testsetbit.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/testsetbit.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/lib/.ucmpdi2.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/lib/ucmpdi2.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/mm/.abort-ev7.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/mm/abort-ev7.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/mm/.cache-v7.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/mm/cache-v7.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/mm/.pabort-v7.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/mm/pabort-v7.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/mm/.proc-v7.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/mm/proc-v7.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/mm/.tlb-v7.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/mm/tlb-v7.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/vdso/.datapage.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/vdso/datapage.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/vdso/.vdso.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/vdso/vdso.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "arch/arm/vfp/.vfphw.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/arch/arm/vfp/vfphw.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "certs/.system_certificates.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/certs/system_certificates.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "drivers/of/.empty_root.dtb.o.cmd",
+      "source": "drivers/of/empty_root.dtb.S",
+      "same_command": true,
+      "right_exists": true
+    },
+    {
+      "file": "usr/.initramfs_data.o.cmd",
+      "source": "/home/abuild/rpmbuild/BUILD/rpi4-linux-kernel-6.12.80/usr/initramfs_data.S",
+      "same_command": true,
+      "right_exists": true
+    }
+  ],
+  "new_assembly_objects": [],
+  "different_count": 0,
+  "automatic_pass": true
+}

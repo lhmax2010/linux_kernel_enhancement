@@ -50,7 +50,13 @@ limits=$(/usr/bin/systemctl --user show "$SCOPE" -p MemoryMax -p CPUQuotaPerSecU
 readonly -a phases=(export kernel)
 declare -Ar conf_sha=([gcc]=3421427571b4461f6e72ae06aa7c11eb86aef828318d722745ae60fc5624750e [llvm]=abb7a570d8113a75cd3bfe38095f918d892316fd370cfac28410849efcd3ec4c)
 readonly CONF_SHA=${conf_sha[$compiler]}
-readonly COMMIT=975b84700c51912a568fdbc2aa07f8149e706c8f
+if [[ $cell == B3 ]]; then
+    readonly COMMIT=f7e9cb42154d713b0fcc8f119715326bd3c784e7
+    readonly SOURCE_REF=refs/heads/lko/t31m-v0-identity
+else
+    readonly COMMIT=975b84700c51912a568fdbc2aa07f8149e706c8f
+    readonly SOURCE_REF=refs/heads/lko/t31m-v0
+fi
 declare -Ar source_dir=([export]="$KERNEL" [kernel]="$KERNEL")
 declare -Ar expected=([export]="$COMMIT" [kernel]="$COMMIT")
 # Do not set umask. Keep the caller's terminal/session for GBS sudo timestamps.
@@ -204,7 +210,7 @@ scan_external() {
 }
 check_source() {
     local phase=$1 ref dirty
-    ref=$(/usr/bin/git -C "$KERNEL" rev-parse "refs/heads/lko/t31m-v0") || fail 92 'missing local variant ref'
+    ref=$(/usr/bin/git -C "$KERNEL" rev-parse "$SOURCE_REF") || fail 92 'missing local variant ref'
     [[ -n $ref && $ref == "${expected[$phase]}" ]] || fail 92 'variant ref changed'
     /usr/bin/git -C "$KERNEL" merge-base --is-ancestor 0fac5de6a63091d141ad1cd3ed9d9e92b8dde708 "$ref" || fail 92 'wrong source ancestry'
     dirty=$(/usr/bin/git -C "$KERNEL" status --porcelain) || fail 92 'cannot inspect source'

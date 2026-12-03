@@ -1,0 +1,2 @@
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+/dev/sda1      1967844950016 1394371584000 473436753920  75% /home
